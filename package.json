@@ -1,0 +1,14 @@
+{
+  "name": "sadulla-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bilingual portfolio for GitHub Pages",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node tests/static.mjs",
+    "test:browser": "node tests/browser.cjs"
+  }
+}

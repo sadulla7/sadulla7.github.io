@@ -1,0 +1,105 @@
+{
+  "name": "Sadulla Kobayev",
+  "url": "https://sadulla7.github.io",
+  "profiles": {
+    "GitHub": "https://github.com/sadulla7",
+    "LinkedIn": "https://www.linkedin.com/in/sadulla-kobayev-26aa46404/"
+  },
+  "nav": [
+    "home",
+    "projects",
+    "about",
+    "journey",
+    "certificates",
+    "journal"
+  ],
+  "resume": "",
+  "portrait": "",
+  "certificates": [],
+  "journal": [],
+  "intro": {
+    "en": "I’m a logistics student exploring how data science and AI can improve the way goods move.",
+    "uz": "Men logistika talabasiman. Ma’lumotlar tahlili va sun’iy intellekt yuk tashishni qanday yaxshilashi mumkinligini o‘rganyapman."
+  },
+  "about": {
+    "en": [
+      "Why would a robot travel farther and still spend less time waiting?",
+      "Questions like this are why I study logistics at Tashkent State University of Economics. I like to take an idea from class, turn it into a small experiment and change one thing at a time.",
+      "I’m also studying programming through School 21. My goal is to work on international supply chains and learn how to turn operating data into decisions a team can use."
+    ],
+    "uz": [
+      "Nega robot uzoqroq yo‘l bosib, kamroq vaqt kutishi mumkin?",
+      "Meni logistikaga qiziqtirgan narsa shu kabi savollar. Toshkent davlat iqtisodiyot universitetida o‘qiyman. Darsda o‘rgangan fikrimni kichik tajribada sinab, har safar bitta shartni o‘zgartirib ko‘raman.",
+      "School 21 orqali dasturlashni ham o‘rganyapman. Maqsadim xalqaro ta’minot zanjirlari bilan ishlash va kundalik jarayonlarga oid ma’lumotlardan jamoa qaror qabul qilishda foydalana oladigan xulosalar chiqarish."
+    ]
+  },
+  "skills": [
+    {
+      "en": [
+        "C programming exercises",
+        "Git and the command line",
+        "Comparing simulation results",
+        "AI-assisted prototyping"
+      ],
+      "uz": [
+        "C tilida amaliy mashqlar",
+        "Git va terminal bilan ishlash",
+        "Simulyatsiya natijalarini taqqoslash",
+        "AI yordamida prototip yaratish"
+      ]
+    },
+    {
+      "en": [
+        "Supply chain management",
+        "Python and SQL",
+        "Statistical analysis",
+        "Machine learning and automation"
+      ],
+      "uz": [
+        "Ta’minot zanjirini boshqarish",
+        "Python va SQL",
+        "Statistik tahlil",
+        "Mashinali o‘rganish va avtomatlashtirish"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "year": "2026",
+      "title": {
+        "en": "Tashkent State University of Economics",
+        "uz": "Toshkent davlat iqtisodiyot universiteti"
+      },
+      "body": {
+        "en": "Undergraduate studies in logistics. I’m building a foundation in economics, applied mathematics and supply chains.",
+        "uz": "Logistika yo‘nalishi bo‘yicha bakalavriat. Iqtisodiyot, amaliy matematika va ta’minot zanjirlari asoslarini o‘rganyapman."
+      }
+    },
+    {
+      "year": "2026",
+      "title": {
+        "en": "School 21",
+        "uz": "School 21"
+      },
+      "body": {
+        "en": "Project-based IT studies, from writing small programs in C to exploring data science through coursework.",
+        "uz": "Amaliy loyihalar orqali IT ta’limi. C tilidagi kichik dasturlardan boshlab, ma’lumotlar tahlili bo‘yicha mashqlarga o‘tdim."
+      }
+    }
+  ],
+  "journey": [
+    {
+      "year": "2026",
+      "title": {
+        "en": "First experiments in simulation and AI",
+        "uz": "Simulyatsiya va AI bilan ilk tajribalar"
+      },
+      "body": {
+        "en": "Two personal prototypes brought different questions into focus. How do robots share an aisle? How should an assistant handle a vague request?",
+        "uz": "Ikki shaxsiy prototip ustida ishladim. Robotlar bitta yo‘lakdan qanday foydalanadi? Yordamchi noaniq so‘rovga qanday javob berishi kerak?"
+      },
+      "link": "#projects"
+    }
+  ],
+  "feature": "warehouse-digital-twin"
+}

@@ -1,0 +1,177 @@
+[
+  {
+    "id": "warehouse-digital-twin",
+    "image": "assets/images/warehouse.webp",
+    "comparison": [
+      [
+        87,
+        87,
+        78
+      ],
+      [
+        93,
+        63,
+        70
+      ],
+      [
+        5078,
+        5122,
+        5276
+      ]
+    ],
+    "en": {
+      "title": "Warehouse Digital Twin",
+      "tag": "Logistics / Simulation",
+      "credit": "AI-assisted prototype",
+      "summary": "What happens when six warehouse robots share a narrow aisle? AXON 3 lets me change the layout and compare the same set of orders.",
+      "alt": "Warehouse aisles with two red mobile robots following a marked path",
+      "problem": "Two robots can each take the shortest route and still lose time waiting for each other. A floor plan alone doesn’t reveal where queues form.",
+      "objective": "Compare layouts under identical demand and find out when a longer route can reduce waiting.",
+      "research": "The experiment uses 100 synthetic orders, one every six seconds. Holding the order sequence and fleet size constant makes it easier to isolate the effect of the layout.",
+      "approach": "Start with a baseline. Move a rack or remove one barrier, replay ten simulated minutes and compare deliveries, distance and waiting time.",
+      "architecture": "The robot hall uses a 19 × 13 grid. The model plans a path through both space and time, then advances the robots in one-second steps.",
+      "design": "A side-by-side view keeps both plans at the same point in time. Separate heatmaps show where robots travel and where they wait.",
+      "implementation": "I used AI assistance to develop a browser-based 3D prototype. The robot hall runs a separate experiment from the wider warehouse simulation.",
+      "results": "In the recorded exercise, the standard and cross-aisle plans each delivered 87 boxes. Robots in the second plan waited 30 seconds less in total and travelled 44 metres farther. These are simulation results only.",
+      "lessons": "If I had looked only at the box count, I would have missed the difference. The preferred layout depends on the cost of waiting relative to extra travel.",
+      "future": "Vary the order sequence across several runs and check whether the same trade-off holds with a smaller fleet."
+    },
+    "uz": {
+      "title": "Ombor simulyatsiyasi",
+      "tag": "Logistika / Simulyatsiya",
+      "credit": "AI yordamida yaratilgan prototip",
+      "summary": "Oltita robot bitta tor yo‘lakdan foydalansa, nima bo‘ladi? AXON 3 da ombor rejasini o‘zgartirib, ayni buyurtmalar bilan natijani taqqoslash mumkin.",
+      "alt": "Ombor qatorlari orasida belgilangan yo‘ldan ketayotgan ikkita qizil robot",
+      "problem": "Ikkala robot ham eng qisqa yo‘lni tanlashi, ammo bir-birini kutib vaqt yo‘qotishi mumkin. Ombor chizmasida navbat qayerda paydo bo‘lishi ko‘rinmaydi.",
+      "objective": "Bir xil yuklama ostida bir necha rejani sinash va qachon uzoqroq yo‘l kutish vaqtini qisqartirishini aniqlash.",
+      "research": "Tajribada har olti soniyada bitta, jami 100 ta sun’iy buyurtma keladi. Buyurtmalar ketma-ketligi va robotlar soni o‘zgarmasa, ombor rejasining ta’sirini ajratish osonlashadi.",
+      "approach": "Dastlabki rejani saqlayman. Bitta stellajni suraman yoki to‘siqni olib tashlayman. O‘n daqiqalik jarayonni qayta hisoblatib, qutilar soni, masofa va kutish vaqtini solishtiraman.",
+      "architecture": "Robotlar zali 19 × 13 katakka bo‘lingan. Model yo‘l tanlashda katak va vaqtni birga hisobga oladi. Har bir qadam bir soniyaga teng.",
+      "design": "Ikki rejani bir xil soniyada yonma-yon kuzatish mumkin. Alohida xaritalarda robotlar qayerdan ko‘p o‘tishi va qayerda ko‘p kutishi ko‘rinadi.",
+      "implementation": "Brauzerda ishlaydigan 3D prototipni AI yordamida ishlab chiqdim. Robotlar zalidagi tajriba omborning umumiy simulyatsiyasidan alohida hisoblanadi.",
+      "results": "Tajribada oddiy va ko‘ndalang rejada 87 tadan quti topshirildi. Ikkinchi rejada robotlar jami 30 soniya kamroq kutdi, biroq 44 metr ko‘proq yo‘l bosdi. Bu natijalar faqat simulyatsiyaga tegishli.",
+      "lessons": "Faqat qutilar soniga qaraganimda farqni sezmasdim. Reja tanlashda kutish va qo‘shimcha yo‘l xarajatlarini birga hisobga olish kerak.",
+      "future": "Buyurtmalar ketma-ketligini bir necha bor o‘zgartirib, robotlar soni kamaysa ham shu natija saqlanishini tekshirmoqchiman."
+    }
+  },
+  {
+    "id": "aeldis",
+    "image": "assets/images/aeldis.webp",
+    "en": {
+      "title": "AELDIS",
+      "tag": "Personal intelligence system",
+      "credit": "AI-assisted personal project",
+      "summary": "A personal assistant project about turning everyday requests into tasks and reminders across chat and web interfaces.",
+      "alt": "Vermilion threads flowing around a dark central opening",
+      "problem": "A reminder can start as a short chat message. Later, when I’m planning my day, I need to find it without searching through the conversation.",
+      "objective": "Explore how a personal assistant can keep the next action clear when I switch from a conversation to a list.",
+      "research": "The starting point is my own routine. I’m interested in the difference between capturing something quickly and reviewing it later at a desk.",
+      "approach": "I use one task as a test case. What did I ask for? What should the assistant show me afterwards? What detail is still missing?",
+      "architecture": "The project connects a Node.js application to chat and web interfaces. This public overview covers only the interaction between them.",
+      "design": "In a chat, the useful response is short. On the web, I want enough context to see which task deserves attention next.",
+      "implementation": "With AI assistance, I’ve explored task management, reminders and conversational controls in a private prototype.",
+      "results": "The prototype gives me a way to examine the same task from two interfaces. I haven’t measured a productivity improvement.",
+      "lessons": "A sentence like “remind me after class” sounds clear until a system needs an exact time. A follow-up question can be the most useful response.",
+      "future": "Test a small set of ambiguous requests and record when a clarification is needed before an action can be confirmed.",
+      "example": {
+        "heading": "When is a request clear enough?",
+        "description": "A design exercise using sample messages. Select a request to see the response I’d aim for.",
+        "cases": [
+          [
+            "“Remind me after class.”",
+            "What should I remind you about, and when does class end?"
+          ],
+          [
+            "“Remind me to return the book at 16:00 today.”",
+            "Return the book · Today at 16:00. Set this reminder?"
+          ]
+        ]
+      }
+    },
+    "uz": {
+      "title": "AELDIS",
+      "tag": "Shaxsiy intellektual yordamchi",
+      "credit": "AI yordamidagi shaxsiy loyiha",
+      "summary": "Chat va veb-interfeys orqali kundalik so‘rovlarni vazifa va eslatmalarga aylantirishga bag‘ishlangan shaxsiy loyiha.",
+      "alt": "Qorong‘i markaz atrofida aylanayotgan qizil tolalar",
+      "problem": "Eslatma qisqa xabardan boshlanishi mumkin. Keyin kunimni rejalashtirayotganda uni butun suhbatni varaqlamay topishim kerak.",
+      "objective": "Suhbatdan ro‘yxatga o‘tganimda keyingi ishni qanday aniq ko‘rsatish mumkinligini o‘rganish.",
+      "research": "Kundalik odatlarimdan boshladim. Fikrni tezda yozib qo‘yish bilan uni keyinroq kompyuterda ko‘rib chiqish o‘rtasidagi farq meni qiziqtiradi.",
+      "approach": "Bitta vazifani misol qilib olaman. Nima so‘radim? Yordamchi keyin nimani ko‘rsatishi kerak? Qaysi ma’lumot yetishmayapti?",
+      "architecture": "Loyihada Node.js ilovasi chat va veb-interfeys bilan bog‘langan. Bu yerda ularning o‘zaro ishlash tamoyilini ko‘rsataman.",
+      "design": "Chatda qisqa javob qulay. Veb-sahifada esa navbatdagi vazifani tanlash uchun yetarli tafsilot kerak.",
+      "implementation": "Yopiq prototipda AI yordamida vazifalar, eslatmalar va suhbat orqali boshqarish usullarini sinab ko‘rdim.",
+      "results": "Prototip yordamida bitta vazifani ikki interfeysda ko‘rib chiqish mumkin. Unumdorlikka ta’sirini o‘lchaganim yo‘q.",
+      "lessons": "“Darsdan keyin eslat” degan gap aniq tuyuladi, ammo tizimga vaqt kerak. Bunday paytda aniqlashtiruvchi savol eng foydali javob bo‘lishi mumkin.",
+      "future": "Bir nechta noaniq so‘rovni sinab, amalni tasdiqlashdan oldin qachon qo‘shimcha savol kerakligini qayd etmoqchiman.",
+      "example": {
+        "heading": "So‘rov qachon yetarlicha aniq bo‘ladi?",
+        "description": "Namunaviy xabarlar bilan dizayn mashqi. So‘rovni tanlab, yordamchidan qanday javob kutishimni ko‘ring.",
+        "cases": [
+          [
+            "“Darsdan keyin eslat.”",
+            "Nimani eslatishim kerak va dars soat nechada tugaydi?"
+          ],
+          [
+            "“Bugun soat 16:00 da kitobni qaytarishni eslat.”",
+            "Kitobni qaytarish · Bugun soat 16:00. Eslatmani saqlaymi?"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "rent-prediction",
+    "image": "assets/images/data.webp",
+    "en": {
+      "title": "Predicting rent",
+      "tag": "Data science / Regression",
+      "credit": "Coursework with AI support",
+      "summary": "A machine learning exercise comparing two ways to estimate monthly rent from bedroom and bathroom counts.",
+      "alt": "An abstract field of white columns with a raised orange cluster",
+      "problem": "Two apartments can have the same number of rooms and very different asking rents. How much can a model learn from just two counts?",
+      "objective": "Compare linear regression and a decision tree on listings held out from training.",
+      "research": "I explored the distribution of asking prices and how it changed after filtering extreme listings. Similar room counts still covered a wide range of rents.",
+      "approach": "Use the same training and test split for both models. Compare typical errors and check how much larger mistakes affect the score.",
+      "architecture": "A Python notebook connects data inspection, filtering, feature preparation, model fitting and evaluation.",
+      "design": "Histograms show the effect of extreme prices. Side-by-side tables keep training errors separate from errors on unseen examples.",
+      "implementation": "The exercise used an 80/20 split and two measures. MAE averages absolute errors. RMSE gives more weight to large misses.",
+      "results": "In the recorded coursework run, the decision tree had lower test error on both measures. I can’t assume that ranking will hold for a different sample.",
+      "lessons": "A model can distinguish room counts without seeing a street or neighbourhood. Its predictions leave out much of what matters to a renter.",
+      "future": "Repeat the comparison across multiple splits, learn filtering thresholds on training data only and examine the largest errors.",
+      "example": {
+        "heading": "Same rooms, different rents",
+        "description": "Two listings with two bedrooms and one bathroom each ask $3,495 and $3,800. Try a single prediction for both and see how the errors change.",
+        "label": "Predicted monthly rent",
+        "note": "A worked example from two listings. These scores describe your estimate here."
+      }
+    },
+    "uz": {
+      "title": "Ijara narxini taxmin qilish",
+      "tag": "Ma’lumotlar tahlili / Regressiya",
+      "credit": "AI ko‘magidagi o‘quv ishi",
+      "summary": "Yotoqxona va hammomlar soni orqali oylik ijara narxini taxmin qilishning ikki usulini solishtirgan mashq.",
+      "alt": "Oq ustunlar orasida ko‘tarilib turgan to‘q sariq ustunlar",
+      "problem": "Xonalari soni bir xil ikki kvartiraning ijara narxi ancha farq qilishi mumkin. Model faqat ikkita belgidan qancha ma’lumot oladi?",
+      "objective": "Chiziqli regressiya va qaror daraxtini model o‘qitilganda ishlatilmagan e’lonlarda solishtirish.",
+      "research": "E’lonlardagi narxlar taqsimotini va juda chekka qiymatlar chiqarilgandagi o‘zgarishni o‘rgandim. Xonalar soni o‘xshash bo‘lsa ham, narxlar oralig‘i keng edi.",
+      "approach": "Ikkala modelga ham bir xil o‘quv va test to‘plamini berish, odatiy xatoni hamda katta xatolar natijaga qanday ta’sir qilishini solishtirish.",
+      "architecture": "Python daftarida ma’lumotlarni tekshirish, saralash, belgilarni tayyorlash, modellarni o‘qitish va baholash bosqichlari bog‘langan.",
+      "design": "Gistogrammalar juda yuqori narxlar ta’sirini ko‘rsatadi. Jadvallarda o‘quv va test natijalarini alohida taqqoslash mumkin.",
+      "implementation": "Mashqda ma’lumotlar 80/20 nisbatda bo‘lingan. MAE mutlaq xatolarning o‘rtachasini topadi. RMSE katta xatolarga ko‘proq vazn beradi.",
+      "results": "O‘quv ishida qayd etilgan sinovda qaror daraxtining ikkala xato ko‘rsatkichi ham pastroq chiqdi. Boshqa tanlanmada tartib o‘zgarishi mumkin.",
+      "lessons": "Model xonalar sonini biladi, ammo ko‘cha yoki mahallani hisobga olmaydi. Ijarachi uchun muhim ko‘p omillar bashoratga kirmaydi.",
+      "future": "Tajribani turli bo‘linmalarda takrorlamoqchiman. Filtrlash chegaralarini faqat o‘quv ma’lumotlaridan topib, eng katta xatolarni tahlil qilaman.",
+      "example": {
+        "heading": "Xonalar bir xil, narxlar turlicha",
+        "description": "Ikkala e’londa ham ikkita yotoqxona va bitta hammom bor. Biri 3 495 dollar, ikkinchisi 3 800 dollar. Ikkalasiga bitta narx tanlab, xatolar qanday o‘zgarishini ko‘ring.",
+        "label": "Oylik ijara taxmini",
+        "note": "Ikki e’lon asosidagi mashq. Ko‘rsatkichlar shu yerda tanlagan narxingizga tegishli."
+      }
+    },
+    "prices": [
+      3495,
+      3800
+    ]
+  }
+]
