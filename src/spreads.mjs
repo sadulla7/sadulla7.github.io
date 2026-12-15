@@ -25,24 +25,6 @@ export function work({ t, lang, home, items, e }) {
    )
    .join("")}</div></section>`;
 }
-export function about({ t, lang, e, items, home, site }) {
-  const [quote, lead, ...paras] = site.about[lang];
-  const img = site.portrait || site.aboutImage;
-  return `<div class="wash"><section class="wrap block bio" id="about">
- <div class="about-img spread">${
-   img
-     ? `<figure><img class="${site.portrait ? "portrait" : "corridor"}" width="960" height="1200" alt="${e(site.portrait ? site.name : t.rail)}" src="/${img}" loading="lazy">
- <figcaption class="mono">${site.portrait ? e(site.name) : t.caption}</figcaption></figure>`
-     : ""
- }</div>
- <div class="essay"><h2 class="kicker mono">${t.first}</h2>
- <p class="quote">${e(quote)}</p>
- <p>${e(lead)}</p>
- ${items.some((a) => a.id === site.feature) ? `<a class="feature" href="${home}projects/${site.feature}/#results">${t.experiment} ${icon("upRight")}</a>` : ""}
- ${paras.map((v) => `<p>${e(v)}</p>`).join("")}
- ${site.resume ? `<a class="pill" download href="/${site.resume}">${t.resume} ${icon("down")}</a>` : ""}
- </div></section></div>`;
-}
 function sketch(i) {
   const range = (n) => Array.from({ length: n }, (_, k) => k);
   const shapes = [
@@ -83,7 +65,7 @@ export function timeline({ t, site, home, lang, e, items }) {
     ...site.journey.map((a) => ({ ...a, type: a.kind?.[lang] || t.milestone })),
   ].sort((a, b) => a.year.localeCompare(b.year));
   return `<section id="journey" class="wrap block route">
- <div><h2>${split(t.path)}</h2><p>${t.journeyIntro}</p></div>
+ <div><h2>${split(lang === "en" ? "Learning milestones" : "O‘qish bosqichlari")}</h2><p>${t.journeyIntro}</p></div>
  <ol class="road" id="education">${entries
    .map((a, i) => {
      const href = items.some((x) => x.id === a.project)

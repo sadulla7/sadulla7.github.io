@@ -1,0 +1,70 @@
+{
+  "logistics": {
+    "en": "Logistics",
+    "uz": "Logistika"
+  },
+  "economics": {
+    "en": "Economics",
+    "uz": "Iqtisodiyot"
+  },
+  "data": {
+    "en": "Data science",
+    "uz": "Ma’lumotlar tahlili"
+  },
+  "ai": {
+    "en": "Artificial intelligence",
+    "uz": "Sun’iy intellekt"
+  },
+  "technology": {
+    "en": "Technology",
+    "uz": "Texnologiya"
+  },
+  "science": {
+    "en": "Science",
+    "uz": "Ilm-fan"
+  },
+  "history": {
+    "en": "History",
+    "uz": "Tarix"
+  },
+  "notes": {
+    "en": "Learning notes",
+    "uz": "O‘quv qaydlari"
+  },
+  "presentation": {
+    "en": "Presentation",
+    "uz": "Taqdimot"
+  },
+  "maths": {
+    "en": "Mathematics",
+    "uz": "Matematika"
+  },
+  "code": {
+    "en": "Programming",
+    "uz": "Dasturlash"
+  },
+  "experiment": {
+    "en": "Experiment",
+    "uz": "Tajriba"
+  },
+  "prototype": {
+    "en": "Prototype",
+    "uz": "Prototip"
+  },
+  "screen": {
+    "en": "Project screenshot",
+    "uz": "Loyiha ekrani"
+  },
+  "study": {
+    "en": "Academic material",
+    "uz": "O‘quv materiali"
+  },
+  "art": {
+    "en": "AI concept image",
+    "uz": "AI konseptual tasviri"
+  },
+  "photo": {
+    "en": "Photograph",
+    "uz": "Fotosurat"
+  }
+}

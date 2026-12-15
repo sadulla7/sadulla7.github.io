@@ -1,0 +1,56 @@
+[
+  {
+    "status": "published",
+    "id": "picking",
+    "model": "picking",
+    "title": {
+      "en": "Picking route",
+      "uz": "Yig‘ish yo‘li"
+    },
+    "intro": {
+      "en": "Select stops A–F. Compare the order you entered with the shortest round trip from the dock.",
+      "uz": "A–F nuqtalarini tanlang. Tanlov tartibini yuklash joyidan boshlanib, shu yerga qaytadigan eng qisqa yo‘l bilan solishtiring."
+    },
+    "method": {
+      "en": "Aisles meet only at the top and bottom. The solver tests every ordering of the selected stops. Walking distance only, with no traffic or picking time.",
+      "uz": "Yo‘laklar faqat yuqori va pastki qismda tutashadi. Tanlangan nuqtalarning barcha tartiblari tekshiriladi. Faqat yurish masofasi hisoblanadi, tirbandlik va yuk olish vaqti kirmaydi."
+    },
+    "target": "projects/warehouse-digital-twin"
+  },
+  {
+    "status": "published",
+    "id": "stock",
+    "model": "stock",
+    "title": {
+      "en": "Inventory",
+      "uz": "Zaxira"
+    },
+    "intro": {
+      "en": "How much stock is enough for two weeks? Change the replenishment rules to see the effect of a late delivery.",
+      "uz": "Ikki haftaga qancha zaxira yetadi? Yetkazish kechiksa nima bo‘lishini kuzatish uchun qoidalarni o‘zgartiring."
+    },
+    "method": {
+      "en": "Start with 40 units. Receive due deliveries, serve that day’s demand, then order if closing stock is at or below the threshold and no order is pending. Unmet demand is lost.",
+      "uz": "Boshlang‘ich zaxira 40 dona. Avval kelgan yuk qabul qilinadi, keyin talab qondiriladi. Qoldiq chegaradan oshmasa va yo‘lda yuk bo‘lmasa, buyurtma beriladi. Qondirilmagan talab keyingi kunga o‘tmaydi."
+    },
+    "target": "journal/warehouse-wait"
+  },
+  {
+    "status": "published",
+    "id": "market",
+    "model": "market",
+    "title": {
+      "en": "Supply & demand",
+      "uz": "Talab va taklif"
+    },
+    "intro": {
+      "en": "Move the price away from equilibrium. Shift demand and see where the curves meet again.",
+      "uz": "Narxni muvozanatdan uzoqlashtiring. Talabni siljitib, chiziqlar qayerda kesishishini ko‘ring."
+    },
+    "method": {
+      "en": "Demand = 100 + shift − 2P. Supply = 10 + P. P is an illustrative price. No real market or forecast is represented.",
+      "uz": "Talab = 100 + siljish − 2P. Taklif = 10 + P. P shartli narx. Hisob o‘quv modeli uchun tuzilgan."
+    },
+    "target": "academic"
+  }
+]

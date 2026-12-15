@@ -1,14 +1,11 @@
 import { icon, mark } from "./icons.mjs";
 import { globe } from "./atlas.mjs";
-import { work, about, skills, timeline } from "./spreads.mjs";
-export function header({ t, lang, home, alt, site, nav, isHome, current }) {
+import { front, navigation } from "./chapters.mjs";
+export function header(o) {
+  const { t, site, home } = o;
   return `<a class="skip" href="#main">${t.skip}</a>
- <header><div class="wrap mast ${nav.length > 4 ? "extended" : ""}">
- <a href="${home}" class="logo" aria-label="${site.name} · ${t.home}">${mark}</a>
- <nav id="navigation" aria-label="${t.menu}">${nav.map((k) => `<a data-section="${k}" href="${isHome ? "" : home}#${k}" ${k === current ? 'aria-current="location"' : ""}>${t[k]}</a>`).join("")}<a class="small-only" href="#contact">${t.contact} ${icon("upRight")}</a></nav>
- <div class="actions"><div class="langs">${["en", "uz"].map((l) => (l === lang ? `<span>${l}</span>` : `<a data-switch href="${alt}" hreflang="${l}" aria-label="${l.toUpperCase()} · ${t.lang}">${l}</a>`)).join("<i>/</i>")}</div>
- <a class="pill connect" href="#contact">${t.contact} ${icon("upRight")}</a>
- <button class="mobile-toggle" aria-label="${t.menu}" data-open="${t.menu}" data-close="${t.close}" aria-expanded="false" aria-controls="navigation">${icon("menu")}${icon("close")}</button></div></div></header>`;
+ <header><div class="wrap mast"><a href="${home}" class="logo" aria-label="${site.name} · ${t.home}">${mark}</a>
+ ${navigation(o)}</div></header>`;
 }
 const profiles = (site, named = false) =>
   Object.entries(site.profiles)
@@ -24,19 +21,9 @@ export function footer({ t, site, home, isHome }) {
  <div class="networks">${profiles(site, true)}</div></div>
  <div class="under mono"><a href="${home}" aria-label="${site.name}">${mark}</a><span>© ${new Date().getUTCFullYear()} ${site.name}</span><a href="${isHome ? "#home" : "#top"}">${t.top} ${icon("down")}</a></div></div></footer>`;
 }
-function heading(title, action = "") {
-  return `<div class="section-title"><h2>${title}<b>.</b></h2>${action}</div>`;
-}
 export function landing(context) {
   const { site, t, lang, home, items, e } = context;
   const names = site.name.split(" ");
-  const extras = ["certificates", "journal"]
-    .map((k) =>
-      site[k].length
-        ? `<section class="wrap block" id="${k}">${heading(t[k])}${site[k].map((a) => `<a class="entry" href="${k === "journal" ? home + "journal/" + a.id + "/" : a.url}"><span class="mono">${e(a.date)}</span>${e(a.title[lang])} ${icon("upRight")}</a>`).join("")}</section>`
-        : "",
-    )
-    .join("");
   return `<section id="home" class="hero"><div class="wrap stage">
  <div class="intro"><div class="location mono"><i class="signal"></i>${t.location}<time hidden></time></div>
  <h1>${e(names.shift())}<br><em>${e(names.join(" "))}<b>.</b></em></h1>
@@ -44,5 +31,5 @@ export function landing(context) {
  <div class="calls"><a class="pill" href="#projects">${t.explore} ${icon("down")}</a>${profiles(site)}</div></div>
  ${globe(context)}
  <a href="#projects" class="scroll mono">${icon("down")} ${t.scroll}</a></div></section>
-${work(context)}${about(context)}${skills(context)}${timeline(context)}${extras}`;
+${front(context)}`;
 }

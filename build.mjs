@@ -1,3 +1,6 @@
+import { chapter, dialogs } from "./src/chapters.mjs";
+import { publication } from "./src/collections.mjs";
+import { pageTools } from "./src/parts.mjs";
 import {
   mkdirSync,
   readFileSync,
@@ -7,14 +10,36 @@ import {
 } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { header, footer, landing } from "./src/home.mjs";
-import { project, post, topics } from "./src/articles.mjs";
+import { project, topics } from "./src/articles.mjs";
 import { icon, mark } from "./src/icons.mjs";
 process.chdir(fileURLToPath(new URL(".", import.meta.url)));
 const json = (file) =>
   JSON.parse(readFileSync("content/" + file + ".json", "utf8"));
+const visible = (rows) => rows.filter((a) => a.status === "published");
 const site = json("site"),
   ui = json("ui"),
-  items = json("projects");
+  items = visible(json("projects"));
+for (const key of ["certificates", "education", "journey", "skills"])
+  site[key] = visible(site[key]);
+site.journal = visible(json("journal"));
+const data = Object.fromEntries(
+  [
+    "archive",
+    "experiments",
+    "interests",
+    "knowledge",
+    "gallery",
+    "chapters",
+    "books",
+  ].map((k) => [k, visible(json(k))]),
+);
+data.goals = Object.fromEntries(
+  Object.entries(json("goals")).map(([k, v]) => [k, visible(v)]),
+);
+data.topics = json("topics");
+data.chapters = data.chapters.filter(
+  (a) => a.id !== "credentials" || site.certificates.length,
+);
 const e = (s) =>
   String(s)
     .replaceAll("&", "&amp;")
@@ -39,21 +64,33 @@ for (const a of site.certificates) {
   if (a.url.startsWith("/assets/")) media(a.url.slice(1));
 }
 check(site.name.trim().includes(" "), "name");
+const ids = data.chapters.map((a) => a.id);
 check(
-  site.nav.every((k) =>
-    [
-      "home",
-      "projects",
-      "about",
-      "journey",
-      "certificates",
-      "journal",
-      "skills",
-      "education",
-    ].includes(k),
-  ),
+  site.nav.every((k) => ids.includes(k)),
   "navigation",
 );
+for (const [key, entries] of Object.entries(data)) {
+  if (!Array.isArray(entries)) continue;
+  check(
+    new Set(entries.map((a) => a.id)).size === entries.length,
+    key + " duplicate",
+  );
+  for (const a of entries) {
+    check(
+      /^[a-z0-9-]+$/.test(a.id) && a.title?.en && a.title?.uz,
+      key + " id/title",
+    );
+    for (const file of [a.image, a.pdf, a.file].filter(Boolean)) media(file);
+    if (a.target?.startsWith("https:")) link(a.target);
+    if (a.model)
+      check(["stock", "picking", "market"].includes(a.model), "unknown model");
+  }
+}
+for (const j of site.journal) {
+  check(j.date && Number.isFinite(Date.parse(j.date)), j.id + " date");
+  for (const [, url] of j.references || [])
+    if (url.startsWith("https:")) link(url);
+}
 for (const lang of ["en", "uz"]) {
   for (const a of [...site.education, ...site.journey, ...site.certificates])
     check(a.title[lang], lang + " title");
@@ -75,10 +112,7 @@ check(
   "globe places",
 );
 for (const lang of ["en", "uz"]) {
-  check(
-    site.about[lang].length >= 2 && site.intro[lang],
-    lang + " introduction",
-  );
+  check(site.intro[lang], lang + " introduction");
   for (const skill of site.skills)
     check(skill.label[lang] && skill[lang]?.length, lang + " skills");
 }
@@ -157,6 +191,15 @@ function page(lang, slug, item, kind) {
   const isHome = kind === "home",
     is404 = kind === "404";
   const o = {
+    data,
+    chapterId:
+      kind === "chapter"
+        ? item.id
+        : kind === "project"
+          ? "work"
+          : kind === "article"
+            ? "journal"
+            : "",
     t,
     lang,
     home,
@@ -174,13 +217,17 @@ function page(lang, slug, item, kind) {
           ? "projects"
           : "",
   };
-  const body = isHome
-    ? landing(o)
-    : kind === "project"
-      ? project(o, item)
-      : kind === "article"
-        ? post(o, item)
-        : `<section class="wrap study"><h1>404<b>.</b></h1><p>${t.notFound}</p><a class="pill" href="/">${t.homeLink} ${icon("arrow")}</a></section>`;
+  Object.assign(o, pageTools(o));
+  const body =
+    kind === "chapter"
+      ? chapter(o, item)
+      : isHome
+        ? landing(o)
+        : kind === "project"
+          ? project(o, item)
+          : kind === "article"
+            ? publication(o, item)
+            : `<section class="wrap study"><h1>404<b>.</b></h1><p>${t.notFound}</p><a class="pill" href="/">${t.homeLink} ${icon("arrow")}</a></section>`;
   const title = e(
     (item
       ? (item[lang]?.title || item.title[lang]) + " — "
@@ -191,30 +238,42 @@ function page(lang, slug, item, kind) {
       (isHome
         ? " — " + t.type
         : item
-          ? " · " + (kind === "article" ? t.journal : t.study)
+          ? " · " +
+            (kind === "chapter"
+              ? "SK. Atlas"
+              : kind === "article"
+                ? t.journal
+                : t.study)
           : ""),
   );
   const desc = e(
-    item?.[lang]?.summary || item?.body?.[lang]?.[0] || site.intro[lang],
+    item?.deck?.[lang] ||
+      item?.[lang]?.summary ||
+      item?.body?.[lang]?.[item?.layout ? 1 : 0] ||
+      site.intro[lang],
   );
   const image = base + "/" + (item?.image || "assets/images/share.jpg");
-  const ld = isHome
-    ? {
-        "@type": "Person",
-        name: site.name,
-        affiliation: site.education.map((a) => ({
-          "@type": "EducationalOrganization",
-          name: a.title[lang],
-        })),
-        url: base + home,
-        sameAs: Object.values(site.profiles),
-      }
-    : {
-        "@type": "Article",
-        headline: item?.[lang]?.title || item?.title?.[lang],
-        image,
-        author: { "@type": "Person", name: site.name, url: base + home },
-      };
+  const ld =
+    kind === "chapter"
+      ? { "@type": "WebPage", name: item.title[lang], url: base + path }
+      : isHome
+        ? {
+            "@type": "Person",
+            name: site.name,
+            affiliation: site.education.map((a) => ({
+              "@type": "EducationalOrganization",
+              name: a.title[lang],
+            })),
+            url: base + home,
+            sameAs: Object.values(site.profiles),
+          }
+        : {
+            "@type": "Article",
+            headline: item?.[lang]?.title || item?.title?.[lang],
+            ...(item?.date ? { datePublished: item.date } : {}),
+            image,
+            author: { "@type": "Person", name: site.name, url: base + home },
+          };
   const html = `<!doctype html>
 <html lang="${lang}" id="top">
 <head>
@@ -228,17 +287,20 @@ ${
     : `<link rel="canonical" href="${base + path}">
 ${["en", "uz", "x-default"].map((l) => `<link rel="alternate" hreflang="${l}" href="${base + route(l === "x-default" ? "en" : l, slug)}">`).join("\n")}
 <meta property="og:title" content="${title}"><meta property="og:description" content="${desc}">
-<meta property="og:type" content="${item ? "article" : "website"}"><meta property="og:url" content="${base + path}">
+<meta property="og:type" content="${item && kind !== "chapter" ? "article" : "website"}"><meta property="og:url" content="${base + path}">
 <meta property="og:image" content="${image}"><meta property="og:image:alt" content="${e(item?.[lang]?.alt || item?.alt?.[lang] || site.name)}"><meta property="og:locale" content="${lang === "en" ? "en_US" : "uz_UZ"}">
 <meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...ld }).replaceAll("<", "\\u003c")}</script>`
 }
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/serif.woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/volume.css">
 <script defer src="/assets/app.js"></script>
+<script defer src="/assets/volume.js"></script>
+${o.chapterId === "lab" ? '<script defer src="/assets/models.js"></script><script defer src="/assets/bench.js"></script>' : ""}
 ${isHome ? '<script defer src="/assets/relief.js"></script><script defer src="/assets/globe.js"></script>' : ""}
 </head><body>${header(is404 ? { ...o, alt: "/uz/" } : o)}
-<main id="main">${body}</main>${footer(o)}</body></html>`;
+<main id="main">${body}</main>${footer(o)}${dialogs(o)}</body></html>`;
   if (!is404) routes.push(path);
   put(
     is404 ? "404.html" : path.slice(1) + "index.html",
@@ -247,6 +309,7 @@ ${isHome ? '<script defer src="/assets/relief.js"></script><script defer src="/a
 }
 for (const lang of ["en", "uz"]) {
   page(lang, "", null, "home");
+  for (const a of data.chapters) page(lang, a.id + "/", a, "chapter");
   for (const a of items) page(lang, "projects/" + a.id + "/", a, "project");
   for (const a of site.journal)
     page(lang, "journal/" + a.id + "/", a, "article");
@@ -257,7 +320,7 @@ if (existsSync("sitemap.xml")) {
   for (const [, url] of old.matchAll(/<loc>([^<]+)<\/loc>/g)) {
     const p = new URL(url).pathname;
     if (
-      /^\/(uz\/)?(projects|journal)\/[a-z0-9-]+\/$/.test(p) &&
+      /^\/(uz\/)?((projects|journal)\/)?[a-z0-9-]+\/$/.test(p) &&
       !routes.includes(p)
     )
       rmSync(p.slice(1) + "index.html", { force: true });

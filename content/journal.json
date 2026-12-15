@@ -1,0 +1,175 @@
+[
+  {
+    "status": "published",
+    "id": "warehouse-wait",
+    "category": "logistics",
+    "title": {
+      "en": "The wait hidden in 87 boxes",
+      "uz": "87 ta quti ortidagi kutish"
+    },
+    "image": "assets/images/warehouse.webp",
+    "alt": {
+      "en": "The wait hidden in 87 boxes",
+      "uz": "87 ta quti ortidagi kutish"
+    },
+    "date": "2026-12-16",
+    "drawing": "aisle",
+    "target": "lab#picking",
+    "body": {
+      "en": [
+        "A tie at the dock",
+        "In a ten-minute simulation with six robots, the standard layout and a layout with a cross aisle each delivered 87 boxes. If the question is how many boxes reached the dock in that interval, the two layouts tie. That answer leaves out what happened on the way.",
+        "Total waiting fell from 93 to 63 seconds across the robots. Distance rose from 5,078 to 5,122 metres. These are totals for the fleet. Saying each robot saved 30 seconds would overstate the result.",
+        "What would make the detour worthwhile?",
+        "Suppose c is the cost per metre of travel and w the cost of one second of waiting. The extra cost of the cross aisle in this simplified calculation is 44c − 30w. Each term is measured in the same cost units.",
+        "44c < 30w",
+        "Only when that inequality holds does the extra travel pay off under these assumptions. The simulation supplies no real energy price or cost of delay. Repeating the test with different order sequences is a better next step than declaring a winner."
+      ],
+      "uz": [
+        "Yuklash joyida teng natija",
+        "Oltita robot qatnashgan o‘n daqiqalik simulyatsiyada oddiy va ko‘ndalang yo‘lakli reja bo‘yicha 87 tadan quti yetkazildi. Faqat yuklash joyiga kelgan qutilar sonini so‘rasak, rejalar teng. Yo‘lda nimalar bo‘lgani esa bu javobdan ko‘rinmaydi.",
+        "Robotlarning umumiy kutish vaqti 93 soniyadan 63 soniyaga tushdi. Jami yo‘l 5 078 metrdan 5 122 metrga uzaydi. Bular barcha robotlarning yig‘indisi. Har bir robot 30 soniya tejadi deyish xato bo‘ladi.",
+        "Aylanma yo‘l qachon foydali?",
+        "Bir metr yo‘l narxini c, bir soniya kutish narxini w deylik. Soddalashtirilgan hisobda ko‘ndalang yo‘lak sabab xarajat 44c − 30w ga o‘zgaradi. Ikkala had ham bir xil pul birligida ifodalanadi.",
+        "44c < 30w",
+        "Shu shart bajarilsagina model bo‘yicha ortiqcha yo‘l o‘zini oqlaydi. Simulyatsiyada haqiqiy energiya narxi ham, kechikish xarajati ham yo‘q. Keyingi qadam buyurtmalar tartibini o‘zgartirib, tajribani qaytarishdir."
+      ]
+    },
+    "layout": [
+      "h",
+      "p",
+      "p",
+      "h",
+      "p",
+      "formula",
+      "p"
+    ],
+    "references": [
+      [
+        "AXON 3 · Simulation results",
+        "projects/warehouse-digital-twin#results"
+      ]
+    ],
+    "assisted": true,
+    "caption": {
+      "en": "Concept illustration",
+      "uz": "Konseptual tasvir"
+    },
+    "diagramCaption": {
+      "en": "A schematic crossing where two paths share an aisle. The drawing is illustrative.",
+      "uz": "Ikki yo‘l tutashadigan ombor yo‘lagining shartli chizmasi."
+    }
+  },
+  {
+    "status": "published",
+    "id": "two-errors",
+    "category": "data",
+    "title": {
+      "en": "Two apartments, one prediction",
+      "uz": "Ikki xonadon, bitta taxmin"
+    },
+    "image": "assets/images/histograms.webp",
+    "alt": {
+      "en": "Two apartments, one prediction",
+      "uz": "Ikki xonadon, bitta taxmin"
+    },
+    "date": "2026-12-16",
+    "drawing": null,
+    "target": "projects/rent-prediction#implementation",
+    "body": {
+      "en": [
+        "The same inputs",
+        "Two listings each describe two bedrooms and one bathroom. One asks $3,495 and the other $3,800. A model that sees only those room counts has no way to distinguish them. What happens if it predicts the same rent for both?",
+        "Predict $3,495. The absolute errors are $0 and $305, so their average is $152.50. Move the prediction to $3,600. Now the errors are $105 and $200. The average hasn’t moved.",
+        "Why one curve bends",
+        "RMSE squares each error before taking the mean and then the square root. A large miss matters more. Using a and b for the two errors gives a compact expression.",
+        "RMSE = √((a² + b²) / 2)",
+        "At $3,647.50 both absolute errors are equal, so the two measures agree. This is an illustration with two observations. To compare fitted models, reserve a test set and keep it out of preprocessing decisions."
+      ],
+      "uz": [
+        "Bir xil ma’lumotlar",
+        "Ikkala e’londa ham ikkita yotoqxona va bitta hammom bor. Birining narxi 3 495, ikkinchisiniki 3 800 dollar. Faqat xonalar soniga qaraydigan model ularni ajrata olmaydi. Ikkalasiga bir xil narx aytsa nima bo‘ladi?",
+        "3 495 dollarni tanlang. Mutlaq xatolar 0 va 305 dollar, o‘rtachasi 152,50 dollar. Taxminni 3 600 ga suring. Xatolar 105 va 200 dollarga aylandi. O‘rtacha o‘zgarmadi.",
+        "Nega bitta chiziq egiladi?",
+        "RMSE har bir xatoni kvadratga oshirib, o‘rtachasidan ildiz oladi. Katta xatoning ta’siri kuchliroq. Ikki xatoni a va b desak, formula quyidagicha.",
+        "RMSE = √((a² + b²) / 2)",
+        "3 647,50 dollarda ikkala mutlaq xato tenglashadi va ikki mezon bir xil bo‘ladi. Misolda atigi ikkita kuzatuv bor. Modellarni solishtirish uchun alohida test to‘plamini ajratib, tayyorlash qoidalarini tanlashda unga tegmaslik kerak."
+      ]
+    },
+    "layout": [
+      "h",
+      "p",
+      "p",
+      "h",
+      "p",
+      "formula",
+      "p"
+    ],
+    "references": [
+      [
+        "Hyndman & Athanasopoulos · Forecast accuracy",
+        "https://otexts.com/fpp3/accuracy.html"
+      ],
+      [
+        "scikit-learn · Common pitfalls",
+        "https://scikit-learn.org/stable/common_pitfalls.html"
+      ]
+    ],
+    "assisted": true,
+    "caption": {
+      "en": "ML2 · Training rents, original and log scale",
+      "uz": "ML2 · Ijara narxi, oddiy va logarifmik shkala"
+    }
+  },
+  {
+    "status": "published",
+    "id": "changing-base",
+    "category": "economics",
+    "title": {
+      "en": "Why 20% doesn’t take you back",
+      "uz": "Nega 20 foiz ortga qaytarmaydi?"
+    },
+    "image": "assets/images/port.webp",
+    "alt": {
+      "en": "Why 20% doesn’t take you back",
+      "uz": "Nega 20 foiz ortga qaytarmaydi?"
+    },
+    "date": "2026-12-16",
+    "drawing": null,
+    "body": {
+      "en": [
+        "A shipment index",
+        "Imagine a depot dispatches 100 pallets a day. In the next period the count grows by 20%. A period later it falls by 20%. It sounds like a return to the starting point. Try counting pallets instead of percentages.",
+        "The increase adds 20 pallets to 100. The decline removes 24 from 120. Each rate uses the previous count as its base, so the same percentage describes two different quantities.",
+        "The general pattern",
+        "Write the rate as a fraction r. Applying both changes multiplies the original amount by the following factor.",
+        "(1 + r)(1 − r) = 1 − r²",
+        "At r = 0.20 the factor is 0.96. We end with 96 pallets. To return from 120 to 100 directly, the required decrease is 20 divided by 120, about 16.67%. This small example is a useful check whenever successive growth rates appear in a report."
+      ],
+      "uz": [
+        "Yuk hajmi indeksi",
+        "Tasavvur qiling, ombor bir kunda 100 taglik yuk jo‘natadi. Keyingi davrda son 20 foiz oshadi. So‘ng 20 foiz pasayadi. Dastlabki holatga qaytgandek tuyuladi. Tagliklarni sanab ko‘raylik.",
+        "Avval 100 ga 20 ta taglik qo‘shiladi. Keyin 120 dan 24 tasi ayriladi. Har safar oldingi qiymat asos bo‘ladi. Shu bois bir xil foiz ikki xil miqdorni bildiradi.",
+        "Umumiy qoida",
+        "O‘zgarishni r kasr bilan belgilaymiz. Ikkala o‘zgarishdan keyin dastlabki miqdor quyidagi songa ko‘payadi.",
+        "(1 + r)(1 − r) = 1 − r²",
+        "r = 0,20 bo‘lsa, koeffitsiyent 0,96 bo‘ladi. Natija 96 ta taglik. 120 dan 100 ga tushish uchun 20 ni 120 ga bo‘lamiz. Taxminan 16,67 foiz kamayish kerak. Hisobotdagi ketma-ket o‘sish sur’atlarini shu usulda tekshirish mumkin."
+      ]
+    },
+    "layout": [
+      "h",
+      "p",
+      "p",
+      "h",
+      "p",
+      "formula",
+      "p"
+    ],
+    "assisted": true,
+    "caption": {
+      "en": "Concept illustration",
+      "uz": "Konseptual tasvir"
+    },
+    "widget": "base"
+  }
+]

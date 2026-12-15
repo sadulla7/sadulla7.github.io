@@ -71,30 +71,71 @@ try {
       "Regenerate HTML with node build.mjs",
     );
   const a = structuredClone(content);
-  const title = a.education[0].title,
-    body = a.about,
-    date = a.education[0].year;
-  a.journal.push({ id: "qa-check", date, title, body });
-  a.certificates.push({ date, title, url: a.profiles.GitHub });
-  a.resume = "assets/images/share.jpg";
+  const title = { en: "Publishing test", uz: "Nashr sinovi" },
+    body = { en: ["Text"], uz: ["Matn"] },
+    date = "2026";
+  const journal = JSON.parse(get("content/journal.json"));
+  save("journal", [
+    ...journal,
+    { status: "draft", id: "hidden-test" },
+    {
+      status: "published",
+      id: "qa-check",
+      date: "2026-12-16",
+      title,
+      body,
+      category: "notes",
+    },
+  ]);
+  a.certificates.push({
+    status: "published",
+    date,
+    title,
+    url: a.profiles.GitHub,
+  });
+  writeFileSync(join(sandbox, "assets/sample.pdf"), "%PDF-1.4\n%%EOF");
+  a.resume = "assets/sample.pdf";
+  const archive = JSON.parse(get("content/archive.json"));
+  save("archive", [
+    ...archive,
+    {
+      status: "published",
+      id: "sample",
+      category: "maths",
+      title,
+      description: title,
+      pdf: "assets/sample.pdf",
+      academic: true,
+    },
+  ]);
+
   a.portrait = "assets/images/share.jpg";
   save("site", a);
   run();
   for (const lang of ["", "uz/"]) {
-    const home = get(join(sandbox, lang + "index.html"));
-    assert(home.includes('id="journal"') && home.includes('id="certificates"'));
+    const read = (path) => get(join(sandbox, lang + path + "index.html"));
+    assert(read("credentials/").includes(title[lang === "uz/" ? "uz" : "en"]));
+    assert(read("resume/").includes('download href="/assets/sample.pdf"'));
+    assert(read("academic/").includes('data="/assets/sample.pdf"'));
+    assert(read("archive/").includes('download href="/assets/sample.pdf"'));
+    assert(read("about/").includes('src="/assets/images/share.jpg"'));
     assert(
-      home.includes("download href=") && home.includes('class="portrait"'),
+      read("journal/qa-check/").includes(title[lang === "uz/" ? "uz" : "en"]),
     );
-    assert(existsSync(join(sandbox, lang + "journal/qa-check/index.html")));
+    assert(!existsSync(join(sandbox, lang + "journal/hidden-test/index.html")));
   }
-  save("site", content);
+  save("archive", archive);
+  save("site", { ...content, certificates: [] });
+  save("journal", journal);
   run();
+  assert(!existsSync(join(sandbox, "credentials/index.html")));
   assert(!existsSync(join(sandbox, "journal/qa-check/index.html")));
   const items = JSON.parse(get("content/projects.json"));
-  const extra = structuredClone(items[0]);
+  const published = items.find((a) => a.status === "published");
+  const extra = structuredClone(published);
   extra.id = "qa-new-project";
-  for (const key of ["comparison", "drawing", "prices"]) delete extra[key];
+  for (const key of ["comparison", "drawing", "prices", "evidence", "related"])
+    delete extra[key];
   for (const l of ["en", "uz"]) {
     for (const key of ["action", "caption", "example", "synopsis"])
       delete extra[l][key];
@@ -113,13 +154,13 @@ try {
     assert(
       !testPage.includes("undefined") && !testPage.includes("case-action"),
     );
-    assert(testPage.includes("projects/" + items[0].id + "/"));
+    assert(testPage.includes("projects/" + published.id + "/"));
   }
   save("projects", items);
   run();
   assert(!existsSync(join(sandbox, "projects/qa-new-project/index.html")));
   assert(!existsSync(join(sandbox, "uz/projects/qa-new-project/index.html")));
-  save("projects", [...items, items[0]]);
+  save("projects", [...items, published]);
   assert.throws(run);
   console.log(
     "Rebuild matches. Optional sections, removal and duplicate slug rejection passed.",
@@ -127,3 +168,37 @@ try {
 } finally {
   rmSync(sandbox, { recursive: true, force: true });
 }
+
+import "../assets/models.js";
+const { walk, optimise, stock, market } = globalThis.atlasModels;
+assert.equal(walk([0]).length, 35.2);
+assert.equal(optimise([0, 4, 2, 1, 5]).length, 161.4);
+assert.equal(stock(6, 20, 40).loss, 62);
+assert.equal(market(30, 0).demand, 40);
+assert.equal(market(30, 0).supply, 40);
+for (let mask = 0; mask < 64; mask++) {
+  const ids = Array.from({ length: 6 }, (_, i) => i).filter(
+    (i) => mask & (1 << i),
+  );
+  const route = optimise(ids);
+  assert.deepEqual([...route.order].sort(), ids);
+  assert(route.length <= walk(ids).length);
+  assert.deepEqual(route.points.at(0), route.points.at(-1));
+}
+for (let delay = 1; delay <= 7; delay++)
+  for (const max of [0, 18, 65])
+    for (const lot of [10, 32, 70]) {
+      const { days, loss } = stock(delay, max, lot);
+      assert.equal(days.length, 14);
+      assert(days.every((d) => d.qty >= 0));
+      assert.equal(
+        days.at(-1).qty,
+        40 + loss + days.reduce((q, d) => q + d.inbound - d.need, 0),
+      );
+    }
+for (let shift = -20; shift <= 30; shift++) {
+  const { eq } = market(25, shift);
+  const { supply, demand } = market(eq, shift);
+  assert(Math.abs(supply - demand) < 1e-10);
+}
+console.log("Laboratory calculations passed.");

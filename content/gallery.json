@@ -1,0 +1,137 @@
+[
+  {
+    "status": "published",
+    "id": "axon2",
+    "image": "assets/images/axon2.webp",
+    "type": "screen",
+    "title": {
+      "en": "AXON 2 · Warehouse view",
+      "uz": "AXON 2 · Ombor ko‘rinishi"
+    },
+    "description": {
+      "en": "Screenshot of the second prototype. Docks, racks and packing stations are visible. The AXON 3 results come from a later simulation.",
+      "uz": "Ikkinchi prototip ekrani. Yuklash joylari, stellajlar va qadoqlash zonalari ko‘rinadi. AXON 3 natijalari keyingi simulyatsiyadan olingan."
+    },
+    "target": "projects/warehouse-digital-twin"
+  },
+  {
+    "status": "published",
+    "id": "workspace",
+    "image": "assets/images/workspace.webp",
+    "type": "screen",
+    "title": {
+      "en": "AELDIS · Navigation",
+      "uz": "AELDIS · Navigatsiya"
+    },
+    "description": {
+      "en": "A detail of the working web interface. Tasks, calendar and focus sit together. Personal entries are excluded.",
+      "uz": "Veb-interfeys menyusidan lavha. Vazifalar, kalendar va fokus yonma-yon turadi. Shaxsiy yozuvlar chiqarib tashlangan."
+    },
+    "target": "projects/aeldis"
+  },
+  {
+    "status": "published",
+    "id": "histograms",
+    "image": "assets/images/histograms.webp",
+    "type": "study",
+    "title": {
+      "en": "Rent · Two scales",
+      "uz": "Ijara · Ikki xil shkala"
+    },
+    "description": {
+      "en": "Training rents before and after applying log(1 + rent). The left plot also uses a logarithmic count axis. From the ML2 notebook.",
+      "uz": "ML2 daftaridan. Chapda ijara narxi va logarifmik chastota, o‘ngda log(1 + narx) va oddiy chastota aks etgan."
+    },
+    "target": "projects/rent-prediction"
+  },
+  {
+    "status": "published",
+    "id": "nash",
+    "image": "assets/images/nash.webp",
+    "type": "study",
+    "title": {
+      "en": "Nash equilibrium",
+      "uz": "Nash muvozanati"
+    },
+    "description": {
+      "en": "Title detail from a university presentation on strategic decisions. The chess image is conceptual.",
+      "uz": "Strategik qarorlar haqidagi universitet taqdimoti muqovasidan parcha. Shaxmat tasviri mavzuni ifodalaydi."
+    },
+    "target": "academic"
+  },
+  {
+    "status": "published",
+    "id": "port",
+    "image": "assets/images/port.webp",
+    "type": "art",
+    "title": {
+      "en": "The terminal",
+      "uz": "Terminal"
+    },
+    "description": {
+      "en": "A container quay viewed from above.",
+      "uz": "Yuqoridan ko‘ringan konteyner bandargohi."
+    },
+    "target": "horizons"
+  },
+  {
+    "status": "published",
+    "id": "stadium",
+    "image": "assets/images/stadium.webp",
+    "type": "art",
+    "title": {
+      "en": "A field of play",
+      "uz": "Maydon"
+    },
+    "description": {
+      "en": "An oval stadium, its track tracing the edge of the pitch.",
+      "uz": "Futbol maydonini o‘rab turgan yugurish yo‘lkasi."
+    },
+    "target": "beyond"
+  },
+  {
+    "status": "published",
+    "id": "lunar",
+    "image": "assets/images/lunar.webp",
+    "type": "art",
+    "title": {
+      "en": "Earthrise",
+      "uz": "Yerning chiqishi"
+    },
+    "description": {
+      "en": "A crescent above the lunar horizon.",
+      "uz": "Oy ufqi ustida ko‘ringan Yer."
+    },
+    "target": "beyond"
+  },
+  {
+    "status": "published",
+    "id": "desk",
+    "image": "assets/images/desk.webp",
+    "type": "art",
+    "title": {
+      "en": "An open volume",
+      "uz": "Ochiq kitob"
+    },
+    "description": {
+      "en": "Daylight falls across a book and its ribbon.",
+      "uz": "Kitob va xatcho‘p ustiga tushgan yorug‘lik."
+    },
+    "target": "reading"
+  },
+  {
+    "status": "published",
+    "id": "corridor",
+    "image": "assets/images/corridor.webp",
+    "type": "art",
+    "title": {
+      "en": "The mountain pass",
+      "uz": "Dovon"
+    },
+    "description": {
+      "en": "A freight train follows a winding valley.",
+      "uz": "Yuk poyezdi vodiy bo‘ylab harakatlanmoqda."
+    },
+    "target": "about"
+  }
+]

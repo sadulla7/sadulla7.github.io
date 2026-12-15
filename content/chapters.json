@@ -1,0 +1,291 @@
+[
+  {
+    "status": "published",
+    "id": "work",
+    "title": {
+      "en": "Selected work",
+      "uz": "Tanlangan loyihalar"
+    },
+    "deck": {
+      "en": "Three questions about shared space, an ambiguous message and an uncertain price.",
+      "uz": "Umumiy yo‘lak, noaniq so‘rov va o‘zgaruvchan narx haqidagi uchta savol."
+    },
+    "more": [
+      "archive",
+      "lab"
+    ],
+    "group": 0
+  },
+  {
+    "status": "published",
+    "id": "archive",
+    "title": {
+      "en": "Project archive",
+      "uz": "Loyihalar arxivi"
+    },
+    "deck": {
+      "en": "Browse prototypes, exercises and coursework by the question each one asks.",
+      "uz": "Prototip, mashq va o‘quv ishlarini ularda qo‘yilgan savollar orqali toping."
+    },
+    "more": [
+      "academic",
+      "work"
+    ],
+    "group": 0
+  },
+  {
+    "status": "published",
+    "id": "lab",
+    "title": {
+      "en": "The Laboratory",
+      "uz": "Tajriba xonasi"
+    },
+    "deck": {
+      "en": "Change one condition and watch the consequences. Every model here runs locally with illustrative data.",
+      "uz": "Bitta shartni o‘zgartiring va natijani kuzating. Modellar shartli ma’lumotlar bilan qurilmangizda ishlaydi."
+    },
+    "more": [
+      "knowledge",
+      "journal"
+    ],
+    "group": 0
+  },
+  {
+    "status": "published",
+    "id": "knowledge",
+    "title": {
+      "en": "Knowledge Atlas",
+      "uz": "Bilimlar atlasi"
+    },
+    "deck": {
+      "en": "Follow a connection between fields. Each point opens a learning question and a place to explore it.",
+      "uz": "Fanlar orasidagi bog‘lanishni kuzating. Har bir nuqta savol va uni o‘rganish uchun manzil ochadi."
+    },
+    "more": [
+      "education",
+      "lab"
+    ],
+    "group": 0
+  },
+  {
+    "status": "published",
+    "id": "journal",
+    "title": {
+      "en": "Research & journal",
+      "uz": "Tadqiqot va qaydlar"
+    },
+    "deck": {
+      "en": "Short studies of the choices hidden inside ordinary numbers.",
+      "uz": "Oddiy raqamlar ortidagi qarorlar haqida qisqa tahlillar."
+    },
+    "more": [
+      "reading",
+      "academic"
+    ],
+    "group": 1
+  },
+  {
+    "status": "published",
+    "id": "reading",
+    "title": {
+      "en": "Reading room",
+      "uz": "Mutolaa xonasi"
+    },
+    "deck": {
+      "en": "Seven books on attention, chance, change and the way people live. Select a volume for its reading question.",
+      "uz": "Diqqat, tasodif, o‘zgarish va inson hayoti haqidagi kitoblar. Mutolaa savolini ochish uchun kitob tanlang."
+    },
+    "more": [
+      "beyond",
+      "journal"
+    ],
+    "group": 1
+  },
+  {
+    "status": "published",
+    "id": "academic",
+    "title": {
+      "en": "Academic archive",
+      "uz": "Akademik arxiv"
+    },
+    "deck": {
+      "en": "Presentations, applied mathematics and data exercises, gathered by subject.",
+      "uz": "Taqdimotlar, amaliy matematika va ma’lumotlar tahlili bo‘yicha mashqlar."
+    },
+    "more": [
+      "education",
+      "journal"
+    ],
+    "group": 1
+  },
+  {
+    "status": "published",
+    "id": "education",
+    "title": {
+      "en": "My education",
+      "uz": "Ta’lim yo‘lim"
+    },
+    "deck": {
+      "en": "I study logistics at TSUE and practise turning small questions into programs through School 21.",
+      "uz": "TDIUda logistika bo‘yicha tahsil olaman. School 21 orqali kichik savollarga dastur yozib javob topishni mashq qilaman."
+    },
+    "more": [
+      "academic",
+      "journey"
+    ],
+    "group": 1
+  },
+  {
+    "status": "published",
+    "id": "credentials",
+    "title": {
+      "en": "Credentials",
+      "uz": "Sertifikatlar"
+    },
+    "deck": {
+      "en": "A record of verified qualifications.",
+      "uz": "Tasdiqlangan malaka va sertifikatlar."
+    },
+    "more": [
+      "education",
+      "resume"
+    ],
+    "group": 1
+  },
+  {
+    "status": "published",
+    "id": "about",
+    "title": {
+      "en": "About me",
+      "uz": "Men haqimda"
+    },
+    "deck": {
+      "en": "I’m Sadulla, a logistics student in Tashkent. I’m interested in what happens between a plan on paper and a shipment arriving.",
+      "uz": "Men Sadullaman. Toshkentda logistika bo‘yicha o‘qiyman. Qog‘ozdagi reja bilan yuk yetib kelishi orasida nimalar sodir bo‘lishi meni qiziqtiradi."
+    },
+    "more": [
+      "now",
+      "journey"
+    ],
+    "group": 2
+  },
+  {
+    "status": "published",
+    "id": "now",
+    "title": {
+      "en": "Right now",
+      "uz": "Hozirgi mashg‘ulotlarim"
+    },
+    "deck": {
+      "en": "A dated snapshot of what has my attention.",
+      "uz": "Hozir e’tiborim qaratilgan mavzular va keyingi savollarim."
+    },
+    "more": [
+      "lab",
+      "horizons"
+    ],
+    "group": 2
+  },
+  {
+    "status": "published",
+    "id": "journey",
+    "title": {
+      "en": "My journey",
+      "uz": "Bosib o‘tgan yo‘lim"
+    },
+    "deck": {
+      "en": "From a small program to a moving warehouse. Follow the questions that connect each step.",
+      "uz": "Kichik dasturdan harakatdagi omborgacha. Har bir bosqich keyingisiga qanday savol berganini ko‘ring."
+    },
+    "more": [
+      "education",
+      "now"
+    ],
+    "group": 2
+  },
+  {
+    "status": "published",
+    "id": "beyond",
+    "title": {
+      "en": "Beyond work",
+      "uz": "Ishdan tashqari"
+    },
+    "deck": {
+      "en": "Eight ways to look at space, movement, time and people.",
+      "uz": "Makon, harakat, vaqt va odamlar haqida o‘ylashning sakkiz yo‘li."
+    },
+    "more": [
+      "reading",
+      "gallery"
+    ],
+    "group": 2
+  },
+  {
+    "status": "published",
+    "id": "horizons",
+    "title": {
+      "en": "Future horizons",
+      "uz": "Kelajak sari"
+    },
+    "deck": {
+      "en": "What I hope to explore as I move from student projects towards international logistics.",
+      "uz": "O‘quv loyihalaridan xalqaro logistikaga yo‘l olishda nimalarni o‘rganmoqchiman."
+    },
+    "more": [
+      "now",
+      "resume"
+    ],
+    "group": 2
+  },
+  {
+    "status": "published",
+    "id": "gallery",
+    "title": {
+      "en": "Visual archive",
+      "uz": "Tasvirlar arxivi"
+    },
+    "deck": {
+      "en": "Project screenshots, academic figures and original visual studies. Open an image for its source and context.",
+      "uz": "Loyiha ekranlari, o‘quv chizmalari va konseptual tasvirlar. Manba va izoh uchun tasvirni oching."
+    },
+    "more": [
+      "work",
+      "academic"
+    ],
+    "group": 2
+  },
+  {
+    "status": "published",
+    "id": "resume",
+    "title": {
+      "en": "Résumé & contact",
+      "uz": "Rezyume va aloqa"
+    },
+    "deck": {
+      "en": "Tashkent, Uzbekistan",
+      "uz": "Toshkent, O‘zbekiston"
+    },
+    "more": [
+      "work",
+      "about"
+    ],
+    "group": 2
+  },
+  {
+    "status": "published",
+    "id": "atlas",
+    "title": {
+      "en": "Atlas index",
+      "uz": "Atlas mundarijasi"
+    },
+    "deck": {
+      "en": "Search the volume by chapter, project, book or article.",
+      "uz": "Bob, loyiha, kitob yoki maqola nomidan qidiring."
+    },
+    "more": [
+      "now",
+      "work"
+    ],
+    "group": 2
+  }
+]

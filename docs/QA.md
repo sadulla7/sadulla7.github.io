@@ -1,42 +1,48 @@
-# Sinov natijalari · 2026-12-15
+# Volume III sinovlari · 2026-12-16
 
-Tekshiruv mahalliy HTTP serverda, Chromium 158.0.8127.0, Playwright 1.62.1 va axe-core 4.14.1 yordamida bajarildi.
+Mahalliy serverda Chromium 158.0.8127.0, Playwright 1.62.1 va axe-core 4.14.1 bilan tekshirildi. Natijalar ushbu branchning tayyor HTML fayllariga tegishli.
 
-| Tekshiruv | Natija |
+## Asosiy natija
+
+| Sinov | Natija |
 | --- | --- |
-| Sitemap, SEO va havolalar | 8 ta ochiq URL va 404 sahifa. 299 ta ichki manzil va bo‘lim havolasi tekshirildi |
-| O‘lchamlar | 9 sahifa × 13 kenglik. 117 holatda tekshirilgan elementlarda gorizontal sig‘maslik yoki menyu to‘qnashuvi topilmadi |
-| Avtomatik accessibility | 390 va 1440 px kenglikda 18 tekshiruv. Tanlangan WCAG A va AA qoidalari bo‘yicha axe xato topmadi |
-| Ikki til | Loyiha va bo‘lim manzilini saqlash, bosh sahifaga qaytish, keyingi loyiha |
-| Harakat | Sichqoncha bilan aylantirish, klaviatura, Home, tugma orqali aylantirish, London masofasi, rang rejimi, pauza, davom ettirish va reduced motion |
-| Mobil boshqaruv | Menyuni bosish, Escape, galereya va ro‘yxat, vaqt chizig‘i. Touch emulyatsiyasida loyiha va grafik tanlandi |
-| Tahlillar | Ombor bo‘yicha uch mezon, namunaviy so‘rovni ochish, ijara taxminini o‘zgartirish va MAE va RMSE hisobini grafik nuqtalari bilan tekshirish |
-| JavaScript o‘chiq | Mobil navigatsiya, statik globus, loyihani ochish va uchta ombor ko‘rsatkichini o‘qish |
-| Kontent | Alohida vaqtinchalik nusxada CV tugmasi, portret, sertifikat, ikki tildagi maqola, to‘rtinchi loyihani ikki tilda yaratish, sahifalarni olib tashlash va bir xil slugni rad etish tekshirildi |
-| Konsol va tarmoq | Yakuniy sinovda 0 ta konsol yoki sahifa xatosi, 0 ta xato HTTP javobi, 0 ta tashqi resurs so‘rovi |
+| Statik sahifalar | Har tilda 23 ta URL. 46 ta sahifa va alohida 404. 2 518 ta ichki havola, bo‘lim yoki resurs murojaati tekshirildi. Takroriy havolalar ham sanaladi |
+| SEO | Sarlavha takrorlanmasligi, bitta h1, kanonik URL, uchta hreflang, Open Graph rasmi va JSON-LD sintaksisi tekshirildi |
+| Maket | 47 sahifa × 13 kenglik = 611 holat. Tekshirilgan elementlarda gorizontal sig‘maslik yoki navigatsiya to‘qnashuvi topilmadi |
+| Avtomatik qulaylik | 390 va 1440 px da 94 ta axe tekshiruvi. Tanlangan WCAG A va AA qoidalarida buzilish aniqlanmadi |
+| Konsol va tarmoq | Yakuniy tekshiruvda 0 ta konsol yoki sahifa xatosi, 0 ta xato HTTP javobi, 0 ta tashqi resurs so‘rovi |
+| Globus | Sichqoncha, klaviatura o‘qlari, Home, pauza, qayta ijro, relyef, London masofasi, Escape va reduced motion tekshirildi |
+| Navigatsiya | Mobil mundarija, qidirish, Ctrl+K, Escape, til almashtirishda bo‘limni saqlash, arxiv filtri, ikki xil ko‘rinish, kitob va yo‘l bosqichini ochish, rasmni kattalashtirish ishladi |
+| Interaktiv modellar | 64 ta nuqta to‘plami, 63 ta zaxira ssenariysi, talab siljishining 51 ta qiymati tekshirildi. Ichki tartib va qisqa yo‘l, zaxira balansi va muvozanat tekshiruvlari o‘tdi |
+| Loyiha tahlili | AXON 3 jadvali, AELDIS misollari hamda ijara narxini o‘zgartirganda MAE va RMSE qiymatlari va SVG nuqtalari tekshirildi |
+| JavaScript o‘chiq | Mobil mundarija alohida sahifa orqali ochildi. Globus rasmi va ombor bo‘yicha uchala jadval ko‘rindi. Hisoblash uchun JavaScript kerak |
+| Kontent | Vaqtinchalik nusxada CV va portret, sertifikat, yangi loyiha, maqola, qoralama, takroriy ID, e’lonni olib tashlash, PDF uchun ko‘rish va yuklash havolalari tekshirildi. PDF uchun sinov fayli faqat HTML bog‘lanishini tekshiradi |
 
-Kengliklar 320, 360, 390, 430, 721, 768, 820, 901, 1024, 1280, 1366, 1440 va 1920 px. Skrinshotlarda harf oralig‘i, ekran chetidagi globus va telefon boshqaruvlari ko‘rib chiqildi. Birinchi tekshiruvda loyiha havolasi ko‘rinadigan matndan qisqaroq nom bilan o‘qilishi va sarlavhadagi hisoblagich tashqariga chiqishi aniqlandi. Ikkalasi tuzatilib, sinovlar takrorlandi.
+13 ta kenglik pikselda 320, 360, 390, 430, 721, 768, 820, 901, 1024, 1280, 1366, 1440 va 1920. `tests/browser.cjs` dagi asosiy sinov sahifalar ro‘yxatini `sitemap.xml` dan oladi.
 
-Mobil sinovda London tanlanganda taxminan 5 232 km chiqdi. Ombor grafiki kutish vaqtiga almashtirilganda 93, 63 va 70 soniya ko‘rindi. Ijara misolida 3 495 dollarlik taxmin uchun MAE 152,50 dollar, RMSE 215,67 dollar bo‘ldi. 3 647 dollarga o‘tganda MAE o‘zgarmadi va RMSE kamaydi.
+## Shu nashr uchun qo‘shimcha tekshiruvlar
 
-Bosh sahifadagi barcha rasmlarni majburan yuklab, resurslar hajmi ham tekshirildi. Relyef fayli 250 476 bayt. Temiryo‘l va uch loyiha muqovasi `loading="lazy"` bilan berilgan. Oflayn ko‘rish uchun chiqarilgan alohida HTML nusxasi tarmoq o‘chiq holatda ikkala til va oltita loyiha sahifasi bo‘ylab sinovdan o‘tdi.
+- 320, 390, 768 va 1440 pikselda 9 tadan ochiq yoki o‘zgartirilgan holat tekshirildi. Mundarija, zaxira va bozor modeli, arxiv galereyasi, kattalashtirilgan rasm, xaritadagi ikki fan, kitob va foiz hisobida jami 36 ta qo‘shimcha tekshiruv xatosiz o‘tdi.
+- 390 px sensorli ekran emulyatsiyasida mundarija orqali laboratoriyaga o‘tildi. Qisqa yo‘l tanlandi va zaxira modeliga o‘tildi.
+- Inglizcha rezyume Chromium bosma ko‘rinishida bir A4 sahifaga sig‘di. Tayyor shaxsiy CV fayli yuklanmadi.
+- Mustaqil HTML ko‘rib chiqish nusxasining 46 yo‘nalishi tarmoq o‘chirilgan holda ochildi. Globus, tahlillar, til almashtirish va bozor modeli tekshirildi. Tashqi manbalar va profil havolalariga internet kerak.
 
-## Natijalarning chegarasi
+## Takrorlash
 
-- Sinov Chromium emulyatsiyasida o‘tkazildi. Haqiqiy Android, iOS, Firefox, Safari va ekran o‘qigichdagi qo‘lda tekshiruvlar alohida qoladi. Avtomatik tekshiruv to‘liq WCAG sertifikati bermaydi.
-- GitHub profiliga tashqi so‘rov HTTP 200 qaytardi. LinkedIn avtomatik so‘rovga HTTP 999 qaytardi. Egasi bergan havola saqlandi. Tashqi profilning mavjudligi va ochiqligini qo‘lda ko‘rish kerak.
-- Yangi dizayn uchun production tezligi, indekslanish va Pages deploymenti birlashtirishdan keyin o‘lchanadi.
-- AXON 3 ko‘rsatkichlari o‘quv qo‘llanmasidagi 6 robot va 100 sun’iy buyurtmali tajribadan olingan. ML misoli o‘quv natijalarini tasvirlaydi. Ushbu sayt sinovida modellar yangidan o‘qitilmadi.
-
-## Sinovni takrorlash
-
-Birinchi terminalda `README.md`dagi mahalliy serverni ishga tushiring. Ikkinchi terminalda quyidagi buyruqlar saytning ichki tekshiruvlarini bajaradi va brauzer testlari uchun vaqtinchalik vositalarni o‘rnatadi. Bu vositalar sayt ishlashi uchun kerak emas.
+Node.js 20 yoki yangi versiyasida asosiy tekshiruv tashqi paketlarsiz ishlaydi. Birinchi terminalda yig‘ib, havolalarni tekshiring va serverni ochiq qoldiring.
 
 ```sh
+node build.mjs
 node tests/static.mjs
+python3 -m http.server 4173 --bind 127.0.0.1
+```
+
+Ikkinchi terminalda shu papkadan brauzer paketlarini o‘rnating va sinovni ishga tushiring. `CHROME_PATH` orqali mavjud Chromium faylini ko‘rsatish ham mumkin.
+
+```sh
 npm install --no-save --package-lock=false playwright@1.62.1 axe-core@4.14.1
 npx playwright install chromium
 node tests/browser.cjs
 ```
 
-Boshqa Chromium o‘rnatilgan bo‘lsa, `CHROME_PATH` orqali uning bajariluvchi faylini tanlash mumkin. Test serveri o‘zgarsa `TEST_URL` qiymatini oxirgi qiya chiziqsiz bering.
+Avtomatik tekshiruvlar barcha foydalanish holatlarini qamramaydi. Haqiqiy Android va iOS qurilmalari, Safari, Firefox va ekran o‘quvchi bilan alohida sinov o‘tkazilmadi. GitHub va LinkedIn ichidagi hisoblar sinov doirasiga kirmaydi. Jonli Pages manzili eski versiyada qolgan.

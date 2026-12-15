@@ -1,0 +1,114 @@
+[
+  {
+    "status": "published",
+    "id": "nash",
+    "category": "presentation",
+    "title": {
+      "en": "Nash equilibrium",
+      "uz": "Nash muvozanati"
+    },
+    "description": {
+      "en": "When everyone else holds their strategy fixed, can one participant improve by changing theirs? A presentation about interdependent choices.",
+      "uz": "Boshqalar strategiyasini saqlasa, bir ishtirokchi o‘z qarorini o‘zgartirib yuta oladimi? Bir-biriga bog‘liq tanlovlar haqida taqdimot."
+    },
+    "image": "assets/images/nash.webp",
+    "target": "gallery#nash",
+    "academic": true
+  },
+  {
+    "status": "published",
+    "id": "percent",
+    "category": "maths",
+    "title": {
+      "en": "A changing base",
+      "uz": "O‘zgaruvchan asos"
+    },
+    "description": {
+      "en": "A worked example of successive percentage changes using an index of 100.",
+      "uz": "100 ga teng indeks misolida ketma-ket foiz o‘zgarishlari."
+    },
+    "image": "assets/images/data.webp",
+    "target": "journal/changing-base",
+    "academic": true
+  },
+  {
+    "status": "published",
+    "id": "histogram",
+    "category": "data",
+    "title": {
+      "en": "Reading a histogram",
+      "uz": "Gistogrammani o‘qish"
+    },
+    "description": {
+      "en": "An ML2 notebook figure showing why scaling the price axis changes the visible distribution.",
+      "uz": "ML2 daftaridagi grafik orqali narx shkalasi taqsimotni qanday ko‘rsatishini o‘rganish."
+    },
+    "image": "assets/images/histograms.webp",
+    "target": "gallery#histograms",
+    "academic": true
+  },
+  {
+    "status": "published",
+    "id": "exchange",
+    "category": "economics",
+    "title": {
+      "en": "Supply and demand",
+      "uz": "Talab va taklif"
+    },
+    "description": {
+      "en": "An economics topic revisited through a two-curve model. Move a price or a demand intercept.",
+      "uz": "Iqtisodiyot mavzusini ikki chiziqli modelda sinash. Narxni yoki talab chizig‘ini o‘zgartiring."
+    },
+    "image": "assets/images/port.webp",
+    "target": "lab#market",
+    "academic": true
+  },
+  {
+    "status": "published",
+    "id": "shift",
+    "category": "code",
+    "title": {
+      "en": "Circular shifts in C",
+      "uz": "C tilida siklik siljish"
+    },
+    "description": {
+      "en": "An exercise in moving array elements while preserving their order. Shift [1, 2, 3] right once and the last value becomes the first.",
+      "uz": "Massiv elementlarini tartibini saqlagan holda ko‘chirish mashqi. [1, 2, 3] bir marta o‘ngga surilsa, oxirgi qiymat birinchi o‘ringa chiqadi."
+    },
+    "image": "assets/images/data.webp",
+    "target": "education",
+    "academic": false
+  },
+  {
+    "status": "published",
+    "id": "routes",
+    "category": "experiment",
+    "title": {
+      "en": "A short walk through six aisles",
+      "uz": "Oltita yo‘lak bo‘ylab yo‘l"
+    },
+    "description": {
+      "en": "An interactive search over different sequences of stops.",
+      "uz": "Bekatlar tartibini interaktiv usulda tanlash."
+    },
+    "image": "assets/images/warehouse.webp",
+    "target": "lab#picking",
+    "academic": false
+  },
+  {
+    "status": "published",
+    "id": "buffer",
+    "category": "experiment",
+    "title": {
+      "en": "Fourteen days of stock",
+      "uz": "O‘n to‘rt kunlik zaxira"
+    },
+    "description": {
+      "en": "Compare delivery time and inventory shortages using the same simulated demand.",
+      "uz": "Bir xil shartli talab uchun yetkazish vaqti va yetishmovchilikni solishtirish."
+    },
+    "image": "assets/images/corridor.webp",
+    "target": "lab#stock",
+    "academic": false
+  }
+]

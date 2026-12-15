@@ -1,0 +1,178 @@
+[
+  {
+    "status": "published",
+    "id": "field-0",
+    "title": {
+      "en": "Logistics",
+      "uz": "Logistika"
+    },
+    "question": {
+      "en": "How far does a picker walk to collect one order?",
+      "uz": "Bitta buyurtmani yig‘ish uchun qancha yurish kerak?"
+    },
+    "target": "lab#picking",
+    "links": [
+      "field-1",
+      "field-3",
+      "field-8",
+      "field-9"
+    ]
+  },
+  {
+    "status": "published",
+    "id": "field-1",
+    "title": {
+      "en": "Supply chains",
+      "uz": "Ta’minot zanjiri"
+    },
+    "question": {
+      "en": "When does a supplier delay become an empty shelf?",
+      "uz": "Yetkazib beruvchi kechiksa, qachon tokcha bo‘shab qoladi?"
+    },
+    "target": "lab#stock",
+    "links": [
+      "field-2",
+      "field-4",
+      "field-9"
+    ],
+    "full": {
+      "en": "Supply chain management",
+      "uz": "Ta’minot zanjirini boshqarish"
+    }
+  },
+  {
+    "status": "published",
+    "id": "field-2",
+    "title": {
+      "en": "Economics",
+      "uz": "Iqtisodiyot"
+    },
+    "question": {
+      "en": "At what price do orders match available supply?",
+      "uz": "Qaysi narxda talab va taklif hajmi tenglashadi?"
+    },
+    "target": "lab#market",
+    "links": [
+      "field-3",
+      "field-4"
+    ]
+  },
+  {
+    "status": "published",
+    "id": "field-3",
+    "title": {
+      "en": "Mathematics",
+      "uz": "Matematika"
+    },
+    "question": {
+      "en": "What exactly does a percentage change measure?",
+      "uz": "Foiz o‘zgarishi aslida nimani o‘lchaydi?"
+    },
+    "target": "journal/changing-base",
+    "links": [
+      "field-4",
+      "field-5"
+    ]
+  },
+  {
+    "status": "published",
+    "id": "field-4",
+    "title": {
+      "en": "Statistics",
+      "uz": "Statistika"
+    },
+    "question": {
+      "en": "How can one unusual listing distort the picture?",
+      "uz": "Bitta noodatiy e’lon umumiy manzarani qanday buzadi?"
+    },
+    "target": "journal/two-errors",
+    "links": [
+      "field-6"
+    ]
+  },
+  {
+    "status": "published",
+    "id": "field-5",
+    "title": {
+      "en": "Programming",
+      "uz": "Dasturlash"
+    },
+    "question": {
+      "en": "Which steps in a repeated decision could become a program?",
+      "uz": "Takrorlanuvchi qarorning qaysi bosqichlarini dasturga aylantirish mumkin?"
+    },
+    "target": "archive#shift",
+    "links": [
+      "field-6",
+      "field-7",
+      "field-8"
+    ]
+  },
+  {
+    "status": "published",
+    "id": "field-6",
+    "title": {
+      "en": "Data science",
+      "uz": "Data Science"
+    },
+    "question": {
+      "en": "How well does a rent model work on unseen listings?",
+      "uz": "Ijara modeli oldin ko‘rmagan e’lonlarda qanday ishlaydi?"
+    },
+    "target": "projects/rent-prediction",
+    "links": [
+      "field-7",
+      "field-9"
+    ]
+  },
+  {
+    "status": "published",
+    "id": "field-7",
+    "title": {
+      "en": "AI",
+      "uz": "Sun’iy intellekt"
+    },
+    "question": {
+      "en": "When should an assistant ask for clarification?",
+      "uz": "Yordamchi qachon qo‘shimcha savol berishi kerak?"
+    },
+    "target": "projects/aeldis",
+    "links": [
+      "field-8"
+    ],
+    "full": {
+      "en": "Artificial intelligence",
+      "uz": "Sun’iy intellekt"
+    }
+  },
+  {
+    "status": "published",
+    "id": "field-8",
+    "title": {
+      "en": "Robotics",
+      "uz": "Robototexnika"
+    },
+    "question": {
+      "en": "Can two robots use a narrow crossing without waiting?",
+      "uz": "Ikki robot tor chorrahadan kutmasdan o‘ta oladimi?"
+    },
+    "target": "projects/warehouse-digital-twin",
+    "links": [
+      "field-9"
+    ]
+  },
+  {
+    "status": "published",
+    "id": "field-9",
+    "title": {
+      "en": "Systems thinking",
+      "uz": "Tizimli fikrlash"
+    },
+    "question": {
+      "en": "How can a longer route shorten a queue?",
+      "uz": "Uzoqroq yo‘l navbatni qanday qisqartiradi?"
+    },
+    "target": "journal/warehouse-wait",
+    "links": []
+  }
+]

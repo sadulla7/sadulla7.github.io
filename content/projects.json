@@ -38,7 +38,8 @@
       "synopsis": "Six robots delivered the same number of boxes in two layouts. Why did they spend less time waiting in one? I tested how moving an aisle changes the way robots share space.",
       "role": "Simulation design and comparison",
       "action": "Compare layouts",
-      "caption": "Two paths, one crossing. The robots need the same square at different times. This detail illustrates the planning problem."
+      "caption": "Two paths, one crossing. The robots need the same square at different times. This detail illustrates the planning problem.",
+      "limits": "The three runs share one fixed order stream. Real shifts have variable arrivals, packing time and interruptions. The second version pictured here and the third version used for comparison are separate iterations."
     },
     "uz": {
       "title": "Ombor simulyatsiyasi",
@@ -59,9 +60,13 @@
       "synopsis": "Ikki xil ombor rejasida oltita robot bir xil miqdorda quti tashidi. Unda nega birida kamroq kutishdi? AXON 3 da yo‘lakni o‘zgartirib, farqni tekshirdim.",
       "role": "Simulyatsiya ssenariysi va tahlili",
       "action": "Rejalarni solishtirish",
-      "caption": "Ikki yo‘l bitta joyda kesishadi. Chizmada robotlar bitta katakdan turli vaqtda o‘tishi kerakligi ko‘rsatilgan."
+      "caption": "Ikki yo‘l bitta joyda kesishadi. Chizmada robotlar bitta katakdan turli vaqtda o‘tishi kerakligi ko‘rsatilgan.",
+      "limits": "Uch sinovda buyurtma oqimi bir xil. Haqiqiy omborda kelish vaqti, qadoqlash va tanaffuslar o‘zgaradi. Rasmdagi ikkinchi versiya va taqqoslashdagi uchinchi versiya alohida bosqichlar."
     },
-    "drawing": "aisle"
+    "drawing": "aisle",
+    "status": "published",
+    "evidence": "axon2",
+    "related": "lab"
   },
   {
     "id": "aeldis",
@@ -99,7 +104,8 @@
       "synopsis": "A personal assistant for turning a quick message into a task I can find later. I’m exploring what it should ask before acting on an ambiguous request.",
       "role": "Personal workflow and interface design",
       "action": "Explore sample requests",
-      "caption": "One task, two views. A short message captures the request. The web view gives it context."
+      "caption": "One task, two views. A short message captures the request. The web view gives it context.",
+      "limits": "The examples illustrate intended behaviour. They don’t establish how often the assistant understands a real request correctly. Private tasks and implementation details stay out of this study."
     },
     "uz": {
       "title": "AELDIS",
@@ -134,9 +140,13 @@
       "synopsis": "Qisqa xabarni keyinchalik topish oson bo‘lgan vazifaga aylantiradigan shaxsiy yordamchi. Noaniq so‘rovga qanday savol bilan javob berish kerakligini o‘rganyapman.",
       "role": "Vazifalar oqimi va interfeys dizayni",
       "action": "So‘rov misollarini ko‘rish",
-      "caption": "Bitta vazifa ikki ko‘rinishda. Chatda qisqa so‘rov yuboriladi. Veb-sahifada uni boshqa vazifalar bilan birga ko‘rish mumkin."
+      "caption": "Bitta vazifa ikki ko‘rinishda. Chatda qisqa so‘rov yuboriladi. Veb-sahifada uni boshqa vazifalar bilan birga ko‘rish mumkin.",
+      "limits": "Misollar yordamchidan qanday javob kutilishini ko‘rsatadi. Haqiqiy so‘rovlarni necha foiz to‘g‘ri tushunishi o‘lchanmagan. Shaxsiy vazifalar va ichki dastur tafsilotlari bu yerda berilmaydi."
     },
-    "drawing": "interfaces"
+    "drawing": "interfaces",
+    "status": "published",
+    "evidence": "workspace",
+    "related": "knowledge"
   },
   {
     "id": "rent-prediction",
@@ -165,7 +175,8 @@
       },
       "synopsis": "Two apartments, the same room counts and different asking prices. I compared a decision tree with linear regression to see how much two features could tell me.",
       "role": "Data exploration and model comparison",
-      "action": "Test an estimate"
+      "action": "Test an estimate",
+      "limits": "Bedrooms and bathrooms omit location, condition and floor area. Outliers can dominate the score. The histogram shows a separate linear regression exercise and cannot establish which model wins."
     },
     "uz": {
       "title": "Ijara narxini taxmin qilish",
@@ -191,11 +202,15 @@
       },
       "synopsis": "Xonalar soni teng, ammo ijara narxi har xil. Faqat ikkita belgi orqali qancha ma’lumot olish mumkinligini qaror daraxti va chiziqli regressiyada solishtirdim.",
       "role": "Ma’lumotlar tahlili va modellarni taqqoslash",
-      "action": "Taxminni tekshiring"
+      "action": "Taxminni tekshiring",
+      "limits": "Xonalar soni manzil, ta’mir va maydonni hisobga olmaydi. Keskin farq qiladigan narxlar natijani o‘zgartiradi. Gistogramma chiziqli regressiya bo‘yicha alohida mashqdan olingan. Undan qaysi model ustunligini aniqlab bo‘lmaydi."
     },
     "prices": [
       3495,
       3800
-    ]
+    ],
+    "status": "published",
+    "evidence": "histograms",
+    "related": "journal"
   }
 ]

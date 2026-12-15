@@ -1,0 +1,106 @@
+[
+  {
+    "status": "published",
+    "id": "interest-0",
+    "title": {
+      "en": "Football",
+      "uz": "Futbol"
+    },
+    "body": {
+      "en": "A run without the ball can open a passing lane. Where does a winger move before the pass?",
+      "uz": "To‘psiz yugurish ham uzatma uchun yo‘l ochadi. Qanot hujumchisi pas kelishidan oldin qayerga siljiydi?"
+    },
+    "visual": "stadium"
+  },
+  {
+    "status": "published",
+    "id": "interest-1",
+    "title": {
+      "en": "Chess",
+      "uz": "Shaxmat"
+    },
+    "body": {
+      "en": "I’m learning to look at the whole board and ask what my opponent can do next.",
+      "uz": "Butun taxtaga qarab, raqibning navbatdagi imkoniyatini ko‘rishni o‘rganyapman."
+    },
+    "visual": "chess"
+  },
+  {
+    "status": "published",
+    "id": "interest-2",
+    "title": {
+      "en": "Space exploration",
+      "uz": "Koinot tadqiqotlari"
+    },
+    "body": {
+      "en": "What would resupplying a station look like if the next departure were months away?",
+      "uz": "Keyingi parvozgacha bir necha oy bo‘lsa, kosmik stansiya ta’minoti qanday rejalashtiriladi?"
+    },
+    "visual": "lunar"
+  },
+  {
+    "status": "published",
+    "id": "interest-3",
+    "title": {
+      "en": "History",
+      "uz": "Tarix"
+    },
+    "body": {
+      "en": "I’m curious about old trade routes and the cities that grew around their crossings.",
+      "uz": "Eski savdo yo‘llari va ular kesishgan joylarda ulg‘aygan shaharlar menga qiziq."
+    },
+    "visual": "arch"
+  },
+  {
+    "status": "published",
+    "id": "interest-4",
+    "title": {
+      "en": "Science",
+      "uz": "Ilm-fan"
+    },
+    "body": {
+      "en": "The question I like most about an experiment is what evidence would change the explanation.",
+      "uz": "Tajribada meni eng qiziqtiradigan savol — qanday dalil tushuntirishni o‘zgartiradi?"
+    },
+    "visual": "wave"
+  },
+  {
+    "status": "published",
+    "id": "interest-5",
+    "title": {
+      "en": "Technology",
+      "uz": "Texnologiya"
+    },
+    "body": {
+      "en": "What should a machine handle, and when should it ask a person first?",
+      "uz": "Mashina nimani o‘zi bajarishi, qachon esa insondan so‘rashi kerak?"
+    },
+    "visual": "circuit"
+  },
+  {
+    "status": "published",
+    "id": "interest-6",
+    "title": {
+      "en": "Reading",
+      "uz": "Mutolaa"
+    },
+    "body": {
+      "en": "Fiction and books about probability offer different ways to think about a decision.",
+      "uz": "Badiiy asar va ehtimollik haqidagi kitoblar qarorga turli tomondan qarashga yordam beradi."
+    },
+    "visual": "desk"
+  },
+  {
+    "status": "published",
+    "id": "interest-7",
+    "title": {
+      "en": "Travel & cultures",
+      "uz": "Sayohat va madaniyat"
+    },
+    "body": {
+      "en": "I want to see how a port, a railway and a market shape the rhythm of a city.",
+      "uz": "Bandargoh, temiryo‘l va bozor shahar hayotiga qanday ta’sir qilishini ko‘rmoqchiman."
+    },
+    "visual": "port"
+  }
+]

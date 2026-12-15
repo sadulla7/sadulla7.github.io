@@ -2,39 +2,6 @@
   const all = (sel) => Array.from(document.querySelectorAll(sel));
   const one = (sel) => document.querySelector(sel);
   document.documentElement.classList.add("js");
-  const toggle = one(".mobile-toggle"),
-    nav = one("#navigation");
-  function setOpen(open) {
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute(
-      "aria-label",
-      open ? toggle.dataset.close : toggle.dataset.open,
-    );
-    nav.classList.toggle("visible", open);
-  }
-  toggle.onclick = () =>
-    setOpen(toggle.getAttribute("aria-expanded") !== "true");
-  document.addEventListener("click", (e) => {
-    if (!toggle.contains(e.target)) setOpen(false);
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && nav.classList.contains("visible")) {
-      setOpen(false);
-      toggle.focus();
-    }
-  });
-  document.addEventListener("focusin", (e) => {
-    if (!e.target.closest("header")) setOpen(false);
-  });
-  toggle.addEventListener("keydown", (e) => {
-    if (e.key === "Tab" && !e.shiftKey && nav.classList.contains("visible")) {
-      e.preventDefault();
-      nav.querySelector("a").focus();
-    }
-  });
-  matchMedia("(min-width:901px)").addEventListener("change", () =>
-    setOpen(false),
-  );
   const language = one("[data-switch]"),
     base = language.getAttribute("href");
   function localize() {

@@ -1,0 +1,176 @@
+{
+  "now": [
+    {
+      "status": "published",
+      "title": {
+        "en": "Studying",
+        "uz": "O‘qish"
+      },
+      "body": {
+        "en": "Logistics at Tashkent State University of Economics, with particular attention to how costs and waiting time interact.",
+        "uz": "TDIUda logistikani o‘rganyapman. Xarajat va kutish vaqti bir-biriga qanday ta’sir qilishi meni qiziqtiradi."
+      },
+      "target": "education"
+    },
+    {
+      "status": "published",
+      "title": {
+        "en": "Building",
+        "uz": "Yaratish"
+      },
+      "body": {
+        "en": "I’m turning warehouse and personal assistant experiments into studies that other people can inspect and question.",
+        "uz": "Ombor va shaxsiy yordamchi tajribalarini boshqalar ham ko‘rib, savol bera oladigan tahlillarga aylantiryapman."
+      },
+      "target": "work"
+    },
+    {
+      "status": "published",
+      "title": {
+        "en": "Exploring",
+        "uz": "Izlanish"
+      },
+      "body": {
+        "en": "How do unusual prices affect a regression model? I’m comparing the way two error measures respond to one bad estimate.",
+        "uz": "Keskin farq qiladigan narx regressiyaga qanday ta’sir qiladi? Bir katta xatoga ikki mezon qanday javob berishini solishtiryapman."
+      },
+      "target": "journal/two-errors"
+    },
+    {
+      "status": "published",
+      "title": {
+        "en": "Next",
+        "uz": "Keyingi qadam"
+      },
+      "body": {
+        "en": "I want to practise with order tables in Python and SQL, then compare a simple inventory rule against different delivery times.",
+        "uz": "Python va SQL orqali buyurtma jadvallari bilan ishlashni, so‘ng turli yetkazish muddatlarida zaxira qoidasini sinashni xohlayman."
+      },
+      "target": "lab#stock"
+    }
+  ],
+  "horizons": [
+    {
+      "status": "published",
+      "title": {
+        "en": "International logistics",
+        "uz": "Xalqaro logistika"
+      },
+      "body": {
+        "en": "Understand how responsibility and information move between carriers, warehouses and borders.",
+        "uz": "Tashuvchilar, omborlar va chegaralar orasida ma’lumot va mas’uliyat qanday o‘tishini tushunish."
+      },
+      "target": "knowledge"
+    },
+    {
+      "status": "published",
+      "title": {
+        "en": "Decisions with data",
+        "uz": "Ma’lumotga tayangan qarorlar"
+      },
+      "body": {
+        "en": "Make uncertainty visible to the person choosing a route or setting inventory levels.",
+        "uz": "Yo‘l tanlayotgan yoki zaxira belgilayotgan odamga noaniqlikni ko‘rsata olish."
+      },
+      "target": "journal"
+    },
+    {
+      "status": "published",
+      "title": {
+        "en": "Intelligent systems",
+        "uz": "Aqlli tizimlar"
+      },
+      "body": {
+        "en": "Design tools that explain why they recommend an action and leave room for human judgement.",
+        "uz": "Tavsiyasini tushuntiradigan va inson qarori uchun joy qoldiradigan vositalar yaratish."
+      },
+      "target": "projects/aeldis"
+    },
+    {
+      "status": "published",
+      "title": {
+        "en": "AI & robotics",
+        "uz": "AI va robototexnika"
+      },
+      "body": {
+        "en": "Explore how machines coordinate movement when they share floors with people.",
+        "uz": "Insonlar bilan bitta hududda ishlaydigan robotlar harakatini muvofiqlashtirishni o‘rganish."
+      },
+      "target": "lab"
+    },
+    {
+      "status": "published",
+      "title": {
+        "en": "Technology ventures",
+        "uz": "Texnologik tadbirkorlik"
+      },
+      "body": {
+        "en": "One day, build a team around a logistics problem that people genuinely need solved.",
+        "uz": "Kelajakda odamlarga zarur logistika muammosini hal qiladigan jamoa tuzish."
+      },
+      "target": "work"
+    },
+    {
+      "status": "published",
+      "title": {
+        "en": "Lifelong learning",
+        "uz": "Uzluksiz ta’lim"
+      },
+      "body": {
+        "en": "Keep a public trail of questions, experiments and corrections as my direction changes.",
+        "uz": "Yo‘nalishim o‘zgargan sari savollar, tajribalar va tuzatishlarni ochiq yozib borish."
+      },
+      "target": "reading"
+    }
+  ],
+  "story": [
+    {
+      "status": "published",
+      "title": {
+        "en": "Where it begins",
+        "uz": "Boshlanishi"
+      },
+      "body": {
+        "en": "A delivery looks simple from the outside. I’m drawn to the moment two plans compete for the same loading bay. Someone has to wait, and a small decision about timing can change the rest of the day.",
+        "uz": "Yuk yetkazish chetdan oddiy ko‘rinadi. Meni ikki mashinaga bir vaqtda bitta yuklash joyi kerak bo‘ladigan vaziyat qiziqtiradi. Kimdir kutadi. Vaqt haqidagi kichik qaror butun kunga ta’sir qilishi mumkin."
+      },
+      "target": "projects/warehouse-digital-twin"
+    },
+    {
+      "status": "published",
+      "title": {
+        "en": "Two ways to learn",
+        "uz": "Ikki xil yondashuv"
+      },
+      "body": {
+        "en": "At university I can ask what a delay costs. In a programming exercise I can make a small model, change one rule and watch a queue form. Moving between these two ways of thinking is why I’m studying logistics alongside software.",
+        "uz": "Universitetda kechikish qanchaga tushishini o‘ylayman. Dasturlash mashqida kichik model tuzib, bitta qoidani o‘zgartiraman va navbat qanday paydo bo‘lishini kuzataman. Shu ikki usulni bog‘lash uchun logistika bilan birga dasturlashni ham o‘rganyapman."
+      },
+      "target": "education"
+    },
+    {
+      "status": "published",
+      "title": {
+        "en": "How I check an idea",
+        "uz": "G‘oyani qanday tekshiraman"
+      },
+      "body": {
+        "en": "I start with a question small enough to test. I write down what stays fixed and try to explain the result in everyday language. If a prototype was built with AI assistance, I want the reader to know where that help was used.",
+        "uz": "Sinab bo‘ladigan kichik savoldan boshlayman. Nimalar o‘zgarmasligini belgilab, natijani sodda tilda tushuntirishga harakat qilaman. Prototipni yaratishda AI yordami qayerda ishlatilganini ham ko‘rsataman."
+      },
+      "target": "lab"
+    },
+    {
+      "status": "published",
+      "title": {
+        "en": "Looking outward",
+        "uz": "Kelajakka nazar"
+      },
+      "body": {
+        "en": "I want to work across borders on how goods move. Data science, automation and robotics are ways I hope to make planning more useful to the people who carry it out.",
+        "uz": "Kelajakda xalqaro yuk tashish tizimlari bilan ishlashni istayman. Ma’lumotlar tahlili, avtomatlashtirish va robototexnika orqali rejalarni ularni bajaradigan insonlarga qulayroq qilishni xohlayman."
+      },
+      "target": "horizons"
+    }
+  ]
+}

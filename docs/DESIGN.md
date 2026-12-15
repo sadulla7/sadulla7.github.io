@@ -1,4 +1,4 @@
-# Transit Atlas · Design system
+# SK. Atlas · Volume III · Design system
 
 The opening spread pairs Sadulla’s name with a globe centred on routes from Tashkent. The SK ligature ends in a vermilion square. Route stops, case-study numbers, diagram marks and timeline nodes echo it. Freight moving through a mountain pass connects the global opening to an individual story about waiting time in a warehouse.
 
@@ -26,7 +26,7 @@ Inter Variable carries body text and the first name at weight 565. Instrument Se
 
 - The opening spread uses a 46/54 split. It stacks below 721 px. Navigation collapses at 900 px. The globe allows vertical page scrolling and pinch zoom.
 - Alternating project spreads pair a cropped cover with a short question, context and a link. The compact index keeps thumbnails for orientation. Browsers supporting same-origin view transitions can carry a cover across pages. All project links are ordinary anchors.
-- Each study has an overview, attribution, a concept image, chapter links, ten chapters and a next-project link. Optional inline illustrations and comparison tools use SVG, HTML or both. Use `src/figures.mjs` for new illustration types. Numeric results remain readable as text.
+- Each study has an overview, attribution, a concept image, chapter links, eleven chapters and a next-project link. Optional inline illustrations and comparison tools use SVG, HTML or both. Use `src/figures.mjs` for new illustration types. Numeric results remain readable as text.
 - The timeline combines education and projects in year order. Clicking the year or the title opens a native disclosure. More than one step can stay open for comparison.
 - The globe can be turned by dragging, the arrow buttons or keyboard arrows. Home restores the initial view. Choosing a dot highlights one path and shows the approximate great-circle distance. The light button swaps terrain styles. Pause stops the moving markers. The browser clock shows local time in Asia/Tashkent.
 - The terrain is rendered at lower resolution while dragging, then redrawn once at rest. Highlights reuse the last terrain bitmap. The animation pauses outside the viewport and while the tab is hidden. Reduced motion disables automatic motion, smooth scrolling and scene transitions.
@@ -41,3 +41,17 @@ The warehouse, AELDIS and railway images are AI-generated illustrations. The ren
 Inter, Instrument Serif Italic and DM Mono are self-hosted Latin WOFF2 files. Their SIL Open Font Licenses are in `assets/fonts/`. GitHub and LinkedIn marks identify outgoing links.
 
 Refresh `assets/images/share.jpg` at 1200 × 630 after major identity changes. Keep `globe.webp` aligned with the canvas preset. Check that any future screenshot contains only public information.
+
+## Volume III
+
+The chapter scale in `assets/volume.css` uses `--chapter` for display titles, `--sub` for section headings and `--edge` for local spacing. Headings share the opening spread’s change of typeface. Keep the mono labels short. The chapter number, short introduction and related links give each section a place in the volume. The header reserves four destinations. The complete index is a normal page that is usable without a dialog.
+
+All 36 images in the editorial brief were considered as references. Their strongest ideas informed hierarchy, sequencing, archive density, photographic crops and navigation. The site uses original layouts. No third-party reference pages or publisher book jackets are bundled.
+
+- The knowledge map arranges subjects around one hub. Select a node to reveal its question, neighbours and a link into the work. A node describes a learning interest. Its size and position convey no proficiency score.
+- The laboratory pairs a dark drawing surface with a light explanation. Prices, stock and route lengths are illustrative. Assumptions and text equivalents remain beside the controls.
+- A book is identified by geometric line work, title and author. Generative covers use one of seven original SVG studies. The catalogue switches from seven to four, three and finally two columns.
+- The archive has a dense list for finding a title and a visual layout for browsing. Items can link across the atlas. Dates, categories, reading time and supporting material appear where available.
+- The timeline path opens native details. The journal uses a narrow reading measure, a wider image, optional formula panels and a working example. The print stylesheet removes navigation from the résumé.
+
+The port, stadium, moon and open-book images are AI-generated concept illustrations. The AXON 2 warehouse interface, AELDIS navigation, ML2 histograms and presentation heading are cropped excerpts supplied for this edition. AXON 3 measurements belong to the separate simulation documented in the earlier Atlas. AELDIS contains only an interface excerpt. Never commit full private screenshots, local paths, or unreviewed documents.

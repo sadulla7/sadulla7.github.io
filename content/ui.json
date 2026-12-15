@@ -85,7 +85,8 @@
     "skillsNote": "What I’ve practised, the tools I reach for and the questions I’m working on.",
     "contactLabel": "Contact",
     "journeyIntro": "Starting with logistics, learning to program and bringing the two together in small experiments.",
-    "seeAlso": "Explore the study"
+    "seeAlso": "Explore the study",
+    "limits": "Limitations"
   },
   "uz": {
     "home": "Bosh sahifa",
@@ -173,6 +174,7 @@
     "skillsNote": "Amalda sinagan usullarim, ishlatadigan vositalarim va meni qiziqtirgan savollar.",
     "contactLabel": "Aloqa",
     "journeyIntro": "Logistikadan boshlab, dasturlashni o‘rganish va ikkalasini kichik tajribalarda birlashtirish.",
-    "seeAlso": "Loyiha tahliliga o‘tish"
+    "seeAlso": "Loyiha tahliliga o‘tish",
+    "limits": "Cheklovlar"
   }
 }

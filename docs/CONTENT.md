@@ -1,81 +1,86 @@
-# Portfolioni yangilash
+# SK. Atlas III ni mustaqil yangilash
 
-Saytning asosiy matnlari `content/` papkasida. GitHub Pages uchun HTML fayllar shu matnlardan hosil qilinadi. Ommaviy repoga joylangan fayl, hatto sayt menyusida ko‘rinmasa ham, boshqalarga ochiq.
+Saytdagi ma’lumotlar `content/` ichida. Inglizcha versiya `/`, o‘zbekchasi `/uz/` dan boshlanadi. Matnlar juft yoziladi. Masalan, `{"en":"Reading","uz":"Mutolaa"}`. Qo‘shtirnoqlarni saqlang va oxirgi elementdan so‘ng vergul qo‘ymang.
 
-## Har bir o‘zgarishdan keyin
+**Maxfiylik.** `"status": "draft"` bo‘lgan yozuvni generator HTML fayllariga qo‘shmaydi. Ochiq GitHub repozitoriysida JSON, fayllar va eski commitlarni hamma ko‘rishi mumkin. Hujjat raqami, yopiq loyiha kodi, maxfiy havola, shaxsiy jadval, kontakt yoki tekshirilmagan sertifikat faylini bu repoga joylamang. Bunday qoralamalarni kompyuteringizdagi alohida joyda saqlang. Rasmlardan EXIF va boshqa identifikatorlarni olib tashlang.
 
-Quyidagi uch buyruq saytni qayta yaratadi, ichki havolalarni tekshiradi va qaysi fayllar o‘zgarganini ko‘rsatadi. Ishchi branchda bajaring.
+## Eng qisqa yo‘l
+
+1. Alohida branchda kerakli JSON faylni oching. O‘xshash yozuvdan nusxa oling va `status` maydoniga `draft` yozing. Yangi `id` uchun kichik lotin harflari, raqamlar va chiziqcha ishlating. E’lon qilingan `id`ni saqlang, eski havolalar shu nomga bog‘langan.
+2. Matnni ikki tilda tayyorlang. `target` masalan `lab#stock`, `projects/aeldis` yoki `journal/two-errors` bo‘lishi mumkin. Til va oxirgi qiya chiziq avtomatik qo‘shiladi. Tashqi havolaga to‘liq HTTPS manzil bering.
+3. Materialni tekshirgach mahalliy nusxada `status`ni `published`ga almashtiring. Bu qiymat sahifa yaratish uchun ishlatiladi. GitHub Pages alohida tasdiqdan keyin yangilanadi.
+4. Quyidagi buyruqlar repo ildizida sahifalarni tayyorlaydi, ichki havolalarni tekshiradi va natijani brauzerda ko‘rish uchun serverni ishga tushiradi. Node.js 20 yoki yangirog‘i va Python 3 yetarli.
 
 ```sh
 node build.mjs
 node tests/static.mjs
 git status --short
+python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
-`index.html` yoki `projects/` ichidagi sahifalarni bevosita tahrirlasangiz, qayta yig‘ishda bu o‘zgarishlar yo‘qoladi. Yangilangan manbalar, media, HTML va `sitemap.xml`ni birga ko‘rib chiqib, bitta commitga kiriting.
+Windows’da Python launcher bo‘lsa, oxirgi buyruqda `python3` o‘rniga `py` ishlating. [Saytni oching](http://127.0.0.1:4173/). Serverni Ctrl+C bilan to‘xtating. Kontent o‘zgarganda birinchi ikki buyruqni takrorlab, sahifani yangilang. O‘zgargan JSON, media, hosil bo‘lgan HTML va sitemapni birga commit qiling. HTMLni qo‘lda tahrirlasangiz, keyingi yig‘ish uni qayta yozadi.
+
+## Qaysi faylni ochish kerak?
+
+| Vazifa | `content/` ichidagi fayl va maydon |
+| --- | --- |
+| Ism, kirish, GitHub, LinkedIn | `site.json` ichida `name`, `intro`, `profiles` |
+| Men haqimda, hozir, kelajak | `goals.json` ichida `story`, `now`, `horizons`. Hozirgi holatni yangilaganda `site.json → updated` sanasini ham o‘zgartiring |
+| Ta’lim | `site.json → education`. `year` satr ko‘rinishida, `title` va `body` ikki tilda, `subjects.en` va `subjects.uz` ro‘yxat |
+| Yo‘l tarixi | `site.json → journey`. `year`, `kind`, `title`, `body`, ixtiyoriy `project`. Ta’lim yozuvlari ham shu sahifaga yil tartibida tushadi |
+| Ko‘nikma | `site.json → skills`. `label` va alohida `en`, `uz` ro‘yxatlar. O‘rganilayotgan mavzularni amaliy tajribadan ajrating |
+| Sarlavha, mundarija va bog‘lanishlar | `chapters.json` ichidagi `title`, `deck`, `group` va `more`. `site.json → nav` yuqori navigatsiya uchun. Yangi shakldagi bobga `src/chapters.mjs` da shablon ham yoziladi |
+| Qiziqish | `interests.json`. `visual` uchun `wave`, `arch`, `chess`, `circuit` yoki WebP rasm nomini kengaytmasiz bering |
+| Fanlar | `knowledge.json`. `title` qisqa nom, `full` to‘liq nom, `question` savol, `links` bog‘liq fanlarning ID ro‘yxati. Aloqani bir marta kiriting. Xarita ikki yo‘nalishda ko‘rsatadi |
+| Interfeys va toifalar | `ui.json` va `topics.json`. Shablon ichidagi qisqa UI iboralari `l(inglizcha, o‘zbekcha)` yordamida berilgan |
+
+Bo‘limdagi son yoki matn to‘plamga bog‘liq bo‘lsa, masalan kitoblar soni o‘zgarsa, `chapters.json`dagi kirish matnini ham yangilang. Bog‘langan yozuvni olib tashlashda unga keladigan `target`, `project`, `evidence` va `more` havolalarini ko‘rib chiqing. Avvalgi sitemapdagi bekor qilingan sahifa HTMLi yig‘ishda o‘chadi.
 
 ## Yangi loyiha
 
-1. Muqovani `assets/images/` ichiga qo‘ying. Kichik lotin harflari va chiziqcha ishlating. Masalan, `route-study.webp`. Kengligi 1280–1600 piksel, markazida asosiy obyekt bo‘lgan rasm qulay.
-2. `content/projects.json` massivida bitta obyektni nusxalang. Takrorlanmaydigan `id` yozing. `image` qiymati `assets/images/route-study.webp` kabi bo‘ladi. `comparison`, `prices`, `drawing` va ikkala tildagi `example`, `action`, `caption` maxsus mashq hamda chizmalar uchun. Mos kelmasa, yangi obyektdan ularni olib tashlang.
-3. `en` va `uz` obyektlarini alohida to‘ldiring. `title` sarlavhani, `tag` yo‘nalishni, `role` sizning hissangizni, `credit` esa loyiha turi va AI ko‘magini tushuntiradi. `alt` muqovadagi tasvirni ifodalaydi. `summary` loyiha kirish matni va qidiruv tavsifidir. Alohida `synopsis` bersangiz, bosh sahifada shu qisqa matn chiqadi.
-4. Tahlil uchun `problem`, `objective`, `research`, `approach`, `architecture`, `design`, `implementation`, `results`, `lessons`, `future` maydonlarini yozing. Natija o‘lchanmagan bo‘lsa, sinovning amaldagi chegarasini tushuntiring. AI yordami va jamoangiz hissasini ko‘rsating.
-5. Muqovalar chap va o‘ng tomonda navbatma-navbat chiqadi. Tartibni massiv ichida o‘zgartiring. Sayt ikkala tilda sahifa yaratadi va keyingi loyihaga havolani o‘zi bog‘laydi. Chop etilgan `id`ni keyinroq o‘zgartirish eski havolani buzadi.
+`projects.json`dagi bir obyektni nusxalab, `id`, `status` va `image` maydonlarini yozing. `image` masalan `assets/images/route-study.webp`. Birinchi sahifa, tanlangan ishlar, arxiv, mundarija, rezyume va alohida sahifalar avtomatik yangilanadi.
 
-`content/site.json` ichidagi `feature` «Men haqimda» bo‘limida natijalarga havola beradi. Mavjud loyiha identifikatoridan foydalaning yoki qiymatni bo‘sh qoldiring.
+- `en` va `uz` ichida `title`, `tag`, `role`, `credit`, `alt`, `summary` matnlarini yozing. `synopsis` qisqa sharh uchun. `credit` orqali AI yoki jamoa ko‘magini ayting.
+- Loyiha tahlilida `problem`, `objective`, `research`, `approach`, `architecture`, `design`, `implementation`, `results`, `limits`, `lessons` va `future` maydonlari zarur. Tasdiqlanmagan raqam o‘rniga nimani tekshirganingiz va nima noma’lum qolganini yozing.
+- `evidence` maydoni `gallery.json`dagi tasdiqlangan skrinshot IDsi. `related` boshqa bob IDsi. Mos kelmasa, ikkalasini ham olib tashlang.
+- `drawing` uchun `aisle` yoki `interfaces` tayyor. Chizma ishlatilsa har ikki tilda `caption` yozing. `comparison` ombordagi uch mezon, `prices` ijara narxlari juftligi, `example` va `action` amaliy qism uchun. Yangi loyihaga tegishli bo‘lmagan maxsus maydonlarni nusxadan o‘chiring.
 
-### Qo‘shimcha chizmalar va mashqlar
+## Arxiv, galereya va fayllar
 
-Oddiy loyiha uchun JSON va muqova yetarli. Interaktiv qism kerak bo‘lsa, quyidagi maydonlar tayyor shablonlarni ishga tushiradi.
+Kichik mashq yoki taqdimot uchun `archive.json`ga `id`, `status`, `category`, `title` va `description` qo‘shing. `academic: true` yozuvi ilmiy arxivga ham tushadi. `target` tegishli izohga olib boradi. Ko‘rish uchun `pdf`, asl yuklama uchun `file` qiymatini masalan `assets/files/lecture.pdf` qilib belgilang. Faqat `pdf` berilsa, o‘sha PDFni yuklab olish mumkin. Hujjatni ko‘ra olmaydigan brauzerda alohida havola bor. Biriktirilgan rasmlar uchun `gallery` qiymati galereya IDlari ro‘yxatidir.
 
-- `drawing` qiymati `aisle` yoki `interfaces` bo‘lsa, ikki tilda `caption` yozing. Chizma arxitektura bo‘limida chiqadi.
-- `comparison` uchta mezon bo‘yicha uchtadan sonni oladi. Mavjud jadval qutilar, soniyalar va metrlarga moslangan. Mazmun o‘zgarsa, `ui.json` ichidagi `metrics`, `layouts`, `chartIntro` va `chartNote`ni ham moslang.
-- `example.cases` savol va javob juftliklari uchun. Ijara mashqidagi `prices` ikkita haqiqiy narxni o‘sish tartibida oladi. `example` ichidagi izoh va o‘lchovlarni ham yangilang.
-- `action` amaliy misolga sakrash havolasidagi matnni belgilaydi. Yangi turdagi interaktiv mashq kerak bo‘lsa, `src/examples.mjs` va `assets/app.js`ni kengaytiring.
+`gallery.json` ichida `type` uchun `screen`, `study`, `art` yoki `photo` tanlang. `image` fayl yo‘li, `title` qisqa muqobil matn, `description` esa rasm manbasi va mazmuni. Sahifada tasdiqlangan faylning faqat ommaga mos qismini ko‘rsating. Muqova uchun 1280–1600 piksel kenglikdagi WebP ma’qul. Portret ixtiyoriy. `site.json → portrait` bo‘sh bo‘lsa, temiryo‘l tasviri ishlatiladi.
 
-## Shaxsiy ma’lumotlar va ta’lim
+## Jurnal
 
-| Maydon | Vazifasi |
-| --- | --- |
-| `name`, `intro`, `about` | Ism, kirish va batafsil matn. Birinchi xatboshi kattaroq chiqadi |
-| `skills` | Har guruhda ikki tilli `label`, keyin `en` va `uz` ro‘yxatlari. Hozir amaliyot, vositalar, o‘rganilayotgan mavzular va tadqiqot savollari berilgan |
-| `education` | Ta’lim muassasasi yoki kurs. Mavjud obyektni nusxalang, yilni qo‘shtirnoqda yozing |
-| `journey` | Rivojlanish bosqichlari. Ixtiyoriy `kind` ikki tilli tur nomi, `project` loyiha id si, `link` esa muqobil havola |
-| `profiles` | Ochiq GitHub va LinkedIn URL manzillari |
-| `nav` | Bo‘limlar tartibi. Qo‘shimcha tayyor manzillar `skills` va `education` |
-| `aboutImage` | Portret berilmasa chiqadigan rasm. `ui.json`da `rail` va `caption` izohlarini moslang |
-| `portrait` | Ochiq surat yo‘li, masalan `assets/images/portrait.webp` |
-| `resume` | CV uchun masalan `assets/cv.pdf`. PDFni avval shu joyga saqlang |
+`journal.json` ichida `id`, `status`, `category`, ikki tildagi `title`, `date` (YYYY-MM-DD), `body.en` va `body.uz` massivlarini kiriting. `assisted: true` AI yordamidagi o‘quv qaydiga belgi chiqaradi. Rasm bo‘lsa `image`, ikki tildagi `alt` va `caption` ham kerak. O‘qish vaqti daqiqasiga 190 so‘zdan hisoblanadi.
 
-Suratning joylashuv metama’lumotlarini olib tashlang. CV va sertifikatda uy manzili, yopiq bog‘lanish ma’lumoti, imzo yoki shaxsiy identifikator qolmaganini tekshiring. Bo‘sh `resume` CV tugmasini yashiradi. `portrait` to‘ldirilsa, poyezd rasmi o‘rnida sizning suratingiz chiqadi.
+`layout` massivida har ikkala tildagi bir xil tartibda keladigan satrlar turi ko‘rsatiladi. `h` kichik sarlavha, `p` xatboshi, `formula` Unicode formula, `cite` iqtibos, `image` esa galereyadagi chizma IDsi. Oddiy matn uchun `layout` shart emas. `references` har biri manba nomi va manzildan tuzilgan juftliklar ro‘yxati. Texnik chizma uchun `drawing` bilan `diagramCaption`, foiz tajribasi uchun `widget: "base"` ishlatiladi. Formulalar oddiy matn va matematik belgilarda yoziladi.
 
-`places` ichidagi birinchi qator globusning boshlang‘ich shahri. Qolgan har bir qator uzunlik, kenglik, inglizcha va o‘zbekcha nom, yoy balandligi hamda ikkita vizual siljishdan iborat. Yoy balandligi va siljishlar faqat chizmaga ta’sir qiladi. Masofa koordinatalardan hisoblanadi. Shahar o‘zgarsa, `ui.json`dagi kelib chiqish shahri va vaqt zonasiga oid matnlarni, `app.js`dagi soatni, `src/home.mjs`dagi koordinatalarni va globusning statik tasvirini ham tekshiring.
+## Mutolaa
 
-## Sertifikat va maqola
-
-`certificates` massiviga quyidagi tuzilmani faqat asosiy ma’lumotlarni haqiqiy qiymatlarga almashtirgach kiriting. `url` ommaviy tekshirish sahifasiga yoki `/assets/` bilan boshlanadigan faylga olib boradi.
+Quyidagi namuna `books.json`dagi haqiqiy yozuvning tahrirlanadigan shakli. Bir kitobni ikki marta qo‘shmang. Yangi kitobga boshqa `id` bering. Muqova avtomatik chiziladi.
 
 ```json
 {
-  "date": "YYYY-MM",
-  "title": { "en": "Official credential title", "uz": "Sertifikat nomi" },
-  "url": "/assets/certificate.pdf"
+  "id": "book-1",
+  "status": "published",
+  "title": {"en": "Deep Work", "uz": "Deep Work"},
+  "author": "Cal Newport",
+  "topic": {"en": "Attention", "uz": "Diqqat"},
+  "question": {"en": "What needs uninterrupted attention?", "uz": "Qaysi ish uzluksiz diqqat talab qiladi?"},
+  "reading": null,
+  "ideas": [],
+  "reflection": {"en": "", "uz": ""}
 }
 ```
 
-`journal` ham massiv. Har bir maqola uchun quyidagi tuzilma ishlatiladi. `body` ichida har bir satr bitta xatboshi. Muqova kerak bo‘lsa `image` va ikki tildagi `alt` maydonlarini qo‘shing.
+O‘qish holati ma’lum bo‘lsa `reading`ga ikki tilli matn yozing. `ideas` ikki tilli obyektlar ro‘yxati, `reflection` esa shaxsiy xulosa. Ular bo‘sh bo‘lsa, o‘qib tugatganlik haqidagi yozuv chiqmaydi.
 
-```json
-{
-  "id": "article-slug",
-  "date": "YYYY-MM-DD",
-  "title": { "en": "Article title", "uz": "Maqola nomi" },
-  "body": { "en": ["First paragraph"], "uz": ["Birinchi xatboshi"] }
-}
-```
+## Tajribalar, CV va sertifikat
 
-Bo‘sh massivlar menyu va sahifada joy egallamaydi. Maqola `/journal/article-slug/` va `/uz/journal/article-slug/` manzillarida ochiladi. Maqola yoki loyihani olib tashlaganda qayta yig‘ish eski sayt xaritasida ko‘rsatilgan tegishli HTML faylni o‘chiradi. Media fayllari alohida qoladi.
+- `experiments.json`da `model` uchun `picking`, `stock` yoki `market`dan foydalaning. `title`, `intro`, `method` va `target`ni o‘zgartirish mumkin. Har bir matematik model bitta boshqaruv to‘plamiga ega. Yangi modelga `assets/models.js`da hisob, `src/laboratory.mjs`da boshqaruv va `assets/bench.js`da tasvirlash funksiyasini qo‘shing. `build.mjs`dagi model tekshiruvi va `tests/static.mjs`dagi hisob sinovlarini ham yangilang.
+- `site.json → resume` bo‘sh bo‘lsa chop etish ishlaydi. Ommaga mo‘ljallangan PDFni qo‘shgach `assets/files/resume.pdf` kabi yo‘l yozing. Fayl yuklash tugmasi o‘zi chiqadi.
+- `site.json → certificates` ichida `title` ikki tilda, `date` satr, `url` esa ochiq HTTPS manzil yoki `/assets/files/...` shaklida beriladi. Tasdiqdan keyin `status`ni `published`ga o‘zgartiring. Birinchi tasdiqlangan yozuv bilan sertifikatlar sahifasi, mundarija va rezyume havolalari paydo bo‘ladi.
 
-## Tarjima
-
-Tugmalar, bo‘lim sarlavhalari va boshqaruv matnlari `content/ui.json`da. Inglizcha va o‘zbekcha obyektlarda bir xil kalitlar ishlating. Oddiy kontentga HTML kiritmang. Matn ichidagi qo‘shtirnoqni JSON talabiga ko‘ra ekranlang. Har ikki tilni tor ekranda ochib tekshiring.
+Saytda server yoki kirish paneli yo‘q. Tahrir repo fayllarida bajariladi. Joylashtirishdan avval [sinovlar](QA.md) va [chiqarish yo‘riqnomasi](DEPLOYMENT.md)ni tekshiring.

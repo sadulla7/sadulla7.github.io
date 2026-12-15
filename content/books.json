@@ -1,0 +1,163 @@
+[
+  {
+    "status": "published",
+    "id": "book-1",
+    "title": {
+      "en": "Deep Work",
+      "uz": "Deep Work"
+    },
+    "author": "Cal Newport",
+    "topic": {
+      "en": "Attention",
+      "uz": "Diqqat"
+    },
+    "question": {
+      "en": "Which part of a study session needs uninterrupted attention?",
+      "uz": "O‘qishning qaysi qismi uzluksiz diqqat talab qiladi?"
+    },
+    "reading": null,
+    "ideas": [],
+    "reflection": {
+      "en": "",
+      "uz": ""
+    }
+  },
+  {
+    "status": "published",
+    "id": "book-2",
+    "title": {
+      "en": "The Alchemist",
+      "uz": "Alkimyogar"
+    },
+    "author": "Paulo Coelho",
+    "topic": {
+      "en": "Fiction",
+      "uz": "Badiiy asar"
+    },
+    "question": {
+      "en": "How does a journey change the goal that started it?",
+      "uz": "Safar boshida qo‘yilgan maqsad yo‘lda qanday o‘zgaradi?"
+    },
+    "reading": null,
+    "ideas": [],
+    "reflection": {
+      "en": "",
+      "uz": ""
+    }
+  },
+  {
+    "status": "published",
+    "id": "book-3",
+    "title": {
+      "en": "The Richest Man in Babylon",
+      "uz": "Vavilonlik eng boy odam"
+    },
+    "author": "George S. Clason",
+    "topic": {
+      "en": "Parables",
+      "uz": "Hikoyatlar"
+    },
+    "question": {
+      "en": "Why use a parable to explain a habit?",
+      "uz": "Bir odatni tushuntirish uchun hikoyat nimasi bilan qulay?"
+    },
+    "reading": null,
+    "ideas": [],
+    "reflection": {
+      "en": "",
+      "uz": ""
+    }
+  },
+  {
+    "status": "published",
+    "id": "book-4",
+    "title": {
+      "en": "Ikki eshik orasi",
+      "uz": "Ikki eshik orasi"
+    },
+    "author": "O‘tkir Hoshimov",
+    "topic": {
+      "en": "Novel",
+      "uz": "Roman"
+    },
+    "question": {
+      "en": "How does a change of narrator alter the same event?",
+      "uz": "Hikoyachi o‘zgarsa, bir voqea qanday boshqacha ko‘rinadi?"
+    },
+    "reading": null,
+    "ideas": [],
+    "reflection": {
+      "en": "",
+      "uz": ""
+    }
+  },
+  {
+    "status": "published",
+    "id": "book-5",
+    "title": {
+      "en": "Delivering Happiness",
+      "uz": "Baxt yetkazish"
+    },
+    "author": "Tony Hsieh",
+    "topic": {
+      "en": "Business",
+      "uz": "Biznes"
+    },
+    "question": {
+      "en": "How does a company’s internal culture reach the customer?",
+      "uz": "Kompaniyaning ichki madaniyati mijozga qanday yetib boradi?"
+    },
+    "reading": null,
+    "ideas": [],
+    "reflection": {
+      "en": "",
+      "uz": ""
+    }
+  },
+  {
+    "status": "published",
+    "id": "book-6",
+    "title": {
+      "en": "Who Moved My Cheese?",
+      "uz": "Qani mening pishlog‘im?"
+    },
+    "author": "Spencer Johnson",
+    "topic": {
+      "en": "Change",
+      "uz": "O‘zgarish"
+    },
+    "question": {
+      "en": "What makes a familiar routine hard to leave behind?",
+      "uz": "Tanish odatni tark etish nimaga qiyin?"
+    },
+    "reading": null,
+    "ideas": [],
+    "reflection": {
+      "en": "",
+      "uz": ""
+    }
+  },
+  {
+    "status": "published",
+    "id": "book-7",
+    "title": {
+      "en": "Fooled by Randomness",
+      "uz": "Tasodifga aldanganlar"
+    },
+    "author": "Nassim Nicholas Taleb",
+    "topic": {
+      "en": "Probability",
+      "uz": "Ehtimollik"
+    },
+    "question": {
+      "en": "Can a good outcome hide a poor decision?",
+      "uz": "Yaxshi natija yomon qarorni yashirishi mumkinmi?"
+    },
+    "reading": null,
+    "ideas": [],
+    "reflection": {
+      "en": "",
+      "uz": ""
+    }
+  }
+]

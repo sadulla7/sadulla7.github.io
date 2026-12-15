@@ -1,4 +1,4 @@
-# Sadulla Kobayev · Transit Atlas
+# Sadulla Kobayev · SK. Atlas · Volume III
 
 A bilingual student portfolio about logistics, data science and intelligent systems. The interactive globe uses a local shaded-relief map, selectable cities and illustrated routes from Tashkent. The three studies cover a simulated warehouse, a personal assistant and a regression exercise.
 
@@ -25,22 +25,26 @@ Open [the local homepage](http://127.0.0.1:4173/). In Windows PowerShell, `py -m
 
 ## Repository map
 
-| Location | Purpose |
+| Path | Responsibility |
 | --- | --- |
-| `content/site.json` | Identity, profiles, education, skills, timeline and optional content |
-| `content/projects.json` | Ordered case studies, illustrations, examples and comparison data |
-| `content/ui.json` | EN and UZ interface copy |
-| `src/` | Navigation, homepage spreads, globe markup, articles, charts and illustrations |
-| `assets/style.css` | Tokens, typography, layouts and accessibility overrides |
-| `assets/app.js` | Menu, local clock, project views and teaching interactions |
-| `assets/globe.js`, `assets/relief.js` | Canvas projection, route controls and cached terrain shading |
-| `assets/fonts/`, `assets/images/` | Locally hosted fonts, licenses and optimized images |
-| `build.mjs` | Content validation, static rendering, social metadata, sitemap and favicon |
-| `index.html`, `projects/`, `uz/`, `404.html` | Generated pages committed for branch-based publishing |
-| `tests/` | Dependency-free checks and optional browser tests |
+| `content/*.json` | Bilingual text, publication flags, study materials, book notes and navigation |
+| `build.mjs` | Validates entries, builds both languages and removes retired routes from the previous sitemap |
+| `src/home.mjs`, `atlas.mjs`, `spreads.mjs` | Shared masthead, globe, work, skills and timeline |
+| `src/chapters.mjs`, `collections.mjs`, `parts.mjs` | Section templates, index, reader, gallery, archive and publication helpers |
+| `src/articles.mjs`, `figures.mjs`, `examples.mjs` | Project template, original SVG diagrams and examples |
+| `src/laboratory.mjs`, `assets/models.js`, `assets/bench.js` | Experiment markup, pure calculations and controls |
+| `assets/style.css`, `assets/volume.css` | Base identity and expanded chapters |
+| `assets/app.js`, `volume.js`, `globe.js`, `relief.js` | Local interactions, filtering, route links and globe rendering |
+| `assets/images/`, `assets/fonts/` | Optimised media and type licenses |
+| `tests/` | Deterministic generation checks and browser tests |
+| `index.html`, `*/index.html`, `uz/`, `404.html` | Generated Pages output, tracked alongside the sources |
 
-Keep source content and generated pages together in a commit. Only public portfolio material belongs here. The site collects no form submissions, loads no analytics and stores no visitor profile. External profiles open only on request.
+## Exploring this edition
 
-## Future additions
+Open **Atlas index** or press Ctrl/⌘ + K to find a chapter. The full index also searches project titles, books, experiments and notes. Try the following paths on the local server.
 
-A reviewed CV, an original portrait, verified credentials and a first article can be enabled in the content file. If the warehouse study later includes observations from a real facility, document permissions and separate them from the simulated dataset. A new professional focus can replace the current introduction, skills and featured project without a new template.
+- [Logistics](http://127.0.0.1:4173/knowledge/) → [choose six pick stops](http://127.0.0.1:4173/lab/#picking) → [compare a different, simulated warehouse study](http://127.0.0.1:4173/projects/warehouse-digital-twin/#results).
+- [Economics](http://127.0.0.1:4173/academic/) → [change a rate](http://127.0.0.1:4173/journal/changing-base/) → [inspect a supply curve](http://127.0.0.1:4173/lab/#market).
+- [Reading room](http://127.0.0.1:4173/reading/) → [personal interests](http://127.0.0.1:4173/beyond/) → [the next questions](http://127.0.0.1:4173/now/).
+
+This branch is a review copy. Check the public wording, AI credits, experimental limits, and all media before approving publication. Files in a public Git history remain accessible even when a draft is omitted from HTML. Keep confidential material outside this repository.

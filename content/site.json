@@ -6,36 +6,27 @@
     "LinkedIn": "https://www.linkedin.com/in/sadulla-kobayev-26aa46404/"
   },
   "nav": [
-    "home",
-    "projects",
-    "about",
-    "journey",
-    "certificates",
-    "journal"
+    "work",
+    "lab",
+    "journal",
+    "about"
   ],
   "resume": "",
   "portrait": "",
-  "certificates": [],
-  "journal": [],
+  "certificates": [
+    {
+      "status": "draft",
+      "title": {
+        "en": "",
+        "uz": ""
+      },
+      "date": "",
+      "url": ""
+    }
+  ],
   "intro": {
     "en": "I study logistics at TSUE. I use data and AI to explore where supply chains slow down and why.",
     "uz": "TDIUda logistikani o‘rganaman. Ma’lumotlar va AI yordamida yuk qayerda va nima uchun kechikishini tahlil qilaman."
-  },
-  "about": {
-    "en": [
-      "A longer route can mean less waiting.",
-      "In a warehouse simulation, six robots travelled 44 metres farther and spent 30 seconds less waiting. Both layouts delivered 87 boxes. If I only counted boxes, I’d miss the trade-off.",
-      "That’s what draws me to logistics. A route on a map looks simple until two people need the same loading bay, or two robots reach the same aisle. I want to understand what happens at those points.",
-      "At Tashkent State University of Economics, I study the economics behind these choices. Through School 21, I’m learning how to turn a question into code. I like to change one condition, compare the outcomes and explain what the model leaves out.",
-      "I’d like to build tools that help people plan international shipments and see the consequences of a decision before the freight starts moving."
-    ],
-    "uz": [
-      "Uzoqroq yo‘l, kamroq kutish.",
-      "Ombor simulyatsiyasida oltita robot jami 44 metr ko‘proq yo‘l bosdi, lekin 30 soniya kamroq kutdi. Ikkala rejada ham 87 ta quti yetkazildi. Faqat qutilar soniga qaraganimda, bu farqni sezmasdim.",
-      "Logistikaning shu tomoni menga qiziq. Xaritada yo‘l oddiy ko‘rinadi. Ammo ikki mashina bitta yuklash joyiga yoki ikkita robot bir yo‘lakka bir vaqtda yetib kelsa, nima bo‘ladi?",
-      "Toshkent davlat iqtisodiyot universitetida bunday qarorlarning iqtisodiy tomonini o‘rganaman. School 21 orqali esa savolni dastur yordamida tekshirishni o‘rganyapman. Bitta shartni o‘zgartirib, natijalarni solishtirish va model nimani hisobga olmaganini tushuntirishga harakat qilaman.",
-      "Kelajakda xalqaro yuk tashishni rejalashtiradigan jamoalar uchun vositalar yaratmoqchiman. Yuk yo‘lga chiqmasidan turib, turli qarorlar nimaga olib kelishini ko‘ra olishsa, deyman."
-    ]
   },
   "skills": [
     {
@@ -52,7 +43,8 @@
         "C tilida kichik dasturlar yozish",
         "Ombor rejalarini taqqoslash",
         "AI ko‘magida prototip yaratish"
-      ]
+      ],
+      "status": "published"
     },
     {
       "label": {
@@ -68,7 +60,8 @@
         "Git va terminal",
         "O‘quv ishlari uchun Python daftarlari",
         "Elektron jadvallar va grafiklar"
-      ]
+      ],
+      "status": "published"
     },
     {
       "label": {
@@ -84,7 +77,8 @@
         "Ta’minot zanjiri asoslari",
         "Statistika va regressiya",
         "Python va SQL"
-      ]
+      ],
+      "status": "published"
     },
     {
       "label": {
@@ -100,7 +94,8 @@
         "Navbat qayerda paydo bo‘ladi?",
         "Bashorat qachon foydali?",
         "Yordamchi nimani so‘rashi kerak?"
-      ]
+      ],
+      "status": "published"
     }
   ],
   "education": [
@@ -113,6 +108,21 @@
       "body": {
         "en": "In my logistics degree, I’m connecting economics and applied mathematics to the choices behind a shipment. How much inventory should be held? What is the cost of a delay?",
         "uz": "Logistika yo‘nalishida iqtisodiyot va amaliy matematikani yuk tashishdagi qarorlar bilan bog‘layapman. Qancha zaxira kerak? Kechikish qanchaga tushadi?"
+      },
+      "status": "published",
+      "subjects": {
+        "en": [
+          "Applied mathematics",
+          "Economic theory",
+          "English",
+          "History of modern Uzbekistan"
+        ],
+        "uz": [
+          "Amaliy matematika",
+          "Iqtisodiyot nazariyasi",
+          "Ingliz tili",
+          "O‘zbekistonning eng yangi tarixi"
+        ]
       }
     },
     {
@@ -124,6 +134,19 @@
       "body": {
         "en": "Small C programs taught me to break a task into steps and check each one. I’m carrying that habit into data science, where the way I define a question can change the answer.",
         "uz": "C tilidagi kichik dasturlar menga masalani qismlarga ajratish va har birini tekshirishni o‘rgatdi. Ma’lumotlar tahlilida ham shu odatga tayanaman. Savolni qanday qo‘yishim natijaga ta’sir qiladi."
+      },
+      "status": "published",
+      "subjects": {
+        "en": [
+          "C programming exercises",
+          "Command-line tools",
+          "Learning through projects"
+        ],
+        "uz": [
+          "C dasturlash mashqlari",
+          "Terminal vositalari",
+          "Loyiha orqali o‘rganish"
+        ]
       }
     }
   ],
@@ -138,7 +161,8 @@
         "en": "I used AI assistance to explore how robots share an aisle in AXON 3 and how a task moves between chat and web in AELDIS. Both made me think about what can get lost at a handoff.",
         "uz": "AXON 3 da robotlarning bitta yo‘lakdan foydalanishini, AELDIS da esa vazifani chatdan veb-sahifaga o‘tkazishni AI yordamida sinab ko‘rdim. Ikkala loyihada ham bir bosqichdan boshqasiga o‘tganda nimalar yo‘qolishi mumkinligi meni qiziqtirdi."
       },
-      "link": "#projects"
+      "status": "published",
+      "project": "warehouse-digital-twin"
     },
     {
       "year": "2026",
@@ -154,10 +178,10 @@
         "en": "A rent prediction exercise gave me a different kind of test. Instead of asking whether a program runs, I had to ask how far its answer was from the observed price and why.",
         "uz": "Ijara narxi ustidagi mashqda dasturning ishlashi yetarli bo‘lmadi. Natija haqiqiy narxdan qanchalik farq qilishini va bunga nima sabab bo‘lganini tekshirishim kerak edi."
       },
-      "project": "rent-prediction"
+      "project": "rent-prediction",
+      "status": "published"
     }
   ],
-  "feature": "warehouse-digital-twin",
   "aboutImage": "assets/images/corridor.webp",
   "places": [
     [
@@ -250,5 +274,6 @@
       -25,
       4
     ]
-  ]
+  ],
+  "updated": "2026-12-16"
 }
