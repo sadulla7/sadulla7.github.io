@@ -75,5 +75,121 @@
       supply: 10 + price,
     };
   }
-  scope.atlasModels = { walk, optimise, stock, market };
+  const limits = [
+    [20, 200, 10, 100],
+    [1, 14, 1, 5],
+    [0, 500, 25, 150],
+  ];
+  function bounded(raw, [min, max, step, initial]) {
+    if (
+      raw == null ||
+      String(raw).trim() === "" ||
+      !Number.isFinite(Number(raw))
+    )
+      return initial;
+    return Math.max(
+      min,
+      Math.min(max, min + Math.round((Number(raw) - min) / step) * step),
+    );
+  }
+  function reorder(...args) {
+    const [d, L, ss] = limits.map((lim, i) => bounded(args[i], lim));
+    return { d, L, ss, lead: d * L, rop: d * L + ss };
+  }
+  // The pattern repeats every six months. All observations are synthetic.
+  const noise = [-5, 7, -3, 4, 1, -6];
+  const demand = Array.from(
+    { length: 18 },
+    (_, i) => 80 + 3 * i + noise[i % 6],
+  );
+  function forecast(series = demand, window = 3, split = 12) {
+    const k = bounded(window, [2, 6, 1, 3]);
+    const rows = series.map((actual, i) => {
+      const history = series.slice(Math.max(0, i - k), i);
+      const naive = series[i - 1] ?? null;
+      const average =
+        history.length === k && history.every(Number.isFinite)
+          ? history.reduce((a, b) => a + b, 0) / k
+          : null;
+      return {
+        month: i + 1,
+        actual,
+        naive,
+        average,
+        evaluate: i >= split && [actual, naive, average].every(Number.isFinite),
+      };
+    });
+    const test = rows.filter((r) => r.evaluate);
+    const mae = (key) =>
+      test.length
+        ? test.reduce((s, r) => s + Math.abs(r[key] - r.actual), 0) /
+          test.length
+        : null;
+    return {
+      rows,
+      window: k,
+      n: test.length,
+      naive: mae("naive"),
+      average: mae("average"),
+    };
+  }
+  // Undirected teaching graph. Each edge has separate distance (km) and time (min).
+  const roads = [
+    ["A", "B", 2, 7],
+    ["B", "C", 3, 5],
+    ["A", "C", 8, 8],
+    ["B", "D", 5, 6],
+    ["C", "D", 4, 9],
+    ["D", "E", 2, 4],
+    ["C", "E", 10, 9],
+    ["E", "F", 3, 4],
+  ];
+  function shortest(start, end, blocked = "", metric = "km", edges = roads) {
+    const weight = metric === "km" ? 2 : 3,
+      open = new Set(edges.flatMap((a) => a.slice(0, 2)));
+    if (!open.has(start) || !open.has(end)) return null;
+    const dist = new Map([[start, 0]]),
+      prev = new Map();
+    while (open.size) {
+      const v = [...open]
+        .filter((x) => dist.has(x))
+        .sort((a, b) => dist.get(a) - dist.get(b))[0];
+      if (!v) return null;
+      open.delete(v);
+      if (v === end) break;
+      for (const edge of edges) {
+        const [a, b] = edge,
+          u = a === v ? b : b === v ? a : null;
+        if (!open.has(u) || blocked === a + b || blocked === b + a) continue;
+        const cost = dist.get(v) + edge[weight];
+        if (cost < (dist.get(u) ?? Infinity)) {
+          dist.set(u, cost);
+          prev.set(u, [v, edge]);
+        }
+      }
+    }
+    const path = [end];
+    let km = 0,
+      min = 0;
+    while (path[0] !== start) {
+      const [v, edge] = prev.get(path[0]);
+      path.unshift(v);
+      km += edge[2];
+      min += edge[3];
+    }
+    return { path, km, min };
+  }
+  scope.atlasModels = {
+    walk,
+    optimise,
+    stock,
+    market,
+    limits,
+    bounded,
+    reorder,
+    demand,
+    forecast,
+    roads,
+    shortest,
+  };
 })(globalThis);
