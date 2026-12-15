@@ -137,6 +137,8 @@ async function audit(p, key) {
     await p.waitForURL("**/uz/#projects");
     await p.locator(".project").first().click();
     await p.waitForURL("**/uz/projects/warehouse-digital-twin/");
+    await p.locator(".case-action").click();
+    await p.waitForURL("**/warehouse-digital-twin/#results");
     await p.locator('[data-metric="1"]').click();
     assert.deepEqual(
       await p.locator(".plot:visible strong").allTextContents(),
@@ -161,10 +163,18 @@ async function audit(p, key) {
       "$152.50",
       "$215.67",
     ]);
+    assert.equal(await p.locator("circle.mae").getAttribute("cy"), "110");
+    const rmsHeight = Number(await p.locator("circle.rms").getAttribute("cy"));
+    await p.locator("#price").fill("3647");
+    assert.equal(await p.locator("circle.mae").getAttribute("cy"), "110");
+    assert.ok(
+      Number(await p.locator("circle.rms").getAttribute("cy")) > rmsHeight,
+    );
     await p.locator(".return").click();
     await p.waitForURL("**/#projects");
     await p.locator(".logo").first().click();
     await p.waitForURL(root + "/");
+    await p.waitForSelector(".atlas.ready");
     const c = p.locator("canvas");
     await c.focus();
     const frame = async () => {
@@ -178,6 +188,16 @@ async function audit(p, key) {
     assert.ok((await frame()) !== base, "keyboard rotate");
     await p.keyboard.press("Home");
     assert.ok((await frame()) === base, "reset");
+    await p.locator("[data-layer]").click();
+    assert.ok((await frame()) !== base, "change globe layer");
+    await p.locator("[data-layer]").click();
+    await p.locator("[data-place='0']").focus();
+    assert.match(await p.locator(".flight-note").innerText(), /LONDON.*km/is);
+    await p.keyboard.press("Escape");
+    assert.ok(await p.locator(".flight-note").isHidden());
+    await p.locator("[data-rotate=ArrowLeft]").click();
+    assert.ok((await frame()) !== base, "single tap rotate");
+    await p.locator("[data-rotate=Home]").click();
     const box = await c.boundingBox();
     await p.mouse.move(box.x + 125, box.y + 100);
     await p.mouse.down();
@@ -197,7 +217,7 @@ async function audit(p, key) {
     });
     watch(plain);
     await plain.goto(root + "/uz/");
-    assert.ok(await plain.locator(".sphere img").isVisible());
+    assert.ok(await plain.locator(".sphere img.poster").isVisible());
     assert.ok(await plain.locator("nav").isVisible());
     await plain.locator(".project").first().click();
     assert.equal(await plain.locator(".plot:visible").count(), 3);

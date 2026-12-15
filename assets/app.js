@@ -118,13 +118,35 @@
   const estimate = one(".estimate");
   if (estimate) {
     const price = one("#price");
+    const low = Number(estimate.dataset.low),
+      high = Number(estimate.dataset.high);
+    function score(value) {
+      const a = Math.abs(value - low),
+        b = Math.abs(value - high);
+      return [(a + b) / 2, Math.hypot(a, b) / Math.SQRT2];
+    }
+    // The plot and the exact numeric readout use the same pair of observations.
+    const span = high - low;
+    const y = (error) => 150 - (error * 80) / span;
+    const x = (value) => (160 * (value - low + span)) / span;
+    for (const [index, curve] of all(
+      ".error-lines path.mae,.error-lines path.rms",
+    ).entries()) {
+      const line = Array.from({ length: 121 }, (_, i) => {
+        const value = low - span + (3 * span * i) / 120;
+        return (i ? "L" : "M") + x(value) + " " + y(score(value)[1 - index]);
+      });
+      curve.setAttribute("d", line.join(" "));
+    }
     function measure() {
       const value = price.valueAsNumber;
-      const a = Math.abs(value - Number(estimate.dataset.low)),
-        b = Math.abs(value - Number(estimate.dataset.high));
+
       one("#price-value").value = "$" + value;
       price.setAttribute("aria-valuetext", "$" + value);
-      const scores = [(a + b) / 2, Math.hypot(a, b) / Math.SQRT2];
+      const scores = score(value);
+      one(".marker").setAttribute("transform", "translate(" + x(value) + " 0)");
+      one("circle.mae").setAttribute("cy", y(scores[0]));
+      one("circle.rms").setAttribute("cy", y(scores[1]));
       all(".score strong").forEach(
         (el, i) => (el.textContent = "$" + scores[i].toFixed(2)),
       );

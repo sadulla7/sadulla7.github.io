@@ -1,38 +1,43 @@
-# Design system · In Transit
+# Transit Atlas · Design system
 
-The opening spread pairs Sadulla’s name with a globe anchored in Tashkent. The black SK ligature and vermilion full stop repeat in the favicon, display headings and footer. The globe’s route markers carry the same accent into the warehouse study.
+The opening spread pairs Sadulla’s name with a globe centred on routes from Tashkent. The SK ligature ends in a vermilion square. Route stops, case-study numbers, diagram marks and timeline nodes echo it. Freight moving through a mountain pass connects the global opening to an individual story about waiting time in a warehouse.
 
 ## Tokens
 
-Edit the `:root` block in `assets/style.css`. Globe drawing constants live at the start of `assets/globe.js`. The mark is in `src/icons.mjs`.
+The main `:root` block in `assets/style.css` controls the page. Smaller viewports adjust the spacing and type scale. The globe renderer in `assets/globe.js` uses a separate high-contrast stroke palette for the two terrain views. The vector mark lives in `src/icons.mjs`.
 
-| Token | Value | Use |
+| Token | Value | Purpose |
 | --- | --- | --- |
-| `--paper` | #F8F8F6 | Main background |
-| `--wash` | #EEEFEB | About spread and worked examples |
-| `--ink` | #141515 | Headlines and primary actions |
-| `--muted` | #535653 | Reading text |
-| `--line` | #D3D4CF | Dividers |
-| `--hot` | #FF481E | Punctuation, locations and graphic marks |
-| `--rust` | #B62C09 | Accent text on light surfaces |
+| `--paper` | #F7F6F1 | Page surface |
+| `--wash` | #EEEDE6 | About spread and worked examples |
+| `--ink` | #1A1A17 | Headlines and calls to action |
+| `--muted` | #555650 | Secondary text |
+| `--line` | #D4D3CD | Dividers |
+| `--hot` | #FA4820 | Punctuation, locations and graphic marks |
+| `--rust` | #AF330E | Accent text on light surfaces |
 | `--max` | 1440 px | Content width ceiling |
 | `--gutter` | 6.2 vw | Desktop page inset |
-| `--space` | 70–124 px | Section rhythm on larger screens |
+| `--space` | 70–124 px | Desktop section spacing |
+| `--gap` | 36–90 px | Space between project image and copy |
 
-Inter Variable carries the reading and display type. Use weight 640 for the name and 595 for titles. DM Mono labels the origin, local time, categories and chart outputs. Preserve the tracking and responsive line heights in the CSS when changing copy. Avoid using bright orange for small text on paper.
+Inter Variable carries body text and the first name at weight 565. Instrument Serif Italic distinguishes the surname, the final word in section titles and the main takeaway from each study. DM Mono labels the origin, local time, categories and readings. Use rust for small accent text. Reserve bright orange for graphic marks and controls with a second visual cue.
 
 ## Layout and interaction
 
-- The opening spread uses a 46/54 split. Below 721 px, it stacks in reading order. Navigation collapses at 900 px. The globe permits vertical page scrolling and pinch zoom.
-- The project gallery uses one wide lead story and smaller follow-ups. Its list view keeps thumbnails for orientation. The first timeline entry opens by default.
-- A case study has an overview, a concept image, chapter links, the ten remaining chapters and a next-project link. In the gallery, compose images for central cropping at both wide and narrow ratios.
-- Use the arrow keys to turn the globe, Home to recenter and the pause button to stop movement. Stationary land is cached in an offscreen canvas. Moving routes stop outside the viewport and when the document is hidden. Reduced motion stops autonomous movement and transitions. The local time comes from the browser’s clock using Asia/Tashkent.
-- With scripts disabled, reading, navigation, languages, project pages and the timeline remain available. The globe becomes an illustration. All warehouse comparisons are visible. The price slider requires JavaScript.
+- The opening spread uses a 46/54 split. It stacks below 721 px. Navigation collapses at 900 px. The globe allows vertical page scrolling and pinch zoom.
+- Alternating project spreads pair a cropped cover with a short question, context and a link. The compact index keeps thumbnails for orientation. Browsers supporting same-origin view transitions can carry a cover across pages. All project links are ordinary anchors.
+- Each study has an overview, attribution, a concept image, chapter links, ten chapters and a next-project link. Optional inline illustrations and comparison tools use SVG, HTML or both. Use `src/figures.mjs` for new illustration types. Numeric results remain readable as text.
+- The timeline combines education and projects in year order. Clicking the year or the title opens a native disclosure. More than one step can stay open for comparison.
+- The globe can be turned by dragging, the arrow buttons or keyboard arrows. Home restores the initial view. Choosing a dot highlights one path and shows the approximate great-circle distance. The light button swaps terrain styles. Pause stops the moving markers. The browser clock shows local time in Asia/Tashkent.
+- The terrain is rendered at lower resolution while dragging, then redrawn once at rest. Highlights reuse the last terrain bitmap. The animation pauses outside the viewport and while the tab is hidden. Reduced motion disables automatic motion, smooth scrolling and scene transitions.
+- With scripts disabled, reading, navigation, language links and the timeline remain available. The globe becomes an illustration. All warehouse comparisons are visible. The live price exercise needs JavaScript.
 
 ## Media and provenance
 
-The globe uses an orthographic projection. `assets/land.js` stores sampled longitude spans on 211 latitude bands from [Natural Earth 1:110m land](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/), [public domain](https://www.naturalearthdata.com/about/terms-of-use/). Routes illustrate connections. No flight feed or visitor coordinates are used.
+The canvas uses an orthographic projection. The 2816 × 1408 grayscale WebP combines a rasterized [Natural Earth 1:50m land mask](https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/) with [1:50m shaded relief](https://www.naturalearthdata.com/downloads/50m-raster-data/50m-shaded-relief/). See [Natural Earth terms of use](https://www.naturalearthdata.com/about/terms-of-use/). Terrain shading conveys form. The texture does not encode measured heights. City-centre distances use a spherical Earth with a 6371 km radius. The illustrative arcs are shaped for legibility. The site uses no flight feed or visitor coordinates.
 
-The warehouse and AELDIS covers are AI-generated concept illustrations. The rent cover is an original procedural column study. The fallback globe and the 1200 × 630 sharing image are renderings of the site. Inter and DM Mono are self-hosted Latin WOFF2 files with their SIL Open Font Licenses in `assets/fonts/`. GitHub and LinkedIn marks identify outgoing links.
+The warehouse, AELDIS and railway images are AI-generated illustrations. The rent cover is an original procedural column study. The warehouse junction illustrates a routing problem. The AELDIS graphic represents two interfaces. Neither diagram contains private records. The rent curves use the two listed prices and the same functions as the numeric readout.
 
-Refresh `assets/images/share.jpg` after a major identity change. Keep the fallback globe aligned with the canvas preset and replace any concept art with screenshots only after redacting personal information.
+Inter, Instrument Serif Italic and DM Mono are self-hosted Latin WOFF2 files. Their SIL Open Font Licenses are in `assets/fonts/`. GitHub and LinkedIn marks identify outgoing links.
+
+Refresh `assets/images/share.jpg` at 1200 × 630 after major identity changes. Keep `globe.webp` aligned with the canvas preset. Check that any future screenshot contains only public information.

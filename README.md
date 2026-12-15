@@ -1,6 +1,6 @@
-# Sadulla Kobayev
+# Sadulla Kobayev · Transit Atlas
 
-A bilingual student portfolio about logistics, data science and intelligent systems. The interactive globe uses a local land dataset. The three studies cover a simulated warehouse, a personal assistant and a regression exercise.
+A bilingual student portfolio about logistics, data science and intelligent systems. The interactive globe uses a local shaded-relief map, selectable cities and illustrated routes from Tashkent. The three studies cover a simulated warehouse, a personal assistant and a regression exercise.
 
 **English** uses the root URL. **O‘zbekcha** starts at `/uz/`. Each project has its own URL in both languages. A static page generator produces the HTML and metadata. The browser needs no framework, account, API key or external font service.
 
@@ -30,10 +30,10 @@ Open [the local homepage](http://127.0.0.1:4173/). In Windows PowerShell, `py -m
 | `content/site.json` | Identity, profiles, education, skills, timeline and optional content |
 | `content/projects.json` | Ordered case studies, illustrations, examples and comparison data |
 | `content/ui.json` | EN and UZ interface copy |
-| `src/` | Navigation, homepage, article templates, examples and inline icons |
+| `src/` | Navigation, homepage spreads, globe markup, articles, charts and illustrations |
 | `assets/style.css` | Tokens, typography, layouts and accessibility overrides |
 | `assets/app.js` | Menu, local clock, project views and teaching interactions |
-| `assets/globe.js`, `assets/land.js` | Canvas globe, controls and land bands |
+| `assets/globe.js`, `assets/relief.js` | Canvas projection, route controls and cached terrain shading |
 | `assets/fonts/`, `assets/images/` | Locally hosted fonts, licenses and optimized images |
 | `build.mjs` | Content validation, static rendering, social metadata, sitemap and favicon |
 | `index.html`, `projects/`, `uz/`, `404.html` | Generated pages committed for branch-based publishing |

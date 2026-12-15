@@ -92,6 +92,33 @@ try {
   run();
   assert(!existsSync(join(sandbox, "journal/qa-check/index.html")));
   const items = JSON.parse(get("content/projects.json"));
+  const extra = structuredClone(items[0]);
+  extra.id = "qa-new-project";
+  for (const key of ["comparison", "drawing", "prices"]) delete extra[key];
+  for (const l of ["en", "uz"]) {
+    for (const key of ["action", "caption", "example", "synopsis"])
+      delete extra[l][key];
+  }
+  save("projects", [...items, extra]);
+  run();
+  for (const prefix of ["", "uz/"]) {
+    assert(
+      get(join(sandbox, prefix + "index.html")).includes(
+        "projects/qa-new-project/",
+      ),
+    );
+    const testPage = get(
+      join(sandbox, prefix + "projects/qa-new-project/index.html"),
+    );
+    assert(
+      !testPage.includes("undefined") && !testPage.includes("case-action"),
+    );
+    assert(testPage.includes("projects/" + items[0].id + "/"));
+  }
+  save("projects", items);
+  run();
+  assert(!existsSync(join(sandbox, "projects/qa-new-project/index.html")));
+  assert(!existsSync(join(sandbox, "uz/projects/qa-new-project/index.html")));
   save("projects", [...items, items[0]]);
   assert.throws(run);
   console.log(

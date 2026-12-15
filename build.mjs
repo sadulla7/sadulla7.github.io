@@ -61,6 +61,27 @@ for (const lang of ["en", "uz"]) {
     check(a.body[lang] && typeof a.year === "string", lang + " timeline");
   for (const k of Object.keys(ui.en)) check(ui[lang][k], lang + " " + k);
 }
+check(
+  site.places.length > 1 &&
+    site.places.every(
+      ([lon, lat, en, uz, ...params]) =>
+        Math.abs(lon) <= 180 &&
+        Math.abs(lat) <= 90 &&
+        en &&
+        uz &&
+        params.length === 3 &&
+        params.every(Number.isFinite),
+    ),
+  "globe places",
+);
+for (const lang of ["en", "uz"]) {
+  check(
+    site.about[lang].length >= 2 && site.intro[lang],
+    lang + " introduction",
+  );
+  for (const skill of site.skills)
+    check(skill.label[lang] && skill[lang]?.length, lang + " skills");
+}
 for (const a of items) {
   if (a.comparison)
     check(
@@ -81,7 +102,8 @@ for (const a of items) {
 }
 
 for (const a of [...site.journey, ...site.education]) if (a.link) link(a.link);
-for (const img of [site.portrait, site.resume].filter(Boolean)) media(img);
+for (const img of [site.portrait, site.resume, site.aboutImage].filter(Boolean))
+  media(img);
 for (const group of [items, site.journal]) {
   check(
     new Set(group.map((a) => a.id)).size === group.length,
@@ -96,10 +118,16 @@ for (const group of [items, site.journal]) {
     for (const lang of Object.keys(ui)) {
       if (group === items) {
         check(a.image, a.id);
+        if (a.drawing)
+          check(
+            ["aisle", "interfaces"].includes(a.drawing) && a[lang].caption,
+            a.id + " caption",
+          );
         for (const field of [
           "title",
           "tag",
           "credit",
+          "role",
           "summary",
           "alt",
           ...topics,
@@ -174,6 +202,10 @@ function page(lang, slug, item, kind) {
     ? {
         "@type": "Person",
         name: site.name,
+        affiliation: site.education.map((a) => ({
+          "@type": "EducationalOrganization",
+          name: a.title[lang],
+        })),
         url: base + home,
         sameAs: Object.values(site.profiles),
       }
@@ -188,7 +220,7 @@ function page(lang, slug, item, kind) {
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
-<meta name="description" content="${desc}"><meta name="theme-color" content="#f8f8f6">
+<meta name="description" content="${desc}"><meta name="theme-color" content="#f7f6f1">
 <meta name="referrer" content="no-referrer"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 ${
   is404
@@ -201,9 +233,10 @@ ${["en", "uz", "x-default"].map((l) => `<link rel="alternate" hreflang="${l}" hr
 <meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...ld }).replaceAll("<", "\\u003c")}</script>`
 }
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/serif.woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <script defer src="/assets/app.js"></script>
-${isHome ? '<script defer src="/assets/land.js"></script><script defer src="/assets/globe.js"></script>' : ""}
+${isHome ? '<script defer src="/assets/relief.js"></script><script defer src="/assets/globe.js"></script>' : ""}
 </head><body>${header(is404 ? { ...o, alt: "/uz/" } : o)}
 <main id="main">${body}</main>${footer(o)}</body></html>`;
   if (!is404) routes.push(path);

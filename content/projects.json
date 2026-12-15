@@ -23,7 +23,7 @@
       "title": "Warehouse Digital Twin",
       "tag": "Logistics / Simulation",
       "credit": "AI-assisted prototype",
-      "summary": "What happens when six warehouse robots share a narrow aisle? AXON 3 lets me change the layout and compare the same set of orders.",
+      "summary": "A warehouse robot can take the shortest path and still arrive late. I used AXON 3, a 3D learning prototype, to see what happens when six robots need the same space.",
       "alt": "Warehouse aisles with two red mobile robots following a marked path",
       "problem": "Two robots can each take the shortest route and still lose time waiting for each other. A floor plan alone doesn’t reveal where queues form.",
       "objective": "Compare layouts under identical demand and find out when a longer route can reduce waiting.",
@@ -34,7 +34,11 @@
       "implementation": "I used AI assistance to develop a browser-based 3D prototype. The robot hall runs a separate experiment from the wider warehouse simulation.",
       "results": "In the recorded exercise, the standard and cross-aisle plans each delivered 87 boxes. Robots in the second plan waited 30 seconds less in total and travelled 44 metres farther. These are simulation results only.",
       "lessons": "If I had looked only at the box count, I would have missed the difference. The preferred layout depends on the cost of waiting relative to extra travel.",
-      "future": "Vary the order sequence across several runs and check whether the same trade-off holds with a smaller fleet."
+      "future": "Vary the order sequence across several runs and check whether the same trade-off holds with a smaller fleet.",
+      "synopsis": "Six robots delivered the same number of boxes in two layouts. Why did they spend less time waiting in one? I tested how moving an aisle changes the way robots share space.",
+      "role": "Simulation design and comparison",
+      "action": "Compare layouts",
+      "caption": "Two paths, one crossing. The robots need the same square at different times. This detail illustrates the planning problem."
     },
     "uz": {
       "title": "Ombor simulyatsiyasi",
@@ -51,8 +55,13 @@
       "implementation": "Brauzerda ishlaydigan 3D prototipni AI yordamida ishlab chiqdim. Robotlar zalidagi tajriba omborning umumiy simulyatsiyasidan alohida hisoblanadi.",
       "results": "Tajribada oddiy va ko‘ndalang rejada 87 tadan quti topshirildi. Ikkinchi rejada robotlar jami 30 soniya kamroq kutdi, biroq 44 metr ko‘proq yo‘l bosdi. Bu natijalar faqat simulyatsiyaga tegishli.",
       "lessons": "Faqat qutilar soniga qaraganimda farqni sezmasdim. Reja tanlashda kutish va qo‘shimcha yo‘l xarajatlarini birga hisobga olish kerak.",
-      "future": "Buyurtmalar ketma-ketligini bir necha bor o‘zgartirib, robotlar soni kamaysa ham shu natija saqlanishini tekshirmoqchiman."
-    }
+      "future": "Buyurtmalar ketma-ketligini bir necha bor o‘zgartirib, robotlar soni kamaysa ham shu natija saqlanishini tekshirmoqchiman.",
+      "synopsis": "Ikki xil ombor rejasida oltita robot bir xil miqdorda quti tashidi. Unda nega birida kamroq kutishdi? AXON 3 da yo‘lakni o‘zgartirib, farqni tekshirdim.",
+      "role": "Simulyatsiya ssenariysi va tahlili",
+      "action": "Rejalarni solishtirish",
+      "caption": "Ikki yo‘l bitta joyda kesishadi. Chizmada robotlar bitta katakdan turli vaqtda o‘tishi kerakligi ko‘rsatilgan."
+    },
+    "drawing": "aisle"
   },
   {
     "id": "aeldis",
@@ -61,7 +70,7 @@
       "title": "AELDIS",
       "tag": "Personal intelligence system",
       "credit": "AI-assisted personal project",
-      "summary": "A personal assistant project about turning everyday requests into tasks and reminders across chat and web interfaces.",
+      "summary": "When I write “remind me after class,” I know what I mean. An assistant still needs a task and a time. AELDIS is my private experiment in making that exchange clear across chat and the web.",
       "alt": "Vermilion threads flowing around a dark central opening",
       "problem": "A reminder can start as a short chat message. Later, when I’m planning my day, I need to find it without searching through the conversation.",
       "objective": "Explore how a personal assistant can keep the next action clear when I switch from a conversation to a list.",
@@ -86,13 +95,17 @@
             "Return the book · Today at 16:00. Set this reminder?"
           ]
         ]
-      }
+      },
+      "synopsis": "A personal assistant for turning a quick message into a task I can find later. I’m exploring what it should ask before acting on an ambiguous request.",
+      "role": "Personal workflow and interface design",
+      "action": "Explore sample requests",
+      "caption": "One task, two views. A short message captures the request. The web view gives it context."
     },
     "uz": {
       "title": "AELDIS",
       "tag": "Shaxsiy intellektual yordamchi",
       "credit": "AI yordamidagi shaxsiy loyiha",
-      "summary": "Chat va veb-interfeys orqali kundalik so‘rovlarni vazifa va eslatmalarga aylantirishga bag‘ishlangan shaxsiy loyiha.",
+      "summary": "“Darsdan keyin eslat” deb yozganimda nimani nazarda tutganimni o‘zim bilaman. Yordamchiga esa vazifa va vaqt kerak. AELDIS orqali shu muloqotni chat va vebda qanday aniq qilishni sinayapman.",
       "alt": "Qorong‘i markaz atrofida aylanayotgan qizil tolalar",
       "problem": "Eslatma qisqa xabardan boshlanishi mumkin. Keyin kunimni rejalashtirayotganda uni butun suhbatni varaqlamay topishim kerak.",
       "objective": "Suhbatdan ro‘yxatga o‘tganimda keyingi ishni qanday aniq ko‘rsatish mumkinligini o‘rganish.",
@@ -117,8 +130,13 @@
             "Kitobni qaytarish · Bugun soat 16:00. Eslatmani saqlaymi?"
           ]
         ]
-      }
-    }
+      },
+      "synopsis": "Qisqa xabarni keyinchalik topish oson bo‘lgan vazifaga aylantiradigan shaxsiy yordamchi. Noaniq so‘rovga qanday savol bilan javob berish kerakligini o‘rganyapman.",
+      "role": "Vazifalar oqimi va interfeys dizayni",
+      "action": "So‘rov misollarini ko‘rish",
+      "caption": "Bitta vazifa ikki ko‘rinishda. Chatda qisqa so‘rov yuboriladi. Veb-sahifada uni boshqa vazifalar bilan birga ko‘rish mumkin."
+    },
+    "drawing": "interfaces"
   },
   {
     "id": "rent-prediction",
@@ -127,7 +145,7 @@
       "title": "Predicting rent",
       "tag": "Data science / Regression",
       "credit": "Coursework with AI support",
-      "summary": "A machine learning exercise comparing two ways to estimate monthly rent from bedroom and bathroom counts.",
+      "summary": "I tried estimating monthly rent from just two features, bedrooms and bathrooms. The exercise taught me why reporting the size of an error can be more useful than showing a single prediction.",
       "alt": "An abstract field of white columns with a raised orange cluster",
       "problem": "Two apartments can have the same number of rooms and very different asking rents. How much can a model learn from just two counts?",
       "objective": "Compare linear regression and a decision tree on listings held out from training.",
@@ -143,14 +161,17 @@
         "heading": "Same rooms, different rents",
         "description": "Two listings with two bedrooms and one bathroom each ask $3,495 and $3,800. Try a single prediction for both and see how the errors change.",
         "label": "Predicted monthly rent",
-        "note": "A worked example from two listings. These scores describe your estimate here."
-      }
+        "note": "Move the estimate between the two asking prices. For this pair, MAE stays flat while RMSE falls towards the midpoint. The scores describe only these two listings."
+      },
+      "synopsis": "Two apartments, the same room counts and different asking prices. I compared a decision tree with linear regression to see how much two features could tell me.",
+      "role": "Data exploration and model comparison",
+      "action": "Test an estimate"
     },
     "uz": {
       "title": "Ijara narxini taxmin qilish",
       "tag": "Ma’lumotlar tahlili / Regressiya",
       "credit": "AI ko‘magidagi o‘quv ishi",
-      "summary": "Yotoqxona va hammomlar soni orqali oylik ijara narxini taxmin qilishning ikki usulini solishtirgan mashq.",
+      "summary": "Faqat yotoqxona va hammomlar soni bo‘yicha oylik ijara narxini taxmin qilib ko‘rdim. Mashq davomida bitta bashoratdan ko‘ra xato miqdori ko‘proq ma’lumot berishi mumkinligini tushundim.",
       "alt": "Oq ustunlar orasida ko‘tarilib turgan to‘q sariq ustunlar",
       "problem": "Xonalari soni bir xil ikki kvartiraning ijara narxi ancha farq qilishi mumkin. Model faqat ikkita belgidan qancha ma’lumot oladi?",
       "objective": "Chiziqli regressiya va qaror daraxtini model o‘qitilganda ishlatilmagan e’lonlarda solishtirish.",
@@ -166,8 +187,11 @@
         "heading": "Xonalar bir xil, narxlar turlicha",
         "description": "Ikkala e’londa ham ikkita yotoqxona va bitta hammom bor. Biri 3 495 dollar, ikkinchisi 3 800 dollar. Ikkalasiga bitta narx tanlab, xatolar qanday o‘zgarishini ko‘ring.",
         "label": "Oylik ijara taxmini",
-        "note": "Ikki e’lon asosidagi mashq. Ko‘rsatkichlar shu yerda tanlagan narxingizga tegishli."
-      }
+        "note": "Taxminni ikki narx oralig‘ida suring. Shu oraliqda MAE o‘zgarmaydi. O‘rtaga yaqinlashgan sari RMSE kamayadi. Bu hisob faqat ikki e’longa tegishli."
+      },
+      "synopsis": "Xonalar soni teng, ammo ijara narxi har xil. Faqat ikkita belgi orqali qancha ma’lumot olish mumkinligini qaror daraxti va chiziqli regressiyada solishtirdim.",
+      "role": "Ma’lumotlar tahlili va modellarni taqqoslash",
+      "action": "Taxminni tekshiring"
     },
     "prices": [
       3495,

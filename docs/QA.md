@@ -4,18 +4,22 @@ Tekshiruv mahalliy HTTP serverda, Chromium 158.0.8127.0, Playwright 1.62.1 va ax
 
 | Tekshiruv | Natija |
 | --- | --- |
-| Sitemap, SEO va havolalar | 8 ta ochiq URL va 404 sahifa. 272 ta ichki manzil va bo‘lim havolasi tekshirildi |
+| Sitemap, SEO va havolalar | 8 ta ochiq URL va 404 sahifa. 299 ta ichki manzil va bo‘lim havolasi tekshirildi |
 | O‘lchamlar | 9 sahifa × 13 kenglik. 117 holatda tekshirilgan elementlarda gorizontal sig‘maslik yoki menyu to‘qnashuvi topilmadi |
 | Avtomatik accessibility | 390 va 1440 px kenglikda 18 tekshiruv. Tanlangan WCAG A va AA qoidalari bo‘yicha axe xato topmadi |
 | Ikki til | Loyiha va bo‘lim manzilini saqlash, bosh sahifaga qaytish, keyingi loyiha |
-| Harakat | Sichqoncha bilan aylantirish, klaviatura, Home, markazlash, pauza, davom ettirish va reduced motion |
+| Harakat | Sichqoncha bilan aylantirish, klaviatura, Home, tugma orqali aylantirish, London masofasi, rang rejimi, pauza, davom ettirish va reduced motion |
 | Mobil boshqaruv | Menyuni bosish, Escape, galereya va ro‘yxat, vaqt chizig‘i. Touch emulyatsiyasida loyiha va grafik tanlandi |
-| Tahlillar | Ombor bo‘yicha uch mezon, namunaviy so‘rovni ochish, ijara taxminini o‘zgartirish va ikki xato hisobini tekshirish |
+| Tahlillar | Ombor bo‘yicha uch mezon, namunaviy so‘rovni ochish, ijara taxminini o‘zgartirish va MAE va RMSE hisobini grafik nuqtalari bilan tekshirish |
 | JavaScript o‘chiq | Mobil navigatsiya, statik globus, loyihani ochish va uchta ombor ko‘rsatkichini o‘qish |
-| Kontent | Alohida vaqtinchalik nusxada CV tugmasi, portret, sertifikat, ikki tildagi maqola, eski maqolani chiqarish va bir xil slugni rad etish tekshirildi |
+| Kontent | Alohida vaqtinchalik nusxada CV tugmasi, portret, sertifikat, ikki tildagi maqola, to‘rtinchi loyihani ikki tilda yaratish, sahifalarni olib tashlash va bir xil slugni rad etish tekshirildi |
 | Konsol va tarmoq | Yakuniy sinovda 0 ta konsol yoki sahifa xatosi, 0 ta xato HTTP javobi, 0 ta tashqi resurs so‘rovi |
 
-Kengliklar 320, 360, 390, 430, 721, 768, 820, 901, 1024, 1280, 1366, 1440 va 1920 px. Skrinshotlar asosida harf oralig‘i, globus yoylarining kesilishi va pastki boshqaruvlar joylashuvi tuzatildi. Til havolasining ekran o‘qigichdagi nomiga ko‘rinadigan EN yoki UZ belgisi qo‘shildi.
+Kengliklar 320, 360, 390, 430, 721, 768, 820, 901, 1024, 1280, 1366, 1440 va 1920 px. Skrinshotlarda harf oralig‘i, ekran chetidagi globus va telefon boshqaruvlari ko‘rib chiqildi. Birinchi tekshiruvda loyiha havolasi ko‘rinadigan matndan qisqaroq nom bilan o‘qilishi va sarlavhadagi hisoblagich tashqariga chiqishi aniqlandi. Ikkalasi tuzatilib, sinovlar takrorlandi.
+
+Mobil sinovda London tanlanganda taxminan 5 232 km chiqdi. Ombor grafiki kutish vaqtiga almashtirilganda 93, 63 va 70 soniya ko‘rindi. Ijara misolida 3 495 dollarlik taxmin uchun MAE 152,50 dollar, RMSE 215,67 dollar bo‘ldi. 3 647 dollarga o‘tganda MAE o‘zgarmadi va RMSE kamaydi.
+
+Bosh sahifadagi barcha rasmlarni majburan yuklab, resurslar hajmi ham tekshirildi. Relyef fayli 250 476 bayt. Temiryo‘l va uch loyiha muqovasi `loading="lazy"` bilan berilgan. Oflayn ko‘rish uchun chiqarilgan alohida HTML nusxasi tarmoq o‘chiq holatda ikkala til va oltita loyiha sahifasi bo‘ylab sinovdan o‘tdi.
 
 ## Natijalarning chegarasi
 

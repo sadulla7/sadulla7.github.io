@@ -18,48 +18,88 @@
   "certificates": [],
   "journal": [],
   "intro": {
-    "en": "I’m a logistics student exploring how data science and AI can improve the way goods move.",
-    "uz": "Men logistika talabasiman. Ma’lumotlar tahlili va sun’iy intellekt yuk tashishni qanday yaxshilashi mumkinligini o‘rganyapman."
+    "en": "I study logistics at TSUE. I use data and AI to explore where supply chains slow down and why.",
+    "uz": "TDIUda logistikani o‘rganaman. Ma’lumotlar va AI yordamida yuk qayerda va nima uchun kechikishini tahlil qilaman."
   },
   "about": {
     "en": [
-      "Why would a robot travel farther and still spend less time waiting?",
-      "Questions like this are why I study logistics at Tashkent State University of Economics. I like to take an idea from class, turn it into a small experiment and change one thing at a time.",
-      "I’m also studying programming through School 21. My goal is to work on international supply chains and learn how to turn operating data into decisions a team can use."
+      "A longer route can mean less waiting.",
+      "In a warehouse simulation, six robots travelled 44 metres farther and spent 30 seconds less waiting. Both layouts delivered 87 boxes. If I only counted boxes, I’d miss the trade-off.",
+      "That’s what draws me to logistics. A route on a map looks simple until two people need the same loading bay, or two robots reach the same aisle. I want to understand what happens at those points.",
+      "At Tashkent State University of Economics, I study the economics behind these choices. Through School 21, I’m learning how to turn a question into code. I like to change one condition, compare the outcomes and explain what the model leaves out.",
+      "I’d like to build tools that help people plan international shipments and see the consequences of a decision before the freight starts moving."
     ],
     "uz": [
-      "Nega robot uzoqroq yo‘l bosib, kamroq vaqt kutishi mumkin?",
-      "Meni logistikaga qiziqtirgan narsa shu kabi savollar. Toshkent davlat iqtisodiyot universitetida o‘qiyman. Darsda o‘rgangan fikrimni kichik tajribada sinab, har safar bitta shartni o‘zgartirib ko‘raman.",
-      "School 21 orqali dasturlashni ham o‘rganyapman. Maqsadim xalqaro ta’minot zanjirlari bilan ishlash va kundalik jarayonlarga oid ma’lumotlardan jamoa qaror qabul qilishda foydalana oladigan xulosalar chiqarish."
+      "Uzoqroq yo‘l, kamroq kutish.",
+      "Ombor simulyatsiyasida oltita robot jami 44 metr ko‘proq yo‘l bosdi, lekin 30 soniya kamroq kutdi. Ikkala rejada ham 87 ta quti yetkazildi. Faqat qutilar soniga qaraganimda, bu farqni sezmasdim.",
+      "Logistikaning shu tomoni menga qiziq. Xaritada yo‘l oddiy ko‘rinadi. Ammo ikki mashina bitta yuklash joyiga yoki ikkita robot bir yo‘lakka bir vaqtda yetib kelsa, nima bo‘ladi?",
+      "Toshkent davlat iqtisodiyot universitetida bunday qarorlarning iqtisodiy tomonini o‘rganaman. School 21 orqali esa savolni dastur yordamida tekshirishni o‘rganyapman. Bitta shartni o‘zgartirib, natijalarni solishtirish va model nimani hisobga olmaganini tushuntirishga harakat qilaman.",
+      "Kelajakda xalqaro yuk tashishni rejalashtiradigan jamoalar uchun vositalar yaratmoqchiman. Yuk yo‘lga chiqmasidan turib, turli qarorlar nimaga olib kelishini ko‘ra olishsa, deyman."
     ]
   },
   "skills": [
     {
+      "label": {
+        "en": "Practical experience",
+        "uz": "Amaliy tajribam"
+      },
       "en": [
-        "C programming exercises",
-        "Git and the command line",
-        "Comparing simulation results",
-        "AI-assisted prototyping"
+        "Writing small C programs",
+        "Comparing warehouse layouts",
+        "Prototyping with AI assistance"
       ],
       "uz": [
-        "C tilida amaliy mashqlar",
-        "Git va terminal bilan ishlash",
-        "Simulyatsiya natijalarini taqqoslash",
-        "AI yordamida prototip yaratish"
+        "C tilida kichik dasturlar yozish",
+        "Ombor rejalarini taqqoslash",
+        "AI ko‘magida prototip yaratish"
       ]
     },
     {
+      "label": {
+        "en": "Tools I use",
+        "uz": "Ish vositalarim"
+      },
       "en": [
-        "Supply chain management",
-        "Python and SQL",
-        "Statistical analysis",
-        "Machine learning and automation"
+        "Git and the terminal",
+        "Python notebooks for coursework",
+        "Spreadsheets and charts"
       ],
       "uz": [
-        "Ta’minot zanjirini boshqarish",
-        "Python va SQL",
-        "Statistik tahlil",
-        "Mashinali o‘rganish va avtomatlashtirish"
+        "Git va terminal",
+        "O‘quv ishlari uchun Python daftarlari",
+        "Elektron jadvallar va grafiklar"
+      ]
+    },
+    {
+      "label": {
+        "en": "Learning now",
+        "uz": "Hozir o‘rganyapman"
+      },
+      "en": [
+        "Supply chain fundamentals",
+        "Statistics and regression",
+        "Python and SQL"
+      ],
+      "uz": [
+        "Ta’minot zanjiri asoslari",
+        "Statistika va regressiya",
+        "Python va SQL"
+      ]
+    },
+    {
+      "label": {
+        "en": "Questions I’m exploring",
+        "uz": "Izlanishlarim"
+      },
+      "en": [
+        "Where queues form",
+        "When a prediction is useful",
+        "What an assistant should ask"
+      ],
+      "uz": [
+        "Navbat qayerda paydo bo‘ladi?",
+        "Bashorat qachon foydali?",
+        "Yordamchi nimani so‘rashi kerak?"
       ]
     }
   ],
@@ -71,8 +111,8 @@
         "uz": "Toshkent davlat iqtisodiyot universiteti"
       },
       "body": {
-        "en": "Undergraduate studies in logistics. I’m building a foundation in economics, applied mathematics and supply chains.",
-        "uz": "Logistika yo‘nalishi bo‘yicha bakalavriat. Iqtisodiyot, amaliy matematika va ta’minot zanjirlari asoslarini o‘rganyapman."
+        "en": "In my logistics degree, I’m connecting economics and applied mathematics to the choices behind a shipment. How much inventory should be held? What is the cost of a delay?",
+        "uz": "Logistika yo‘nalishida iqtisodiyot va amaliy matematikani yuk tashishdagi qarorlar bilan bog‘layapman. Qancha zaxira kerak? Kechikish qanchaga tushadi?"
       }
     },
     {
@@ -82,8 +122,8 @@
         "uz": "School 21"
       },
       "body": {
-        "en": "Project-based IT studies, from writing small programs in C to exploring data science through coursework.",
-        "uz": "Amaliy loyihalar orqali IT ta’limi. C tilidagi kichik dasturlardan boshlab, ma’lumotlar tahlili bo‘yicha mashqlarga o‘tdim."
+        "en": "Small C programs taught me to break a task into steps and check each one. I’m carrying that habit into data science, where the way I define a question can change the answer.",
+        "uz": "C tilidagi kichik dasturlar menga masalani qismlarga ajratish va har birini tekshirishni o‘rgatdi. Ma’lumotlar tahlilida ham shu odatga tayanaman. Savolni qanday qo‘yishim natijaga ta’sir qiladi."
       }
     }
   ],
@@ -91,15 +131,124 @@
     {
       "year": "2026",
       "title": {
-        "en": "First experiments in simulation and AI",
-        "uz": "Simulyatsiya va AI bilan ilk tajribalar"
+        "en": "From coursework to prototypes",
+        "uz": "O‘quv mashqlaridan prototiplargacha"
       },
       "body": {
-        "en": "Two personal prototypes brought different questions into focus. How do robots share an aisle? How should an assistant handle a vague request?",
-        "uz": "Ikki shaxsiy prototip ustida ishladim. Robotlar bitta yo‘lakdan qanday foydalanadi? Yordamchi noaniq so‘rovga qanday javob berishi kerak?"
+        "en": "I used AI assistance to explore how robots share an aisle in AXON 3 and how a task moves between chat and web in AELDIS. Both made me think about what can get lost at a handoff.",
+        "uz": "AXON 3 da robotlarning bitta yo‘lakdan foydalanishini, AELDIS da esa vazifani chatdan veb-sahifaga o‘tkazishni AI yordamida sinab ko‘rdim. Ikkala loyihada ham bir bosqichdan boshqasiga o‘tganda nimalar yo‘qolishi mumkinligi meni qiziqtirdi."
       },
       "link": "#projects"
+    },
+    {
+      "year": "2026",
+      "kind": {
+        "en": "Coursework",
+        "uz": "O‘quv ishi"
+      },
+      "title": {
+        "en": "Testing a prediction",
+        "uz": "Bashoratni tekshirish"
+      },
+      "body": {
+        "en": "A rent prediction exercise gave me a different kind of test. Instead of asking whether a program runs, I had to ask how far its answer was from the observed price and why.",
+        "uz": "Ijara narxi ustidagi mashqda dasturning ishlashi yetarli bo‘lmadi. Natija haqiqiy narxdan qanchalik farq qilishini va bunga nima sabab bo‘lganini tekshirishim kerak edi."
+      },
+      "project": "rent-prediction"
     }
   ],
-  "feature": "warehouse-digital-twin"
+  "feature": "warehouse-digital-twin",
+  "aboutImage": "assets/images/corridor.webp",
+  "places": [
+    [
+      69.24,
+      41.3,
+      "Tashkent",
+      "Toshkent",
+      0,
+      0,
+      0
+    ],
+    [
+      -0.12,
+      51.5,
+      "London",
+      "London",
+      0.32,
+      0,
+      -6
+    ],
+    [
+      139.7,
+      35.7,
+      "Tokyo",
+      "Tokio",
+      0.27,
+      0,
+      -46
+    ],
+    [
+      103.8,
+      1.3,
+      "Singapore",
+      "Singapur",
+      0.21,
+      13,
+      -28
+    ],
+    [
+      55.3,
+      25.2,
+      "Dubai",
+      "Dubay",
+      0.045,
+      -22,
+      7
+    ],
+    [
+      -17.46,
+      14.71,
+      "Dakar",
+      "Dakar",
+      0.24,
+      -12,
+      -21
+    ],
+    [
+      -74,
+      40.7,
+      "New York",
+      "Nyu-York",
+      0.28,
+      0,
+      -7
+    ],
+    [
+      18.4,
+      -33.9,
+      "Cape Town",
+      "Keyptaun",
+      0.22,
+      36,
+      -3
+    ],
+    [
+      151,
+      -33.86,
+      "Sydney",
+      "Sidney",
+      0.12,
+      -24,
+      55
+    ],
+    [
+      -46.63,
+      -23.55,
+      "São Paulo",
+      "San-Paulu",
+      0.16,
+      -25,
+      4
+    ]
+  ]
 }

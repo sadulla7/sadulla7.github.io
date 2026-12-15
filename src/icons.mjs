@@ -1,4 +1,6 @@
 const icons = {
+  moon: '<path d="M20.7 14.3A9 9 0 0 1 9.6 3.2a9 9 0 1 0 11.1 11.1Z"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/>',
   arrow: '<path d="M4 12h16m-7-7 7 7-7 7"/>',
   upRight: '<path d="M5 19 19 5M6 5h13v13"/>',
   down: '<path d="M12 3v18M4 13l8 8 8-8"/>',

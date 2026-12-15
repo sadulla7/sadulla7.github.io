@@ -1,7 +1,7 @@
 // Orthographic route illustration. Coordinates are approximate, routes are illustrative.
 (() => {
   const scene = document.querySelector(".atlas");
-  if (!scene || !window.landBands) return;
+  if (!scene || !window.createSurface) return;
   const paper = scene.querySelector("canvas"),
     ink = paper.getContext("2d");
   if (!ink) return;
@@ -10,8 +10,8 @@
   const accent = "#ff4921",
     dark = "#191b1b",
     rad = Math.PI / 180;
-  const preset = [51, 23],
-    tilt = -0.15;
+  const preset = [50, 23],
+    tilt = -0.21;
   let [lon, lat] = preset,
     start = null,
     dirty = true,
@@ -22,54 +22,78 @@
     seconds = 0,
     width = 0,
     scale = 1;
-  const points = [];
-  for (const [row, [la, count, ...spans]] of window.landBands.entries()) {
-    for (let n = 0; n < spans.length; n += 2) {
-      for (let i = spans[n]; i < spans[n + 1]; i++)
-        points.push(vector(((i + (row % 2) * 0.5) * 360) / count - 180, la));
+  // Routes are visual examples. Distances are computed from approximate city centres.
+  const locations = JSON.parse(scene.dataset.places);
+  const pins = locations.map(([x, y]) => vector(x, y));
+  const routes = locations.slice(1).map((place, i) => [0, i + 1, place[3]]);
+  const nodes = Array.from(scene.querySelectorAll("[data-place]"));
+  const callout = scene.querySelector(".flight-note");
+  const layer = scene.querySelector("[data-layer]");
+  let focus = -1,
+    surface,
+    mode = "charcoal",
+    settled = true;
+  function readPin(i) {
+    if (i === focus) return;
+    focus = i;
+    if (i < 0) {
+      callout.hidden = true;
+    } else {
+      let dotProduct = pins[0].reduce(
+        (sum, num, k) => sum + num * pins[i + 1][k],
+        0,
+      );
+      const distance = Math.round(
+        6371 * Math.acos(Math.min(1, Math.max(-1, dotProduct))),
+      );
+      callout.hidden = false;
+      callout.querySelector("strong").textContent = locations[i + 1][2];
+      callout.querySelector("span").textContent =
+        "≈ " + distance.toLocaleString(document.documentElement.lang) + " km";
+    }
+    nodes.forEach((node, k) =>
+      node.setAttribute("aria-pressed", String(k === i)),
+    );
+    repaint();
+  }
+  nodes.forEach((node, i) => {
+    node.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "mouse") readPin(i);
+    });
+    node.addEventListener("pointerleave", (e) => {
+      if (e.pointerType === "mouse" && document.activeElement !== node)
+        readPin(-1);
+    });
+    node.addEventListener("focus", () => readPin(i));
+    node.addEventListener("blur", () => readPin(-1));
+    node.addEventListener("click", () => readPin(i));
+    node.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        readPin(-1);
+        paper.focus({ preventScroll: true });
+      }
+    });
+  });
+  layer.onclick = () => {
+    mode = mode === "ivory" ? "charcoal" : "ivory";
+    layer.setAttribute("aria-pressed", String(mode === "charcoal"));
+    repaint();
+  };
+  const map = scene.querySelector(".heightmap");
+  async function texture() {
+    try {
+      await map.decode();
+      surface = window.createSurface(map);
+      dirty = true;
+      draw();
+      scene.classList.add("ready");
+      repaint();
+    } catch {
+      // The static cover still communicates the origin with no canvas or image decoding.
+      scene.classList.remove("ready");
     }
   }
-  // The first city is the origin. No network request or location access.
-  const cities = [
-    [69.24, 41.3],
-    [13.4, 52.5],
-    [139.7, 35.7],
-    [103.8, 1.3],
-    [55.3, 25.2],
-    [2.35, 48.86],
-    [31.2, 30],
-    [116.4, 39.9],
-    [-0.12, 51.5],
-    [18.4, -33.9],
-    [-74, 40.7],
-    [-46.63, -23.55],
-    [-118, 34],
-    [151, -33.86],
-    [37.6, 55.75],
-    [-17.46, 14.71],
-    [77.2, 28.6],
-    [100.5, 13.75],
-    [121.47, 31.23],
-    [36.8, -1.3],
-  ];
-  const pins = cities.map((p) => vector(...p));
-  const routes = [
-    [0, 8, 0.28],
-    [0, 2, 0.34],
-    [0, 3, 0.32],
-    [0, 4, 0.09],
-    [0, 15, 0.34],
-    [0, 10, 0.3],
-    [0, 7, 0.1],
-    [0, 9, 0.32],
-    [3, 13, 0.19],
-    [2, 12, 0.195],
-    [8, 10, 0.11],
-    [10, 11, 0.22],
-    [11, 9, 0.23],
-    [10, 12, 0.12],
-    [12, 13, 0.34],
-  ];
+  texture();
   const links = routes.map(([a, b, lift]) =>
     Array.from({ length: 91 }, (_, i) => {
       const t = i / 90,
@@ -131,7 +155,7 @@
     ctx.stroke();
     ctx.setLineDash([]);
   };
-  const R = 246;
+  const R = 242;
   const coords = ([x, y, z]) => [340 + x * R, 301 + y * R, z];
   let flights = [],
     origin,
@@ -141,175 +165,159 @@
     const project = projection();
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
     ctx.clearRect(0, 0, 680, 610);
+    // Registration marks sit outside the physical globe.
+    const night = mode === "charcoal";
     ctx.save();
     ctx.translate(340, 301);
-    // Subtle survey scale around the sphere
-    dot(ctx, 0, 0, R + 29, null, "#27282935", 0.65);
+    dot(ctx, 0, 0, R + 28, null, "#29261e36", 0.7);
     for (let i = 0; i < 180; i++) {
-      const th = (i * Math.PI) / 90,
-        t = Math.sin(th),
-        u = Math.cos(th);
-      const l = i % 15 === 0 ? 11 : i % 5 === 0 ? 6 : 2;
+      let t = (Math.PI * i) / 90,
+        a = Math.sin(t),
+        b = Math.cos(t);
+      let len = i % 15 === 0 ? 9 : i % 5 === 0 ? 5 : 1.7;
       path(
         [
-          [t * 278, u * 278],
-          [t * (278 + l), u * (278 + l)],
+          [a * (R + 30), b * (R + 30)],
+          [a * (R + 30 + len), b * (R + 30 + len)],
         ],
-        i % 5 ? "#25272450" : "#25272495",
-        0.85,
+        i % 5 ? "#312e223d" : "#312e2290",
+        0.81,
       );
     }
-    ctx.rotate(-0.42);
-    ctx.beginPath();
-    ctx.ellipse(0, 0, 355, 137, 0, 0, Math.PI * 2);
-    ctx.setLineDash([4, 5]);
-    ctx.lineWidth = 1;
-    ctx.strokeStyle = "#16191575";
-    ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.restore();
-    for (const x of [30, 650])
-      for (const y of [55, 547]) {
-        path(
-          [
-            [x - 5, y],
-            [x + 5, y],
-          ],
-          "#25272395",
-        );
-        path(
-          [
-            [x, y - 5],
-            [x, y + 5],
-          ],
-          "#25272395",
-        );
-      }
-    const light = ctx.createRadialGradient(240, 177, 24, 302, 245, 320);
-    light.addColorStop(0, "#f9f9f6");
-    light.addColorStop(0.63, "#eeefec");
-    light.addColorStop(0.86, "#e0e2df");
-    light.addColorStop(1, "#bfc2bf");
-    dot(ctx, 340, 301, R, light, "#292c2c50", 0.9);
-    // A faint reverse hemisphere gives the globe depth when the oceans face forward.
-    let bucket = Array.from({ length: 8 }, () => new Path2D());
-    for (const pt of points) {
-      const [x, y, z] = project(pt);
-      const group =
-        z < 0
-          ? 0
-          : Math.max(
-              1,
-              Math.min(7, Math.round(4.8 + 2 * x + 1.9 * y - 0.5 * (1 - z))),
-            );
-      const r = z < 0 ? 0.87 : 1.17 + 0.24 * z;
-      const px = 340 + (z < 0 ? 0.982 : 1) * x * R,
-        py = 301 + (z < 0 ? 0.982 : 1) * y * R;
-      bucket[group].moveTo(px + r, py);
-      bucket[group].arc(px, py, r, 0, Math.PI * 2);
+    function orbit(inclination, height, front) {
+      ctx.save();
+      ctx.rotate(inclination);
+      ctx.beginPath();
+      ctx.ellipse(
+        0,
+        0,
+        351,
+        height,
+        0,
+        front ? 0 : Math.PI,
+        front ? Math.PI : 2 * Math.PI,
+      );
+      ctx.lineWidth = 0.76;
+      ctx.setLineDash(inclination > 0 ? [2.8, 4.6] : []);
+      ctx.strokeStyle = front
+        ? night
+          ? "#9d967d9c"
+          : "#4943377a"
+        : "#49433777";
+      ctx.stroke();
+      if (front && inclination < 0)
+        for (const a of [3.04, 0.3])
+          dot(ctx, 351 * Math.cos(a), height * Math.sin(a), 3.35, dark);
+      if (!front && inclination > 0)
+        dot(ctx, 351 * Math.cos(3.42), height * Math.sin(3.42), 2.2, dark);
+      ctx.restore();
     }
-    const colors = [
-      "#37393523",
-      "#888a88",
-      "#747573",
-      "#595b59",
-      "#454745",
-      "#303231",
-      "#222423",
-      "#131514",
-    ];
-    bucket.forEach((group, i) => {
-      ctx.fillStyle = colors[i];
-      ctx.fill(group);
-    });
+    orbit(-0.44, 102, false);
+    orbit(0.41, 115, false);
+    ctx.restore();
+    if (!surface) return;
+    const tile = surface(
+      settled
+        ? Math.floor(Math.min(1260, 2 * R * scale))
+        : Math.min(440, Math.round(R * 2 * scale)),
+      lon,
+      lat,
+      tilt,
+      mode,
+    );
+    ctx.drawImage(tile, 340 - R, 301 - R, 2 * R, 2 * R);
+    dot(ctx, 340, 301, R, null, "#2827203b", 0.8);
     function grid(position) {
       let pts = [];
       for (let i = -180; i <= 180; i += 2) {
         const p = project(vector(...position(i)));
         pts.push(p[2] >= 0 ? coords(p) : null);
       }
-      path(pts, "#27292830", 0.7);
+      path(pts, night ? "#f8f3db34" : "#201d1360", 0.54, [1.8, 2.6]);
     }
     for (let i = -75; i <= 75; i += 15) grid((n) => [n, i]);
     for (let i = 0; i < 180; i += 15) grid((n) => [i, n]);
     ctx.save();
     ctx.translate(340, 301);
-    ctx.rotate(-0.42);
-    ctx.beginPath();
-    ctx.ellipse(0, 0, 355, 137, 0, 0, Math.PI);
-    ctx.setLineDash([4, 5]);
-    ctx.lineWidth = 1;
-    ctx.strokeStyle = "#14151470";
-    ctx.stroke();
-    ctx.setLineDash([]);
-    for (const n of [0.53, 2.88])
-      dot(ctx, 355 * Math.cos(n), 137 * Math.sin(n), 3.7, dark);
+    orbit(-0.44, 102, true);
+    orbit(0.41, 115, true);
     ctx.restore();
     flights = links.map((l, i) => {
-      const p = l.map((v) => {
-        const t = project(v);
+      const projected = l.map((v) => project(v));
+      const p = projected.map((t, k) => {
         if (t[2] < 0 && t[0] * t[0] + t[1] * t[1] < 1) return null;
-        // Ease very high arcs toward the edge of the viewport.
-        for (const [axis, m] of [
-          [0, 1.31],
-          [1, 1.12],
-        ]) {
-          let val = Math.abs(t[axis]);
-          if (val > m)
-            t[axis] =
-              Math.sign(t[axis]) * (m + 0.052 * Math.tanh((val - m) / 0.052));
-        }
-        return coords(t);
+        const xy = coords(t);
+        // Slightly fan out the routes so that nearby paths remain distinguishable.
+        const bow =
+          Math.sin((Math.PI * k) / 90) * Math.max(0, Math.min(1, t[2] * 2));
+        xy[0] += locations[i + 1][4] * bow;
+        xy[1] += locations[i + 1][5] * bow;
+        return xy;
       });
-      path(p, i < 8 ? "#ff471cf2" : "#ff542dd4", i < 8 ? 1.85 : 1.4);
+      const faded = focus >= 0 && focus !== i;
+      const primary = focus === i;
+      ctx.save();
+      ctx.globalAlpha = faded ? 0.22 : 1;
+      ctx.shadowColor = night ? "#ff5a277d" : "#160c013d";
+      ctx.shadowBlur = night ? 7 : 4;
+      ctx.shadowOffsetY = night ? 0 : 3;
+      path(p, night ? "#ff5525" : "#f1441b", primary ? 2.7 : 1.8);
+      ctx.restore();
       return p;
     });
     origin = null;
     label = null;
     pins.forEach((v, i) => {
       const [x, y, z] = coords(project(v));
-      if (z < 0) return;
-      if (i === 0) {
-        origin = [x, y];
-        return;
-      }
-      if (!routes.some(([a, b]) => i === a || i === b)) return;
-      dot(ctx, x, y, 5.5, accent, "#fff", 1.65);
-      dot(ctx, x, y, 9.5, null, "#f6451a88", 0.85);
+      if (i !== 0) {
+        let node = nodes[i - 1];
+        node.hidden = z < 0.035;
+        if (node.hidden) return;
+        node.style.left = x / 6.8 + "%";
+        node.style.top = y / 6.1 + "%";
+        const selected = focus === i - 1;
+        if (selected) dot(ctx, x, y, 16, "#ff4b1250", accent, 1);
+        dot(ctx, x, y, selected ? 7.5 : 5.3, accent, "#fff6e6", 1.65);
+        dot(ctx, x, y, 9.5, null, "#fa471d9c", 0.8);
+      } else if (z > 0) origin = [x, y];
     });
     if (origin) {
       const [x, y] = origin;
-      dot(ctx, x, y, 19, "#ff451b38", accent, 1.45);
-      dot(ctx, x, y, 10, accent, "white", 2.6);
-      dot(ctx, x, y, 3, "#fff");
-      const side = x < 448 ? 1 : -1,
-        endX = x + side * 70,
-        endY = Math.max(31, y - 99);
+      const side = x < 424 ? 1 : -1,
+        endX = x + side * 91,
+        endY = Math.max(30, y - 111);
+      const font = width < 460 ? 17 : 13.4;
+      ctx.font = font + "px Mono,monospace";
+      const title = scene.dataset.origin;
+      const w = ctx.measureText(title).width + 39,
+        h = font + 17,
+        left = endX - (side < 0 ? w : 0);
       path(
         [
-          [x + side * 7, y - 7],
-          [x + side * 54, endY],
+          [x, y],
+          [x + side * 67, endY],
           [endX, endY],
         ],
-        dark,
-        1.4,
+        night ? "#ffece2" : "#282721",
+        1.2,
       );
-      const font = width < 440 ? 18 : 14.5;
-      const title = scene.dataset.origin;
-      ctx.font = font + "px Mono,monospace";
-      const w = ctx.measureText(title).width + 30,
-        h = font + 15;
-      const left = endX - (side < 0 ? w : 0);
-      label = [left - 12, endY - h / 2 - 12, left + w + 12, endY + h / 2 + 12];
+      label = [left - 10, endY - h / 2 - 11, left + w + 10, endY + h / 2 + 11];
       ctx.fillStyle = dark;
       ctx.beginPath();
-      ctx.roundRect(left, endY - h / 2, w, h, 4);
+      ctx.roundRect(left, endY - h / 2, w, h, h / 2);
       ctx.fill();
-      ctx.fillStyle = "white";
+      dot(ctx, left + 14, endY, 3.8, accent);
+      ctx.fillStyle = "#fffdf6";
       ctx.textBaseline = "middle";
-      ctx.fillText(title, left + 15, endY + 0.6);
+      ctx.fillText(title, left + 25, endY + 0.4);
+      dot(ctx, x, y, 18, "#ff401d40", accent, 1.45);
+      dot(ctx, x, y, 10, accent, "#fffaf1", 2.4);
+      dot(ctx, x, y, 3, "#fff");
     }
   }
+  const plane = new Path2D(
+    "M13 0Q12 -2 8 -2H3L-4 -12H-6L-3 -2L-9 -1.4L-12 -5H-13L-12 0L-13 5H-12L-9 1.4L-3 2L-6 12H-4L3 2H8Q12 2 13 0",
+  );
   function draw() {
     if (dirty) renderBase();
     ink.setTransform(1, 0, 0, 1, 0, 0);
@@ -319,7 +327,7 @@
     flights.forEach((track, i) => {
       let t = (seconds / (8 + (i % 4)) + i * 0.387 + 0.31) % 1,
         at = track[Math.floor(90 * t)];
-      if (!at || t < 0.06 || t > 0.94 || i % 3 === 2) return;
+      if (!at || t < 0.065 || t > 0.94 || (focus >= 0 && focus !== i)) return;
       const to = track[Math.floor(90 * t) + 1];
       if (!to) return;
       const k = (t * 90) % 1;
@@ -328,17 +336,15 @@
       if (origin && Math.hypot(x - origin[0], y - origin[1]) < 34) return;
       if (label && x > label[0] && x < label[2] && y > label[1] && y < label[3])
         return;
-      if (i === 1 || i === 7 || i === 9 || i === 11 || i === 5 || i === 0) {
+      if (i === 0 || i === 4 || i === 6 || i === focus) {
         ink.save();
         ink.translate(x, y);
         ink.rotate(Math.atan2(to[1] - y, to[0] - x));
-        const shape = new Path2D(
-          "M13 0Q12 -2 8 -2H3L-4 -12H-6L-3 -2L-9 -1.4L-12 -5H-13L-12 0L-13 5H-12L-9 1.4L-3 2L-6 12H-4L3 2H8Q12 2 13 0",
-        );
-        ink.lineWidth = 2.5;
+        const shape = plane;
+        ink.lineWidth = 2;
         ink.strokeStyle = "#fafaf6";
         ink.stroke(shape);
-        ink.fillStyle = dark;
+        ink.fillStyle = mode === "charcoal" ? "#ff5322" : dark;
         ink.fill(shape);
         ink.restore();
       } else dot(ink, x, y, 3.4, accent, "white", 1.3);
@@ -347,7 +353,7 @@
   const paused = () => manual || reduce.matches;
   function tick(now) {
     frame = 0;
-    if (!active || document.hidden) return;
+    if (!active || document.hidden || !surface) return;
     if (now - stamp > 40 || dirty) {
       if (!paused() && !start) seconds += Math.min(0.06, (now - stamp) / 1000);
       stamp = now;
@@ -372,7 +378,9 @@
     repaint();
   }
   function position(x, y) {
-    lon = x;
+    readPin(-1);
+    settled = !start;
+    lon = (((x % 360) + 540) % 360) - 180;
     lat = Math.max(-70, Math.min(70, y));
     repaint();
   }
@@ -400,6 +408,7 @@
   });
   paper.addEventListener("pointerdown", (e) => {
     if (e.button !== 0 || !e.isPrimary) return;
+    readPin(-1);
     paper.setPointerCapture(e.pointerId);
     start = { x: e.clientX, y: e.clientY, lon, lat };
   });
@@ -412,7 +421,8 @@
   });
   paper.addEventListener("lostpointercapture", () => {
     start = null;
-    schedule();
+    settled = true;
+    repaint();
   });
   scene
     .querySelectorAll("[data-rotate]")
@@ -432,5 +442,4 @@
   resize();
   motion();
   draw();
-  scene.classList.add("ready");
 })();
