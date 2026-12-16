@@ -1,0 +1,344 @@
+[
+  {
+    "path": "assets/images/aeldis-820.webp",
+    "kind": "concept",
+    "width": 820,
+    "height": 461,
+    "alt": {
+      "en": "Vermilion threads flowing around a dark central opening",
+      "uz": "Qorong‘i markaz atrofida aylanayotgan qizil tolalar"
+    },
+    "caption": {
+      "en": "Vermilion threads flowing around a dark central opening",
+      "uz": "Qorong‘i markaz atrofida aylanayotgan qizil tolalar"
+    },
+    "source": "AI illustration created for SK. Atlas",
+    "rights": "Atlas project artwork",
+    "approval": "atlas-preview",
+    "sha256": "6b86160d5a97f5b108a7310ea293cacb07fba26ce0711c37689cc5aad564b839"
+  },
+  {
+    "path": "assets/images/aeldis.webp",
+    "kind": "concept",
+    "width": 1280,
+    "height": 720,
+    "alt": {
+      "en": "Vermilion threads flowing around a dark central opening",
+      "uz": "Qorong‘i markaz atrofida aylanayotgan qizil tolalar"
+    },
+    "caption": {
+      "en": "Vermilion threads flowing around a dark central opening",
+      "uz": "Qorong‘i markaz atrofida aylanayotgan qizil tolalar"
+    },
+    "source": "AI illustration created for SK. Atlas",
+    "rights": "Atlas project artwork",
+    "approval": "atlas-preview",
+    "sha256": "773053e8e1cc38841e612379b438268833ee12333cf70f0750c814f2c3e79e79"
+  },
+  {
+    "path": "assets/images/axon2.webp",
+    "kind": "screenshot",
+    "width": 935,
+    "height": 927,
+    "alt": {
+      "en": "AXON 2 · Warehouse view",
+      "uz": "AXON 2 · Ombor ko‘rinishi"
+    },
+    "caption": {
+      "en": "Screenshot of the second prototype. Docks, racks and packing stations are visible. The AXON 3 results come from a later simulation.",
+      "uz": "Ikkinchi prototip ekrani. Yuklash joylari, stellajlar va qadoqlash zonalari ko‘rinadi. AXON 3 natijalari keyingi simulyatsiyadan olingan."
+    },
+    "source": "Owner-supplied interface or study excerpt, cropped in Volume III",
+    "rights": "Owner-supplied excerpt for Atlas review only",
+    "approval": "owner-review",
+    "sha256": "bd1c7093647d959180b85e2d1cc1b5369a723abe31681096f5e2c14508de83fc"
+  },
+  {
+    "path": "assets/images/corridor.webp",
+    "kind": "concept",
+    "width": 960,
+    "height": 1200,
+    "alt": {
+      "en": "The mountain pass",
+      "uz": "Dovon"
+    },
+    "caption": {
+      "en": "A freight train follows a winding valley.",
+      "uz": "Yuk poyezdi vodiy bo‘ylab harakatlanmoqda."
+    },
+    "source": "AI illustration created for SK. Atlas",
+    "rights": "Atlas project artwork",
+    "approval": "atlas-preview",
+    "sha256": "925891679164e9e701c77439d2de0956dac8acee032a1a04a7021a4dce77c7fb"
+  },
+  {
+    "path": "assets/images/data-820.webp",
+    "kind": "graphic",
+    "width": 820,
+    "height": 461,
+    "alt": {
+      "en": "An abstract field of white columns with a raised orange cluster",
+      "uz": "Oq ustunlar orasida ko‘tarilib turgan to‘q sariq ustunlar"
+    },
+    "caption": {
+      "en": "An abstract field of white columns with a raised orange cluster",
+      "uz": "Oq ustunlar orasida ko‘tarilib turgan to‘q sariq ustunlar"
+    },
+    "source": "Original SK. Atlas graphic",
+    "rights": "Atlas project artwork",
+    "approval": "atlas-preview",
+    "sha256": "78c1c3da6ac93f416e53d28b5d67fbf1fc742ab4eebd87b7eaa6877a36b0d5d3"
+  },
+  {
+    "path": "assets/images/data.webp",
+    "kind": "graphic",
+    "width": 1280,
+    "height": 720,
+    "alt": {
+      "en": "An abstract field of white columns with a raised orange cluster",
+      "uz": "Oq ustunlar orasida ko‘tarilib turgan to‘q sariq ustunlar"
+    },
+    "caption": {
+      "en": "An abstract field of white columns with a raised orange cluster",
+      "uz": "Oq ustunlar orasida ko‘tarilib turgan to‘q sariq ustunlar"
+    },
+    "source": "Original SK. Atlas graphic",
+    "rights": "Atlas project artwork",
+    "approval": "atlas-preview",
+    "sha256": "4a2d34594b52649df5a1e093e5c5ea005453bac2db874395fbde342e5b74880f"
+  },
+  {
+    "path": "assets/images/desk.webp",
+    "kind": "concept",
+    "width": 762,
+    "height": 506,
+    "alt": {
+      "en": "An open volume",
+      "uz": "Ochiq kitob"
+    },
+    "caption": {
+      "en": "Daylight falls across a book and its ribbon.",
+      "uz": "Kitob va xatcho‘p ustiga tushgan yorug‘lik."
+    },
+    "source": "AI illustration created for SK. Atlas",
+    "rights": "Atlas project artwork",
+    "approval": "atlas-preview",
+    "sha256": "f44967ffd1736c1b0f7cc4a70dddbf829d515533235bad4d2b796340cbc8fa42"
+  },
+  {
+    "path": "assets/images/globe.webp",
+    "kind": "cartography",
+    "width": 816,
+    "height": 732,
+    "alt": {
+      "en": "Routes from Tashkent, static globe",
+      "uz": "Toshkentdan chiquvchi yo‘llar, statik globus"
+    },
+    "caption": {
+      "en": "Routes from Tashkent, static globe",
+      "uz": "Toshkentdan chiquvchi yo‘llar, statik globus"
+    },
+    "source": "Natural Earth 1:50m, original orthographic rendering",
+    "rights": "Natural Earth public domain",
+    "approval": "public-domain",
+    "sha256": "4c57320169f017962c1d8a6ea6e5f085154a835a4b1821e6c7eeb073dd64ac7c"
+  },
+  {
+    "path": "assets/images/grain.png",
+    "kind": "graphic",
+    "width": 144,
+    "height": 144,
+    "alt": {
+      "en": "Paper texture",
+      "uz": "Qog‘oz teksturasi"
+    },
+    "caption": {
+      "en": "Paper texture",
+      "uz": "Qog‘oz teksturasi"
+    },
+    "source": "Original SK. Atlas graphic",
+    "rights": "Atlas project artwork",
+    "approval": "atlas-preview",
+    "sha256": "d8261081a3caacd40ac0d3b0cff500e9c1a8312a937f5cbd9bee8d8d4cb977a3"
+  },
+  {
+    "path": "assets/images/histograms.webp",
+    "kind": "screenshot",
+    "width": 1196,
+    "height": 439,
+    "alt": {
+      "en": "Rent · Two scales",
+      "uz": "Ijara · Ikki xil shkala"
+    },
+    "caption": {
+      "en": "Training rents before and after applying log(1 + rent). The left plot also uses a logarithmic count axis. From the ML2 notebook.",
+      "uz": "ML2 daftaridan. Chapda ijara narxi va logarifmik chastota, o‘ngda log(1 + narx) va oddiy chastota aks etgan."
+    },
+    "source": "Owner-supplied interface or study excerpt, cropped in Volume III",
+    "rights": "Owner-supplied excerpt for Atlas review only",
+    "approval": "owner-review",
+    "sha256": "dd731d26181ae3e68c7d4fe2c4f9dbb5192ed289c9040fddde5f999a6d145a38"
+  },
+  {
+    "path": "assets/images/lunar.webp",
+    "kind": "concept",
+    "width": 762,
+    "height": 506,
+    "alt": {
+      "en": "Earthrise",
+      "uz": "Yerning chiqishi"
+    },
+    "caption": {
+      "en": "A crescent above the lunar horizon.",
+      "uz": "Oy ufqi ustida ko‘ringan Yer."
+    },
+    "source": "AI illustration created for SK. Atlas",
+    "rights": "Atlas project artwork",
+    "approval": "atlas-preview",
+    "sha256": "228ec3894a94d8b7ce5c9b774f5d3e4d5bd228262116aa051750496cea4cdffe"
+  },
+  {
+    "path": "assets/images/nash.webp",
+    "kind": "screenshot",
+    "width": 902,
+    "height": 379,
+    "alt": {
+      "en": "Nash equilibrium",
+      "uz": "Nash muvozanati"
+    },
+    "caption": {
+      "en": "Title detail from a university presentation on strategic decisions. The chess image is conceptual.",
+      "uz": "Strategik qarorlar haqidagi universitet taqdimoti muqovasidan parcha. Shaxmat tasviri mavzuni ifodalaydi."
+    },
+    "source": "Owner-supplied interface or study excerpt, cropped in Volume III",
+    "rights": "Owner-supplied excerpt for Atlas review only",
+    "approval": "owner-review",
+    "sha256": "3d01a8200209aaf6fcb1e2175347a503449358c8a27c04a7c664c3151ef65294"
+  },
+  {
+    "path": "assets/images/port.webp",
+    "kind": "concept",
+    "width": 762,
+    "height": 506,
+    "alt": {
+      "en": "The terminal",
+      "uz": "Terminal"
+    },
+    "caption": {
+      "en": "A container quay viewed from above.",
+      "uz": "Yuqoridan ko‘ringan konteyner bandargohi."
+    },
+    "source": "AI illustration created for SK. Atlas",
+    "rights": "Atlas project artwork",
+    "approval": "atlas-preview",
+    "sha256": "c172a73d8c62808a2ca29ba3b47088f7f652ab7829f85f80b308dc5ed117b023"
+  },
+  {
+    "path": "assets/images/relief.webp",
+    "kind": "cartography",
+    "width": 2816,
+    "height": 1408,
+    "alt": {
+      "en": "Terrain shading for the globe",
+      "uz": "Globus relyefi"
+    },
+    "caption": {
+      "en": "Terrain shading for the globe",
+      "uz": "Globus relyefi"
+    },
+    "source": "Natural Earth 1:50m, original orthographic rendering",
+    "rights": "Natural Earth public domain",
+    "approval": "public-domain",
+    "sha256": "0e042b47ad9f10ba8d264019fcbc60940a110c7fe776074eeba4396ac981b470"
+  },
+  {
+    "path": "assets/images/share.jpg",
+    "kind": "graphic",
+    "width": 1200,
+    "height": 630,
+    "alt": {
+      "en": "Sadulla Kobayev, Atlas cover",
+      "uz": "Sadulla Kobayev, Atlas muqovasi"
+    },
+    "caption": {
+      "en": "Sadulla Kobayev, Atlas cover",
+      "uz": "Sadulla Kobayev, Atlas muqovasi"
+    },
+    "source": "Original SK. Atlas graphic",
+    "rights": "Atlas project artwork",
+    "approval": "atlas-preview",
+    "sha256": "d383228b2381c51209de36731a7d62ed82f5fbd6ed50a39266f86ba2e5b276c8"
+  },
+  {
+    "path": "assets/images/stadium.webp",
+    "kind": "concept",
+    "width": 762,
+    "height": 506,
+    "alt": {
+      "en": "A field of play",
+      "uz": "Maydon"
+    },
+    "caption": {
+      "en": "An oval stadium, its track tracing the edge of the pitch.",
+      "uz": "Futbol maydonini o‘rab turgan yugurish yo‘lkasi."
+    },
+    "source": "AI illustration created for SK. Atlas",
+    "rights": "Atlas project artwork",
+    "approval": "atlas-preview",
+    "sha256": "f28f1d2eb25132531989071bbe231fd6225ad809d5cd4056dbe0ec193191ebe3"
+  },
+  {
+    "path": "assets/images/warehouse-820.webp",
+    "kind": "concept",
+    "width": 820,
+    "height": 410,
+    "alt": {
+      "en": "Warehouse aisles with two red mobile robots following a marked path",
+      "uz": "Ombor qatorlari orasida belgilangan yo‘ldan ketayotgan ikkita qizil robot"
+    },
+    "caption": {
+      "en": "Warehouse aisles with two red mobile robots following a marked path",
+      "uz": "Ombor qatorlari orasida belgilangan yo‘ldan ketayotgan ikkita qizil robot"
+    },
+    "source": "AI illustration created for SK. Atlas",
+    "rights": "Atlas project artwork",
+    "approval": "atlas-preview",
+    "sha256": "eb499d34ce2d96cf889af29231deb786102caa932ad9a1d3b6127839e459943e"
+  },
+  {
+    "path": "assets/images/warehouse.webp",
+    "kind": "concept",
+    "width": 1560,
+    "height": 780,
+    "alt": {
+      "en": "Warehouse aisles with two red mobile robots following a marked path",
+      "uz": "Ombor qatorlari orasida belgilangan yo‘ldan ketayotgan ikkita qizil robot"
+    },
+    "caption": {
+      "en": "Warehouse aisles with two red mobile robots following a marked path",
+      "uz": "Ombor qatorlari orasida belgilangan yo‘ldan ketayotgan ikkita qizil robot"
+    },
+    "source": "AI illustration created for SK. Atlas",
+    "rights": "Atlas project artwork",
+    "approval": "atlas-preview",
+    "sha256": "2be6b68cc0059b1db0611cf165305bf2b439e1b3abdbdbbeea5584cc4e19918b"
+  },
+  {
+    "path": "assets/images/workspace.webp",
+    "kind": "screenshot",
+    "width": 216,
+    "height": 504,
+    "alt": {
+      "en": "AELDIS · Navigation",
+      "uz": "AELDIS · Navigatsiya"
+    },
+    "caption": {
+      "en": "A detail of the working web interface. Tasks, calendar and focus sit together. Personal entries are excluded.",
+      "uz": "Veb-interfeys menyusidan lavha. Vazifalar, kalendar va fokus yonma-yon turadi. Shaxsiy yozuvlar chiqarib tashlangan."
+    },
+    "source": "Owner-supplied interface or study excerpt, cropped in Volume III",
+    "rights": "Owner-supplied excerpt for Atlas review only",
+    "approval": "owner-review",
+    "sha256": "2e0c1e9ccb4997c66d4e352c9fbf1815105911eef76ec6e0962b6b9689a425a0"
+  }
+]

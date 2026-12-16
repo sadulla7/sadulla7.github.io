@@ -4,9 +4,23 @@
   const index = one("#contents"),
     zoom = one(".zoom");
   function openIndex() {
-    if (!index.open) index.showModal();
+    if (!index.open) {
+      opener =
+        document.activeElement === document.body
+          ? keyButton
+          : document.activeElement;
+      index.showModal();
+    }
     one("input", index).focus();
   }
+  const keyButton = one("[data-directory]");
+  let opener;
+  index.addEventListener("close", () => {
+    if (opener?.isConnected) opener.focus({ preventScroll: true });
+  });
+  index.addEventListener("cancel", () => {
+    opener = opener || keyButton;
+  });
   if (index.showModal) {
     one("[data-directory]").onclick = (e) => {
       if (!e.ctrlKey && !e.metaKey) {
@@ -58,6 +72,10 @@
       zoom.showModal();
     };
   }
+  for (const btn of all("[data-enlarge]")) {
+    if (!zoom.showModal)
+      btn.onclick = () => location.assign(one("img", btn).src);
+  }
   const rate = one("#rate");
   if (rate) {
     const plot = one(".base-plot"),
@@ -80,6 +98,25 @@
     rate.oninput = redraw;
     redraw();
   }
+  function fallback(img) {
+    if (img.closest(".sphere") || img.dataset.failed) return;
+    img.dataset.failed = "true";
+    img.hidden = true;
+    const note = document.createElement("span");
+    note.className = "omitted";
+    note.textContent =
+      img.alt ||
+      (document.documentElement.lang === "en"
+        ? "Image unavailable"
+        : "Tasvir ochilmadi");
+    img.after(note);
+    const trigger = img.closest("[data-enlarge]");
+    if (trigger) trigger.disabled = true;
+  }
+  all("img").forEach((img) => {
+    img.addEventListener("error", () => fallback(img));
+    if (img.complete && !img.naturalWidth) fallback(img);
+  });
   const normal = (s) =>
     s
       .toLocaleLowerCase()
@@ -109,8 +146,27 @@
       );
       one("[data-none]", frame).hidden = n > 0;
       if (count) count.textContent = n;
+      clear.hidden = !query.value && !category?.value;
+    };
+    const clear = document.createElement("button");
+    clear.type = "button";
+    clear.className = "reset-query";
+    clear.textContent =
+      document.documentElement.lang === "en" ? "Clear" : "Tozalash";
+    query.parentElement.append(clear);
+    clear.onclick = () => {
+      query.value = "";
+      if (category) category.value = "";
+      filter();
+      query.focus();
     };
     query.oninput = filter;
+    query.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !frame.closest("dialog")) {
+        e.preventDefault();
+        clear.click();
+      }
+    });
     if (category) category.onchange = filter;
     all("[data-mode]", frame).forEach(
       (btn) =>
@@ -186,7 +242,7 @@
       activate(a.hash);
       if (window !== top) return;
       e.preventDefault();
-      history.replaceState(null, "", a.hash);
+      if (location.hash !== a.hash) history.pushState(null, "", a.hash);
       dispatchEvent(new Event("hashchange"));
       if (a.matches("[data-neighbour]"))
         one("[data-field][aria-current]").focus({ preventScroll: true });

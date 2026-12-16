@@ -7,8 +7,8 @@
       "uz": "Tanlangan loyihalar"
     },
     "deck": {
-      "en": "Three questions about shared space, an ambiguous message and an uncertain price.",
-      "uz": "Umumiy yo‘lak, noaniq so‘rov va o‘zgaruvchan narx haqidagi uchta savol."
+      "en": "Explore how I study movement, uncertainty and decisions through coursework and AI-assisted prototypes.",
+      "uz": "O‘quv ishlari va AI yordamidagi prototiplar orqali harakat, noaniqlik va qarorlarni qanday o‘rganayotganim bilan tanishing."
     },
     "more": [
       "archive",
@@ -92,7 +92,7 @@
       "uz": "Mutolaa xonasi"
     },
     "deck": {
-      "en": "Seven books on attention, chance, change and the way people live. Select a volume for its reading question.",
+      "en": "Books on attention, chance, change and the way people live. Select a volume for its reading question.",
       "uz": "Diqqat, tasodif, o‘zgarish va inson hayoti haqidagi kitoblar. Mutolaa savolini ochish uchun kitob tanlang."
     },
     "more": [
@@ -270,6 +270,41 @@
       "about"
     ],
     "group": 2
+  },
+  {
+    "status": "published",
+    "id": "profile",
+    "title": {
+      "en": "Quick profile",
+      "uz": "Qisqa profil"
+    },
+    "deck": {
+      "en": "Sadulla Kobayev · Logistics student at Tashkent State University of Economics.",
+      "uz": "Sadulla Kobayev · Toshkent davlat iqtisodiyot universiteti logistika talabasi."
+    },
+    "group": 2,
+    "more": [
+      "work",
+      "education",
+      "contact"
+    ]
+  },
+  {
+    "status": "published",
+    "id": "contact",
+    "title": {
+      "en": "Get in touch",
+      "uz": "Bog‘lanish"
+    },
+    "deck": {
+      "en": "I’d like to hear how you use data in logistics, or discuss an internship, a study or an experiment.",
+      "uz": "Logistikada ma’lumotlardan qanday foydalanishingizni bilish, amaliyot, tadqiqot yoki tajriba haqida suhbatlashish menga qiziq."
+    },
+    "group": 2,
+    "more": [
+      "profile",
+      "work"
+    ]
   },
   {
     "status": "published",

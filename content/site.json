@@ -8,8 +8,8 @@
   "nav": [
     "work",
     "lab",
-    "journal",
-    "about"
+    "about",
+    "contact"
   ],
   "resume": "",
   "portrait": "",
@@ -25,14 +25,14 @@
     }
   ],
   "intro": {
-    "en": "I study logistics at TSUE. I use data and AI to explore where supply chains slow down and why.",
-    "uz": "TDIUda logistikani o‘rganaman. Ma’lumotlar va AI yordamida yuk qayerda va nima uchun kechikishini tahlil qilaman."
+    "en": "I study logistics in Tashkent. I explore how data and intelligent systems can help goods move with fewer delays.",
+    "uz": "Toshkentda logistika bo‘yicha o‘qiyman. Ma’lumotlar va aqlli tizimlar yuk tashishdagi kechikishlarni qanday kamaytirishi mumkinligini o‘rganaman."
   },
   "skills": [
     {
       "label": {
-        "en": "Practical experience",
-        "uz": "Amaliy tajribam"
+        "en": "Practice in projects",
+        "uz": "Loyihalardagi mashqlar"
       },
       "en": [
         "Writing small C programs",
@@ -48,8 +48,8 @@
     },
     {
       "label": {
-        "en": "Tools I use",
-        "uz": "Ish vositalarim"
+        "en": "Tools in my studies",
+        "uz": "O‘qishdagi vositalar"
       },
       "en": [
         "Git and the terminal",
@@ -100,14 +100,14 @@
   ],
   "education": [
     {
-      "year": "2026",
+      "year": "",
       "title": {
         "en": "Tashkent State University of Economics",
         "uz": "Toshkent davlat iqtisodiyot universiteti"
       },
       "body": {
-        "en": "In my logistics degree, I’m connecting economics and applied mathematics to the choices behind a shipment. How much inventory should be held? What is the cost of a delay?",
-        "uz": "Logistika yo‘nalishida iqtisodiyot va amaliy matematikani yuk tashishdagi qarorlar bilan bog‘layapman. Qancha zaxira kerak? Kechikish qanchaga tushadi?"
+        "en": "I study logistics at Tashkent State University of Economics. I’m interested in how a delay at one warehouse can change the cost and timing of an entire shipment.",
+        "uz": "Toshkent davlat iqtisodiyot universitetida logistika yo‘nalishida tahsil olaman. Bitta ombordagi kechikish butun tashuv muddati va xarajatiga qanday ta’sir qilishi meni qiziqtiradi."
       },
       "status": "published",
       "subjects": {
@@ -123,17 +123,18 @@
           "Ingliz tili",
           "O‘zbekistonning eng yangi tarixi"
         ]
-      }
+      },
+      "id": "education-1"
     },
     {
-      "year": "2026",
+      "year": "",
       "title": {
         "en": "School 21",
         "uz": "School 21"
       },
       "body": {
-        "en": "Small C programs taught me to break a task into steps and check each one. I’m carrying that habit into data science, where the way I define a question can change the answer.",
-        "uz": "C tilidagi kichik dasturlar menga masalani qismlarga ajratish va har birini tekshirishni o‘rgatdi. Ma’lumotlar tahlilida ham shu odatga tayanaman. Savolni qanday qo‘yishim natijaga ta’sir qiladi."
+        "en": "I’m exploring programming and data science through School 21. One small exercise is to move every element in a list while keeping the original order intact.",
+        "uz": "School 21 orqali dasturlash va ma’lumotlar tahlilini o‘rganyapman. Kichik mashqlardan biri ro‘yxatdagi har bir elementni o‘zaro tartibini saqlagan holda siljitishdir."
       },
       "status": "published",
       "subjects": {
@@ -147,12 +148,13 @@
           "Terminal vositalari",
           "Loyiha orqali o‘rganish"
         ]
-      }
+      },
+      "id": "education-2"
     }
   ],
   "journey": [
     {
-      "year": "2026",
+      "year": "",
       "title": {
         "en": "From coursework to prototypes",
         "uz": "O‘quv mashqlaridan prototiplargacha"
@@ -162,10 +164,11 @@
         "uz": "AXON 3 da robotlarning bitta yo‘lakdan foydalanishini, AELDIS da esa vazifani chatdan veb-sahifaga o‘tkazishni AI yordamida sinab ko‘rdim. Ikkala loyihada ham bir bosqichdan boshqasiga o‘tganda nimalar yo‘qolishi mumkinligi meni qiziqtirdi."
       },
       "status": "published",
-      "project": "warehouse-digital-twin"
+      "project": "warehouse-digital-twin",
+      "id": "journey-1"
     },
     {
-      "year": "2026",
+      "year": "",
       "kind": {
         "en": "Coursework",
         "uz": "O‘quv ishi"
@@ -179,7 +182,8 @@
         "uz": "Ijara narxi ustidagi mashqda dasturning ishlashi yetarli bo‘lmadi. Natija haqiqiy narxdan qanchalik farq qilishini va bunga nima sabab bo‘lganini tekshirishim kerak edi."
       },
       "project": "rent-prediction",
-      "status": "published"
+      "status": "published",
+      "id": "journey-2"
     }
   ],
   "aboutImage": "assets/images/corridor.webp",
@@ -275,5 +279,9 @@
       4
     ]
   ],
-  "updated": "2026-12-16"
+  "updated": "2026-12-16",
+  "statement": {
+    "en": "A longer route can mean less waiting. I want to know when a detour is worth taking, what to measure and how to explain the choice to someone planning a shipment.",
+    "uz": "Uzunroq yo‘l ba’zan kutish vaqtini qisqartiradi. Qachon aylanib o‘tish foydali, nimani o‘lchash kerak va bu qarorni yuk tashishni rejalayotgan odamga qanday tushuntirish mumkin? Meni shu savollar qiziqtiradi."
+  }
 }

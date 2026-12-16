@@ -1,6 +1,6 @@
 {
   "name": "sadulla-portfolio",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "private": true,
   "description": "Bilingual portfolio for GitHub Pages",
   "engines": {
@@ -8,7 +8,13 @@
   },
   "scripts": {
     "build": "node build.mjs",
-    "test": "node tests/static.mjs",
-    "test:browser": "node tests/browser.cjs"
+    "test": "node tests/static.mjs && node tests/experiments.mjs",
+    "test:browser": "node tests/browser.cjs",
+    "measure": "node tests/performance.cjs",
+    "test:gates": "node tests/gates.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "axe-core": "4.14.1"
   }
 }

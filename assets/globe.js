@@ -16,7 +16,7 @@
     start = null,
     dirty = true,
     active = false,
-    manual = false;
+    manual = window.atlasMotion?.userPaused() || false;
   let frame = 0,
     stamp = 0,
     seconds = 0,
@@ -36,6 +36,7 @@
   function readPin(i) {
     if (i === focus) return;
     focus = i;
+    if (i >= 0) scene.dataset.flight = String(i);
     if (i < 0) {
       callout.hidden = true;
     } else {
@@ -87,6 +88,10 @@
       dirty = true;
       draw();
       scene.classList.add("ready");
+      scene
+        .querySelectorAll("[data-city]")
+        .forEach((n) => (n.disabled = false));
+      dispatchEvent(new Event("resize"));
       repaint();
     } catch {
       // The static cover still communicates the origin with no canvas or image decoding.
@@ -218,7 +223,7 @@
     if (!surface) return;
     const tile = surface(
       settled
-        ? Math.floor(Math.min(1260, 2 * R * scale))
+        ? Math.floor(Math.min(950, 2 * R * scale))
         : Math.min(440, Math.round(R * 2 * scale)),
       lon,
       lat,
@@ -265,6 +270,7 @@
       ctx.restore();
       return p;
     });
+    scene.atlasTracks = flights;
     origin = null;
     label = null;
     pins.forEach((v, i) => {
@@ -395,8 +401,10 @@
     repaint();
   }
   function rotate(key) {
-    if (key === "Home") position(...preset);
-    else if (key === "ArrowLeft") position(lon - 23, lat);
+    if (key === "Home") {
+      delete scene.dataset.flight;
+      position(...preset);
+    } else if (key === "ArrowLeft") position(lon - 23, lat);
     else if (key === "ArrowRight") position(lon + 23, lat);
     else if (key === "ArrowUp") position(lon, lat + 15);
     else if (key === "ArrowDown") position(lon, lat - 15);
@@ -404,6 +412,7 @@
     return true;
   }
   paper.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") readPin(-1);
     if (rotate(e.key)) e.preventDefault();
   });
   paper.addEventListener("pointerdown", (e) => {
@@ -428,9 +437,26 @@
     .querySelectorAll("[data-rotate]")
     .forEach((b) => (b.onclick = () => rotate(b.dataset.rotate)));
   pause.onclick = () => {
-    manual = !manual;
-    motion();
+    if (window.atlasMotion) window.atlasMotion.toggle();
+    else {
+      manual = !manual;
+      motion();
+    }
   };
+  addEventListener("atlasmotion", () => {
+    manual = window.atlasMotion.userPaused();
+    motion();
+  });
+  scene.querySelectorAll("[data-city]").forEach(
+    (node, i) =>
+      (node.onclick = () => {
+        const [x, y] = locations[i + 1];
+        if (nodes[i].hidden) position(x, y);
+        scene.querySelector("details").open = false;
+        paper.focus({ preventScroll: true });
+        readPin(i);
+      }),
+  );
   reduce.addEventListener("change", motion);
   document.addEventListener("visibilitychange", schedule);
   new ResizeObserver(resize).observe(paper);

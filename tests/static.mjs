@@ -134,6 +134,13 @@ try {
   const published = items.find((a) => a.status === "published");
   const extra = structuredClone(published);
   extra.id = "qa-new-project";
+  extra.en.results = "No evaluation yet.";
+  extra.uz.results = "Hali baholanmagan.";
+  extra.en.title = "Testing a fourth case";
+  extra.uz.title = "To‘rtinchi loyiha sinovi";
+  extra.en.summary = "Temporary case for testing additions.";
+  extra.uz.summary = "Yangi loyiha qo‘shish sinovi.";
+  delete extra.demo;
   for (const key of ["comparison", "drawing", "prices", "evidence", "related"])
     delete extra[key];
   for (const l of ["en", "uz"]) {
@@ -144,7 +151,7 @@ try {
   run();
   for (const prefix of ["", "uz/"]) {
     assert(
-      get(join(sandbox, prefix + "index.html")).includes(
+      get(join(sandbox, prefix + "work/index.html")).includes(
         "projects/qa-new-project/",
       ),
     );
@@ -160,6 +167,23 @@ try {
   run();
   assert(!existsSync(join(sandbox, "projects/qa-new-project/index.html")));
   assert(!existsSync(join(sandbox, "uz/projects/qa-new-project/index.html")));
+  save("projects", [
+    ...items,
+    { id: "secret-draft", status: "draft", unverified: true },
+  ]);
+  run();
+  assert(!get(join(sandbox, "atlas/index.html")).includes("secret-draft"));
+  for (const invalidate of [
+    (a) => (a.uz.summary = ""),
+    (a) => (a.demo = "absent"),
+    (a) => (a.en.results = "Saved 40%"),
+    (a) => (a.evidence = "unknown"),
+  ]) {
+    const invalid = structuredClone(extra);
+    invalidate(invalid);
+    save("projects", [...items, invalid]);
+    assert.throws(run);
+  }
   save("projects", [...items, published]);
   assert.throws(run);
   console.log(

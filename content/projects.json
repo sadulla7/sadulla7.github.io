@@ -66,7 +66,15 @@
     "drawing": "aisle",
     "status": "published",
     "evidence": "axon2",
-    "related": "lab"
+    "related": "lab",
+    "assistance": "ai-assisted",
+    "category": "logistics",
+    "source": {
+      "en": "AXON 2 shows the interface. The comparison uses the AXON 3 exercise recorded in the earlier Atlas. Counts are delivered boxes, total waiting seconds and total metres across the fleet. These runs have not been independently reproduced here.",
+      "uz": "AXON 2 rasmi interfeysni ko‘rsatadi. Taqqoslash avvalgi Atlasda qayd etilgan AXON 3 mashqidan olingan. Qutilar soni, robotlarning jami kutish soniyalari va bosib o‘tgan umumiy masofasi solishtiriladi. Bu yerda o‘sha sinovlar qayta bajarilmadi."
+    },
+    "demo": "lab#picking",
+    "reference": "warehouse"
   },
   {
     "id": "aeldis",
@@ -81,7 +89,7 @@
       "objective": "Explore how a personal assistant can keep the next action clear when I switch from a conversation to a list.",
       "research": "The starting point is my own routine. I’m interested in the difference between capturing something quickly and reviewing it later at a desk.",
       "approach": "I use one task as a test case. What did I ask for? What should the assistant show me afterwards? What detail is still missing?",
-      "architecture": "The project connects a Node.js application to chat and web interfaces. This public overview covers only the interaction between them.",
+      "architecture": "A conversation and a web workspace are two views of a task. This case follows the public interaction, from an ambiguous request to a proposed clarification.",
       "design": "In a chat, the useful response is short. On the web, I want enough context to see which task deserves attention next.",
       "implementation": "With AI assistance, I’ve explored task management, reminders and conversational controls in a private prototype.",
       "results": "The prototype gives me a way to examine the same task from two interfaces. I haven’t measured a productivity improvement.",
@@ -117,7 +125,7 @@
       "objective": "Suhbatdan ro‘yxatga o‘tganimda keyingi ishni qanday aniq ko‘rsatish mumkinligini o‘rganish.",
       "research": "Kundalik odatlarimdan boshladim. Fikrni tezda yozib qo‘yish bilan uni keyinroq kompyuterda ko‘rib chiqish o‘rtasidagi farq meni qiziqtiradi.",
       "approach": "Bitta vazifani misol qilib olaman. Nima so‘radim? Yordamchi keyin nimani ko‘rsatishi kerak? Qaysi ma’lumot yetishmayapti?",
-      "architecture": "Loyihada Node.js ilovasi chat va veb-interfeys bilan bog‘langan. Bu yerda ularning o‘zaro ishlash tamoyilini ko‘rsataman.",
+      "architecture": "Suhbat va veb-sahifa bitta vazifaning ikki ko‘rinishi. Tahlil noaniq so‘rovdan aniqlashtiruvchi savolgacha bo‘lgan muloqotni ko‘rsatadi.",
       "design": "Chatda qisqa javob qulay. Veb-sahifada esa navbatdagi vazifani tanlash uchun yetarli tafsilot kerak.",
       "implementation": "Yopiq prototipda AI yordamida vazifalar, eslatmalar va suhbat orqali boshqarish usullarini sinab ko‘rdim.",
       "results": "Prototip yordamida bitta vazifani ikki interfeysda ko‘rib chiqish mumkin. Unumdorlikka ta’sirini o‘lchaganim yo‘q.",
@@ -146,7 +154,15 @@
     "drawing": "interfaces",
     "status": "published",
     "evidence": "workspace",
-    "related": "knowledge"
+    "related": "knowledge",
+    "assistance": "ai-assisted",
+    "category": "ai",
+    "source": {
+      "en": "The web navigation is a cropped interface capture. The conversations are illustrative design examples. No private task history or performance evaluation is included.",
+      "uz": "Veb-menyu asl ekran tasviridan kesilgan. Suhbatlar muloqot dizayni uchun misol. Shaxsiy vazifalar tarixi va samaradorlik bahosi kiritilmagan."
+    },
+    "demo": "knowledge#field-7",
+    "reference": "assistant"
   },
   {
     "id": "rent-prediction",
@@ -163,8 +179,8 @@
       "approach": "Use the same training and test split for both models. Compare typical errors and check how much larger mistakes affect the score.",
       "architecture": "A Python notebook connects data inspection, filtering, feature preparation, model fitting and evaluation.",
       "design": "Histograms show the effect of extreme prices. Side-by-side tables keep training errors separate from errors on unseen examples.",
-      "implementation": "The exercise used an 80/20 split and two measures. MAE averages absolute errors. RMSE gives more weight to large misses.",
-      "results": "In the recorded coursework run, the decision tree had lower test error on both measures. I can’t assume that ranking will hold for a different sample.",
+      "implementation": "The notebook explores the distribution of training rents. MAE averages absolute errors. RMSE squares the errors before averaging and taking the square root, so a large miss weighs more.",
+      "results": "The same prediction can miss two listings by very different amounts. The worked example below the plot illustrates how MAE and RMSE respond. A verified score table and a redistributable dataset are unavailable here, so I leave model rankings open.",
       "lessons": "A model can distinguish room counts without seeing a street or neighbourhood. Its predictions leave out much of what matters to a renter.",
       "future": "Repeat the comparison across multiple splits, learn filtering thresholds on training data only and examine the largest errors.",
       "example": {
@@ -190,8 +206,8 @@
       "approach": "Ikkala modelga ham bir xil o‘quv va test to‘plamini berish, odatiy xatoni hamda katta xatolar natijaga qanday ta’sir qilishini solishtirish.",
       "architecture": "Python daftarida ma’lumotlarni tekshirish, saralash, belgilarni tayyorlash, modellarni o‘qitish va baholash bosqichlari bog‘langan.",
       "design": "Gistogrammalar juda yuqori narxlar ta’sirini ko‘rsatadi. Jadvallarda o‘quv va test natijalarini alohida taqqoslash mumkin.",
-      "implementation": "Mashqda ma’lumotlar 80/20 nisbatda bo‘lingan. MAE mutlaq xatolarning o‘rtachasini topadi. RMSE katta xatolarga ko‘proq vazn beradi.",
-      "results": "O‘quv ishida qayd etilgan sinovda qaror daraxtining ikkala xato ko‘rsatkichi ham pastroq chiqdi. Boshqa tanlanmada tartib o‘zgarishi mumkin.",
+      "implementation": "Daftarda o‘quv tanlanmasidagi ijara narxlari taqsimoti ko‘rilgan. MAE mutlaq xatolarning o‘rtachasi. RMSE uchun xatolar kvadratlarining o‘rtachasidan ildiz olinadi, shuning uchun katta xatoning ta’siri kuchliroq.",
+      "results": "Bitta bashorat ikki xonadon narxidan turlicha farq qilishi mumkin. Grafik ostidagi misolda MAE va RMSE bunday farqqa qanday javob berishi ko‘rsatilgan. Tekshirilgan natijalar jadvali va tarqatishga ruxsatli ma’lumotlar to‘plami berilmagan. Modellarning qaysi biri ustunligi ochiq qoladi.",
       "lessons": "Model xonalar sonini biladi, ammo ko‘cha yoki mahallani hisobga olmaydi. Ijarachi uchun muhim ko‘p omillar bashoratga kirmaydi.",
       "future": "Tajribani turli bo‘linmalarda takrorlamoqchiman. Filtrlash chegaralarini faqat o‘quv ma’lumotlaridan topib, eng katta xatolarni tahlil qilaman.",
       "example": {
@@ -211,6 +227,14 @@
     ],
     "status": "published",
     "evidence": "histograms",
-    "related": "journal"
+    "related": "journal",
+    "assistance": "ai-assisted",
+    "category": "data",
+    "source": {
+      "en": "The supplied ML2 notebook excerpt shows training histograms only. The two prices in the interactive example come from the earlier Atlas teaching exercise. They are separate from a held-out evaluation.",
+      "uz": "ML2 daftaridan olingan parchada faqat o‘qitish tanlanmasining gistogrammalari bor. Ikki narx avvalgi Atlasdagi o‘quv misolidan olingan. Ular test tanlanmasidagi model bahosini bermaydi."
+    },
+    "demo": "journal/two-errors",
+    "reference": "rents"
   }
 ]

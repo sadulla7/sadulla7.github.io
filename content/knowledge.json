@@ -10,7 +10,7 @@
       "en": "How far does a picker walk to collect one order?",
       "uz": "Bitta buyurtmani yig‘ish uchun qancha yurish kerak?"
     },
-    "target": "lab#picking",
+    "target": "lab/routes",
     "links": [
       "field-1",
       "field-3",
@@ -29,7 +29,7 @@
       "en": "When does a supplier delay become an empty shelf?",
       "uz": "Yetkazib beruvchi kechiksa, qachon tokcha bo‘shab qoladi?"
     },
-    "target": "lab#stock",
+    "target": "lab/reorder",
     "links": [
       "field-2",
       "field-4",
@@ -119,7 +119,7 @@
       "en": "How well does a rent model work on unseen listings?",
       "uz": "Ijara modeli oldin ko‘rmagan e’lonlarda qanday ishlaydi?"
     },
-    "target": "projects/rent-prediction",
+    "target": "lab/forecast",
     "links": [
       "field-7",
       "field-9"

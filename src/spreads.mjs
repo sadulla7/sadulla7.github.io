@@ -4,17 +4,18 @@ function split(s) {
   const parts = s.split(" ");
   return `${parts.slice(0, -1).join(" ")} <em>${parts.at(-1)}</em>`;
 }
-export function work({ t, lang, home, items, e }) {
+export function work({ t, lang, home, items, e, isHome }) {
   return `<section class="wrap block work" id="projects">
- <div class="section-title"><h2>${split(t.selected)}<sup> (${String(items.length).padStart(2, "0")})</sup></h2>
+ <div class="section-title"><h2>${split(t.selected)}<sup> (${String(isHome ? Math.min(3, items.length) : items.length).padStart(2, "0")})</sup></h2>
  <div class="switcher">${["gallery", "list"].map((k, i) => `<button aria-label="${t[k]}" title="${t[k]}" aria-pressed="${!i}" data-view="${k}">${icon(k)}<span>${t[k]}</span></button>`).join("")}</div>
  </div>
  <div class="projects">${items
+   .slice(0, isHome ? 3 : undefined)
    .map(
      (
-       { id, image, [lang]: p },
+       { id, image, category, [lang]: p },
        i,
-     ) => `<a class="project spread" href="${home}projects/${id}/">
+     ) => `<a class="project spread" data-record="${category}" href="${home}projects/${id}/">
  <div class="cover" style="view-transition-name:cover-${id}"><img width="1440" height="810" alt="${e(p.alt)}" src="/${image}" loading="lazy">
  <div class="crop" aria-hidden="true"></div></div>
  <div class="project-info"><div class="project-meta mono"><span>${number(i)}</span>${e(p.tag)}</div>
@@ -71,7 +72,7 @@ export function timeline({ t, site, home, lang, e, items }) {
      const href = items.some((x) => x.id === a.project)
        ? home + "projects/" + a.project + "/"
        : a.link;
-     return `<li><details ${!i ? "open" : ""}><summary><span class="mono">${e(a.year)} &nbsp; / &nbsp; ${e(a.type)}</span><span>${e(a.title[lang])}</span></summary>
+     return `<li><details ${!i ? "open" : ""}><summary><span class="mono">${a.year ? e(a.year) + " &nbsp; / &nbsp;" : number(i) + " &nbsp; / &nbsp;"} ${e(a.type)}</span><span>${e(a.title[lang])}</span></summary>
  <p>${e(a.body[lang])}</p>${href ? `<a href="${href}">${a.project ? t.seeAlso : t.open} ${icon("upRight")}</a>` : ""}</details></li>`;
    })
    .join("")}</ol></section>`;

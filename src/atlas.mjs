@@ -19,12 +19,18 @@ export function globe({ site, t, lang, e }) {
    )
    .join("")}
  <div class="flight-note mono" role="status" hidden>${e(t.origin)} ${icon("arrow")} <strong></strong><span></span></div></div>
- <figcaption><span class="mono" title="${t.hint}">${icon("drag")} ${t.drag}</span>
- <div class="globe-tools">
+ <figcaption><details class="pin-list"><summary class="mono" title="${t.hint}">${lang === "en" ? "Illustrative routes" : "Shartli yo‘llar"}</summary><div>${pins
+   .slice(1)
+   .map(
+     (p, i) =>
+       `<button type="button" disabled data-city="${i}">${e(p[2])}</button>`,
+   )
+   .join("")}</div></details><div class="globe-tools">
  <button data-rotate="ArrowLeft" aria-label="${t.left}" title="${t.left}">${icon("arrow")}</button>
  <button data-rotate="ArrowRight" aria-label="${t.right}" title="${t.right}">${icon("arrow")}</button>
  <button data-layer aria-pressed="true" title="${t.layer}" aria-label="${t.layer}">${icon("moon")}${icon("sun")}</button>
  <button data-rotate="Home" title="${t.reset}" aria-label="${t.reset}">${icon("reset")}</button>
  <button data-motion data-start="${t.start}" data-stop="${t.stop}" aria-label="${t.stop}">${icon("pause")}${icon("play")}</button>
- </div></figcaption></figure>`;
+ </div></figcaption>
+ </figure>`;
 }

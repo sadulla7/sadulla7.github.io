@@ -5,7 +5,8 @@
   const language = one("[data-switch]"),
     base = language.getAttribute("href");
   function localize() {
-    language.href = base + location.hash;
+    language.href =
+      base + (one(".paper-lab") ? location.search : "") + location.hash;
   }
   localize();
   addEventListener("hashchange", localize);

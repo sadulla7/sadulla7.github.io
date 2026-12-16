@@ -26,6 +26,7 @@ const data = Object.fromEntries(
   [
     "archive",
     "experiments",
+    "studies",
     "interests",
     "knowledge",
     "gallery",
@@ -181,6 +182,16 @@ const put = (file, html) => {
   });
   writeFileSync(file, html + "\n");
 };
+import { study } from "./src/studies.mjs";
+import { validate, dimensions, verifyPages } from "./src/checks.mjs";
+const mediaIndex = validate({
+  site,
+  data,
+  items,
+  media: json("media-manifest"),
+  claims: json("evidence"),
+});
+const outputs = new Map();
 const base = site.url;
 const route = (lang, slug) => (lang === "en" ? "/" : "/" + lang + "/") + slug;
 function page(lang, slug, item, kind) {
@@ -193,13 +204,15 @@ function page(lang, slug, item, kind) {
   const o = {
     data,
     chapterId:
-      kind === "chapter"
-        ? item.id
-        : kind === "project"
-          ? "work"
-          : kind === "article"
-            ? "journal"
-            : "",
+      kind === "study"
+        ? "lab"
+        : kind === "chapter"
+          ? item.id
+          : kind === "project"
+            ? "work"
+            : kind === "article"
+              ? "journal"
+              : "",
     t,
     lang,
     home,
@@ -219,15 +232,17 @@ function page(lang, slug, item, kind) {
   };
   Object.assign(o, pageTools(o));
   const body =
-    kind === "chapter"
-      ? chapter(o, item)
-      : isHome
-        ? landing(o)
-        : kind === "project"
-          ? project(o, item)
-          : kind === "article"
-            ? publication(o, item)
-            : `<section class="wrap study"><h1>404<b>.</b></h1><p>${t.notFound}</p><a class="pill" href="/">${t.homeLink} ${icon("arrow")}</a></section>`;
+    kind === "study"
+      ? study(o, item)
+      : kind === "chapter"
+        ? chapter(o, item)
+        : isHome
+          ? landing(o)
+          : kind === "project"
+            ? project(o, item)
+            : kind === "article"
+              ? publication(o, item)
+              : `<section class="wrap study"><h1>404<b>.</b></h1><p>${t.notFound}</p><div class="rowlinks"><a class="pill" href="/">${t.homeLink} ${icon("arrow")}</a>${o.link("work")}${o.link("atlas")}</div></section>`;
   const title = e(
     (item
       ? (item[lang]?.title || item.title[lang]) + " — "
@@ -239,7 +254,7 @@ function page(lang, slug, item, kind) {
         ? " — " + t.type
         : item
           ? " · " +
-            (kind === "chapter"
+            (["chapter", "study"].includes(kind)
               ? "SK. Atlas"
               : kind === "article"
                 ? t.journal
@@ -253,27 +268,26 @@ function page(lang, slug, item, kind) {
       site.intro[lang],
   );
   const image = base + "/" + (item?.image || "assets/images/share.jpg");
-  const ld =
-    kind === "chapter"
-      ? { "@type": "WebPage", name: item.title[lang], url: base + path }
-      : isHome
-        ? {
-            "@type": "Person",
-            name: site.name,
-            affiliation: site.education.map((a) => ({
-              "@type": "EducationalOrganization",
-              name: a.title[lang],
-            })),
-            url: base + home,
-            sameAs: Object.values(site.profiles),
-          }
-        : {
-            "@type": "Article",
-            headline: item?.[lang]?.title || item?.title?.[lang],
-            ...(item?.date ? { datePublished: item.date } : {}),
-            image,
-            author: { "@type": "Person", name: site.name, url: base + home },
-          };
+  const ld = ["chapter", "study"].includes(kind)
+    ? { "@type": "WebPage", name: item.title[lang], url: base + path }
+    : isHome
+      ? {
+          "@type": "Person",
+          name: site.name,
+          affiliation: site.education.map((a) => ({
+            "@type": "EducationalOrganization",
+            name: a.title[lang],
+          })),
+          url: base + home,
+          sameAs: Object.values(site.profiles),
+        }
+      : {
+          "@type": "Article",
+          headline: item?.[lang]?.title || item?.title?.[lang],
+          ...(item?.date ? { datePublished: item.date } : {}),
+          image,
+          author: { "@type": "Person", name: site.name, url: base + home },
+        };
   const html = `<!doctype html>
 <html lang="${lang}" id="top">
 <head>
@@ -287,7 +301,7 @@ ${
     : `<link rel="canonical" href="${base + path}">
 ${["en", "uz", "x-default"].map((l) => `<link rel="alternate" hreflang="${l}" href="${base + route(l === "x-default" ? "en" : l, slug)}">`).join("\n")}
 <meta property="og:title" content="${title}"><meta property="og:description" content="${desc}">
-<meta property="og:type" content="${item && kind !== "chapter" ? "article" : "website"}"><meta property="og:url" content="${base + path}">
+<meta property="og:type" content="${item && !["chapter", "study"].includes(kind) ? "article" : "website"}"><meta property="og:url" content="${base + path}">
 <meta property="og:image" content="${image}"><meta property="og:image:alt" content="${e(item?.[lang]?.alt || item?.alt?.[lang] || site.name)}"><meta property="og:locale" content="${lang === "en" ? "en_US" : "uz_UZ"}">
 <meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...ld }).replaceAll("<", "\\u003c")}</script>`
 }
@@ -297,30 +311,34 @@ ${["en", "uz", "x-default"].map((l) => `<link rel="alternate" hreflang="${l}" hr
 <link rel="stylesheet" href="/assets/volume.css">
 <script defer src="/assets/app.js"></script>
 <script defer src="/assets/volume.js"></script>
-${o.chapterId === "lab" ? '<script defer src="/assets/models.js"></script><script defer src="/assets/bench.js"></script>' : ""}
+<link rel="stylesheet" href="/assets/motion.css">
+<script defer src="/assets/motion.js"></script>
+${isHome || kind === "study" ? '<script defer src="/assets/models.js"></script><script defer src="/assets/instruments.js"></script>' : ""}
+${kind === "chapter" && o.chapterId === "lab" ? '<script defer src="/assets/models.js"></script><script defer src="/assets/bench.js"></script>' : ""}
 ${isHome ? '<script defer src="/assets/relief.js"></script><script defer src="/assets/globe.js"></script>' : ""}
 </head><body>${header(is404 ? { ...o, alt: "/uz/" } : o)}
 <main id="main">${body}</main>${footer(o)}${dialogs(o)}</body></html>`;
   if (!is404) routes.push(path);
-  put(
-    is404 ? "404.html" : path.slice(1) + "index.html",
-    html.replace(/ +$/gm, ""),
-  );
+  outputs.set(path, dimensions(html.replace(/ +$/gm, ""), mediaIndex));
 }
 for (const lang of ["en", "uz"]) {
   page(lang, "", null, "home");
+  for (const a of data.studies) page(lang, "lab/" + a.id + "/", a, "study");
   for (const a of data.chapters) page(lang, a.id + "/", a, "chapter");
   for (const a of items) page(lang, "projects/" + a.id + "/", a, "project");
   for (const a of site.journal)
     page(lang, "journal/" + a.id + "/", a, "article");
 }
 page("en", "404.html", null, "404");
+verifyPages(outputs);
+for (const [path, text] of outputs)
+  put(path === "/404.html" ? "404.html" : path.slice(1) + "index.html", text);
 if (existsSync("sitemap.xml")) {
   const old = readFileSync("sitemap.xml", "utf8");
   for (const [, url] of old.matchAll(/<loc>([^<]+)<\/loc>/g)) {
     const p = new URL(url).pathname;
     if (
-      /^\/(uz\/)?((projects|journal)\/)?[a-z0-9-]+\/$/.test(p) &&
+      /^\/(uz\/)?((projects|journal|lab)\/)?[a-z0-9-]+\/$/.test(p) &&
       !routes.includes(p)
     )
       rmSync(p.slice(1) + "index.html", { force: true });

@@ -1,0 +1,50 @@
+[
+  {
+    "status": "published",
+    "id": "reorder",
+    "title": {
+      "en": "Reorder point",
+      "uz": "Buyurtma nuqtasi"
+    },
+    "deck": {
+      "en": "When should a warehouse order more stock? Change the delivery time and see what needs to be covered before the next truck arrives.",
+      "uz": "Ombor qachon yangi buyurtma berishi kerak? Yetkazish muddatini o‘zgartirib, yuk kelguncha qancha zaxira zarurligini ko‘ring."
+    },
+    "method": {
+      "en": "Daily demand and lead time are constant. You choose the buffer. When either varies, the distribution of demand during delivery and a service target matter. This simple rule guarantees no particular service level.",
+      "uz": "Kunlik talab va yetkazish muddati o‘zgarmas deb olingan. Zaxirani o‘zingiz tanlaysiz. Noaniqlik bo‘lsa, kutish davridagi talab taqsimoti va xizmat darajasi maqsadini hisobga olish lozim. Bu oddiy model xizmat darajasini kafolatlamaydi."
+    }
+  },
+  {
+    "status": "published",
+    "id": "forecast",
+    "title": {
+      "en": "Demand forecasting",
+      "uz": "Talab prognozi"
+    },
+    "deck": {
+      "en": "Can a rolling average beat the last observation? Compare one-month forecasts on exactly the same six months.",
+      "uz": "So‘nggi kuzatuv yaxshiroqmi yoki sirg‘aluvchi o‘rtacha? Ikki usulni ayni olti oy bo‘yicha solishtiring."
+    },
+    "method": {
+      "en": "Months 1–12 form the initial history. Months 13–18 are the test. The series starts from 80, adds 3 per month from month two, and repeats the offsets −5, +7, −3, +4, +1, −6. Each prediction uses only earlier observations. After each forecast the actual observation enters the next history. The naive estimate repeats last month. The moving average uses the last k months. Both scores exclude months with insufficient history.",
+      "uz": "Dastlabki 12 oy tarix, 13–18-oylar sinov davri. Qator 80 dan boshlanadi. Ikkinchi oydan har oy 3 qo‘shiladi va −5, +7, −3, +4, +1, −6 og‘ishlari takrorlanadi. Prognoz faqat oldingi kuzatuvlarga tayanadi. Har bahodan so‘ng kuzatuv tarixga kiradi. Sodda usul oxirgi oyni, ikkinchisi oxirgi k oy o‘rtachasini oladi. Tarix yetmagan oylar ikkala bahodan chiqariladi."
+    }
+  },
+  {
+    "status": "published",
+    "id": "routes",
+    "title": {
+      "en": "Route explorer",
+      "uz": "Yo‘l tanlash"
+    },
+    "deck": {
+      "en": "The shortest trip can take longer. Choose two points, close a road and compare distance with travel time.",
+      "uz": "Eng qisqa yo‘l ko‘proq vaqt olishi mumkin. Ikki nuqtani tanlang, bitta yo‘lni yoping va vaqtni masofa bilan taqqoslang."
+    },
+    "method": {
+      "en": "Dijkstra’s algorithm finds the least total cost on an undirected network with nonnegative weights. Each road has separate costs in kilometres and minutes. The model ignores traffic changes, stops and capacity. Close E–F to isolate F.",
+      "uz": "Deykstra algoritmi ikki tomonlama tarmoqda manfiy bo‘lmagan qiymatlar yig‘indisini kamaytiradi. Har bir yo‘lga kilometr va daqiqalar alohida berilgan. Tirbandlik o‘zgarishi, to‘xtashlar va sig‘im hisobga olinmagan. F nuqtasini ajratish uchun E–F ni yoping."
+    }
+  }
+]

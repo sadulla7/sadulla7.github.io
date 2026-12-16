@@ -11,7 +11,7 @@ const locations = [
 export function knowledge(o) {
   const { x, l, data, link, title } = o;
   const nodes = data.knowledge;
-  return `<div class="network"><div class="constellation">
+  return `<details class="subject-list"><summary>${l("Browse fields as a list", "Fanlar ro‘yxatini ochish")}</summary><div data-filter><div class="finder"><input type="search" aria-label="${l("Search fields", "Fanlarni izlash")}" placeholder="${l("Search fields", "Fanlarni izlash")}"></div>${nodes.map((a) => `<a data-record data-neighbour href="#${a.id}">${x(a.full || a.title)}</a>`).join("")}<p data-none hidden role="status">${l("No matches", "Natija yo‘q")}</p></div></details><div class="network"><div class="constellation">
  <svg viewBox="0 0 600 600" fill="none" aria-hidden="true"><g stroke="#aaa799" stroke-width="0.7">
  ${sequence(6, (i) => `<circle cx="300" cy="300" r="${70 + i * 43}" stroke-dasharray="${i % 2 ? "1 5" : "2 2"}"/>`)}
  ${sequence(120, (i) => `<path transform="rotate(${i * 3} 300 300)" d="M300 20v${i % 5 ? 5 : 12}"/>`)}</g><g class="ties"></g></svg>
@@ -23,7 +23,7 @@ export function knowledge(o) {
        a,
        i,
      ) => `<section id="${a.id}" class="field-note"><span class="mono kicker">${num(i)} · ${l("Learning interest", "O‘rganish yo‘nalishi")}</span><h2>${x(a.full || a.title)}</h2><p>${x(a.question)}</p>
- ${link(a.target, l("Explore an example", "Misolni ko‘rish"))}
+ ${a.target ? link(a.target, l("Explore an example", "Misolni ko‘rish")) : ""}
  <h3 class="mono">${l("Connected fields", "Bog‘liq fanlar")}</h3>
  <div>${nodes
    .filter((b) => a.links.includes(b.id) || b.links.includes(a.id))

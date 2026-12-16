@@ -25,6 +25,7 @@ export function pageTools(o) {
     k
       ? x(
           data.chapters.find((a) => a.id === k)?.title ||
+            data.studies.find((a) => "lab/" + a.id === k)?.title ||
             o.items.find((a) => "projects/" + a.id === k)?.[lang].title ||
             o.site.journal.find((a) => "journal/" + a.id === k)?.title ||
             k,
@@ -74,6 +75,11 @@ export function directory(o, full = false) {
   ];
   if (full)
     rows = rows.concat(
+      data.archive.map((a) => ({
+        id: "archive#" + a.id,
+        label: x(a.title),
+        group: 3,
+      })),
       items.map((a) => ({
         id: "projects/" + a.id,
         label: x(a[lang].title),
@@ -88,6 +94,11 @@ export function directory(o, full = false) {
         id: "reading#" + a.id,
         label: x(a.title),
         group: 5,
+      })),
+      data.studies.map((a) => ({
+        id: "lab/" + a.id,
+        label: x(a.title),
+        group: 6,
       })),
       data.experiments.map((a) => ({
         id: "lab#" + a.id,
@@ -108,7 +119,7 @@ export function directory(o, full = false) {
     .map((g, i) => {
       let set = rows.filter((a) => a.group === i);
       return set.length
-        ? `<section data-group><h2 class="mono kicker">${g}</h2>${set.map((r) => `<a data-record href="${url(r.id)}"><small class="mono">${num(rows.indexOf(r) - 1)}</small>${r.label} ${icon("upRight")}</a>`).join("")}</section>`
+        ? `<section data-group><h2 class="mono kicker">${g}</h2>${set.map((r) => `<a data-record ${r.id === (o.chapterId || "") && !o.current?.match(/projects|journal/) ? 'aria-current="page"' : ""} href="${url(r.id)}"><small class="mono">${num(rows.indexOf(r) - 1)}</small>${r.label} ${icon("upRight")}</a>`).join("")}</section>`
         : "";
     })
     .join("")}</div>${empty(o)}</div>`;

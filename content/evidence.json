@@ -1,0 +1,12 @@
+{
+  "warehouse-digital-twin": {
+    "kind": "reported-simulation",
+    "source": "https://github.com/sadulla7/sadulla7.github.io/blob/995bf95bcb5d00bce6b01ffb8b90081141adfa99/content/projects.json",
+    "digest": "1b0fef9119693b9e4eb29a2177188390303804daadf0c974684c8df7b23f208f"
+  },
+  "rent-prediction": {
+    "kind": "teaching-example",
+    "source": "https://github.com/sadulla7/sadulla7.github.io/blob/995bf95bcb5d00bce6b01ffb8b90081141adfa99/content/projects.json",
+    "digest": "0aea66fbe0293be150c4c28c814fa4a30ae855bf54a9453ae69396bdcc4f39d4"
+  }
+}
