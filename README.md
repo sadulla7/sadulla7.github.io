@@ -1,4 +1,4 @@
-# Sadulla Kobayev · SK. Atlas · Volume III
+# Sadulla Kobayev · SK. Atlas · Volume III · A World in Motion
 
 A bilingual student portfolio about logistics, data science and intelligent systems. The interactive globe uses a local shaded-relief map, selectable cities and illustrated routes from Tashkent. The three studies cover a simulated warehouse, a personal assistant and a regression exercise.
 
@@ -10,11 +10,17 @@ Use Node.js 20 or newer. The generator and static tests require no package insta
 
 ```sh
 node build.mjs
-node tests/static.mjs
+npm test
 python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
 Open [the local homepage](http://127.0.0.1:4173/). In Windows PowerShell, `py -m http.server 4173 --bind 127.0.0.1` also works with the Python launcher. Paths start at the domain root, so serve the repository over HTTP.
+
+## Review edition · 3.1
+
+Use [Quick profile](http://127.0.0.1:4173/profile/) to reach the three studies, education and professional links directly. The home route follows an illustrated flight into a warehouse, then introduces simulated demand and a live reorder calculation. Try [replenishment](http://127.0.0.1:4173/lab/reorder/), [forecasting](http://127.0.0.1:4173/lab/forecast/) and [weighted paths](http://127.0.0.1:4173/lab/routes/) alongside the three original experiments. Share an experiment by copying its URL. Each language has 28 direct pages.
+
+The release requires owner review. See [release notes](docs/RELEASE.md), [decisions](docs/DECISIONS.md), [acceptance matrix](docs/ACCEPTANCE.json) and the [asset ledger](content/media-manifest.json). The preview includes review-only excerpts and articles. Keep Pages on its current source until approval.
 
 ## Guides
 
@@ -36,6 +42,9 @@ Open [the local homepage](http://127.0.0.1:4173/). In Windows PowerShell, `py -m
 | `assets/style.css`, `assets/volume.css` | Base identity and expanded chapters |
 | `assets/app.js`, `volume.js`, `globe.js`, `relief.js` | Local interactions, filtering, route links and globe rendering |
 | `assets/images/`, `assets/fonts/` | Optimised media and type licenses |
+| `src/transit.mjs`, `assets/motion.css`, `assets/motion.js` | Freight illustration, scroll interpolation and user preferences |
+| `src/studies.mjs`, `assets/instruments.js` | Three standalone models, keyboard and touch controls, URL state |
+| `src/checks.mjs`, `content/evidence.json`, `content/media-manifest.json` | Bilingual data checks, media provenance and result change detection |
 | `tests/` | Deterministic generation checks and browser tests |
 | `index.html`, `*/index.html`, `uz/`, `404.html` | Generated Pages output, tracked alongside the sources |
 

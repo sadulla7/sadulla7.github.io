@@ -1,6 +1,6 @@
 # SK. Atlas · Volume III · Design system
 
-The opening spread pairs Sadulla’s name with a globe centred on routes from Tashkent. The SK ligature ends in a vermilion square. Route stops, case-study numbers, diagram marks and timeline nodes echo it. Freight moving through a mountain pass connects the global opening to an individual story about waiting time in a warehouse.
+The opening spread pairs Sadulla’s name with a globe centred on routes from Tashkent. The SK ligature ends in a vermilion square. Route stops, case-study numbers, diagram marks and timeline nodes echo it. The arc from a selected destination becomes the route between receiving and dispatch. The mountain pass appears later, in the personal introduction.
 
 ## Tokens
 
@@ -27,10 +27,16 @@ Inter Variable carries body text and the first name at weight 565. Instrument Se
 - The opening spread uses a 46/54 split. It stacks below 721 px. Navigation collapses at 900 px. The globe allows vertical page scrolling and pinch zoom.
 - Alternating project spreads pair a cropped cover with a short question, context and a link. The compact index keeps thumbnails for orientation. Browsers supporting same-origin view transitions can carry a cover across pages. All project links are ordinary anchors.
 - Each study has an overview, attribution, a concept image, chapter links, eleven chapters and a next-project link. Optional inline illustrations and comparison tools use SVG, HTML or both. Use `src/figures.mjs` for new illustration types. Numeric results remain readable as text.
-- The timeline combines education and projects in year order. Clicking the year or the title opens a native disclosure. More than one step can stay open for comparison.
+- The timeline combines education and projects. Leave uncertain years empty. Each title opens a native disclosure. More than one step can stay open for comparison.
 - The globe can be turned by dragging, the arrow buttons or keyboard arrows. Home restores the initial view. Choosing a dot highlights one path and shows the approximate great-circle distance. The light button swaps terrain styles. Pause stops the moving markers. The browser clock shows local time in Asia/Tashkent.
 - The terrain is rendered at lower resolution while dragging, then redrawn once at rest. Highlights reuse the last terrain bitmap. The animation pauses outside the viewport and while the tab is hidden. Reduced motion disables automatic motion, smooth scrolling and scene transitions.
 - With scripts disabled, reading, navigation, language links and the timeline remain available. The globe becomes an illustration. All warehouse comparisons are visible. The live price exercise needs JavaScript.
+
+## A World in Motion
+
+The globe and distribution plate share 91 positions along a line. `assets/motion.js` interpolates the projected flight and the SVG path in page coordinates. Progress follows native scrolling in either direction, so keyboard navigation and deep links bypass the effect. The destination stays on the page if Canvas cannot initialise. The route picker also offers a text list. On narrow screens, leave space for gestures and stack the illustration below the call to action.
+
+Use `assets/motion.css` for the print plate, plot, tools and closing spread. The project covers reveal as they enter the viewport. The demand plot introduces the numerical lab. The horizon returns at contact. The pause setting uses the local key `atlas.pause`. System reduced motion takes precedence. Avoid encoding meaning only in animation or colour. A legend, exact value and sentence accompany the stacked bar. The forecast has a table and the route has a written path.
 
 ## Media and provenance
 

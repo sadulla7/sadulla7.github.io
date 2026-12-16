@@ -1,0 +1,391 @@
+{
+  "project": "SK. Atlas Volume III",
+  "version": "1.0",
+  "status": "blocked",
+  "status_values": [
+    "not_tested",
+    "pass",
+    "fail",
+    "blocked",
+    "not_in_scope"
+  ],
+  "release_policy": "All applicable P0 checks must pass before publication. Owner approval is required. Any exceptions must be explicit and approved; privacy and truthful content are non-waivable.",
+  "checks": [
+    {
+      "id": "A01",
+      "priority": "P0",
+      "area": "Safety",
+      "criterion": "Existing production and work-in-progress preserved; separate branch used",
+      "evidence_required": "baseline SHA, branch/commit links, diff scope",
+      "status": "pass",
+      "evidence": [
+        "DECISIONS.md",
+        "https://github.com/sadulla7/sadulla7.github.io/compare/design/atlas-volume-iii...feature/world-in-motion",
+        "https://github.com/sadulla7/sadulla7.github.io/tree/backup/atlas-iii-995bf95",
+        "https://github.com/sadulla7/sadulla7.github.io/tree/backup/portfolio-2026-12-15"
+      ],
+      "notes": "Both production and Volume III retain their original refs. Development is confined to feature/world-in-motion."
+    },
+    {
+      "id": "A02",
+      "priority": "P0",
+      "area": "Privacy",
+      "criterion": "No secrets, private project data, private photos or unrelated repository edits",
+      "evidence_required": "source/media audit and diff",
+      "status": "pass",
+      "evidence": [
+        "../content/media-manifest.json",
+        "DECISIONS.md",
+        "https://github.com/sadulla7/sadulla7.github.io/compare/design/atlas-volume-iii...feature/world-in-motion"
+      ],
+      "notes": "Inspected the portfolio diff and 19 images. Only cropped excerpts from the existing portfolio are used. No private source or personal records were added."
+    },
+    {
+      "id": "A03",
+      "priority": "P0",
+      "area": "Identity",
+      "criterion": "SK. typography, warm paper, ink/vermilion and globe remain recognizable",
+      "evidence_required": "before/after desktop/mobile screenshots and design rationale",
+      "status": "pass",
+      "evidence": [
+        "DESIGN.md",
+        "Atlas-Evidence.zip/before/",
+        "Atlas-Evidence.zip/after/1440-home.jpg",
+        "Atlas-Evidence.zip/after/390-home.jpg"
+      ],
+      "notes": "The typography, paper, ink, accent and globe are preserved at both breakpoints."
+    },
+    {
+      "id": "A04",
+      "priority": "P0",
+      "area": "Recruiter",
+      "criterion": "Identity, education context, selected work and professional links reachable without cinematic scroll",
+      "evidence_required": "manual journey test, direct profile URL",
+      "status": "pass",
+      "evidence": [
+        "../profile/index.html",
+        "../uz/profile/index.html",
+        "../tests/gates.cjs",
+        "Atlas-Evidence.zip/after/390-profile.jpg"
+      ],
+      "notes": "Quick profile leads directly to education, three studies and public links, with a matching Uzbek page."
+    },
+    {
+      "id": "A05",
+      "priority": "P0",
+      "area": "Navigation",
+      "criterion": "Published routes load directly; keyboard, Back/Forward and 404 work",
+      "evidence_required": "route and broken link test report",
+      "status": "pass",
+      "evidence": [
+        "../tests/static.mjs",
+        "../tests/browser.cjs",
+        "../tests/gates.cjs",
+        "Atlas-Evidence.zip/logs/layout-final.log"
+      ],
+      "notes": "All 56 local routes and the custom 404 loaded directly. Same-site links, keyboard paths and browser history passed. The production HTTP 404 status belongs to G5."
+    },
+    {
+      "id": "A06",
+      "priority": "P0",
+      "area": "Motion",
+      "criterion": "At least one functional shared globe-route transition, with normal scroll and no content trap",
+      "evidence_required": "browser recording, desktop and mobile behavior",
+      "status": "pass",
+      "evidence": [
+        "Atlas-Desktop.mp4",
+        "Atlas-Mobile.mp4",
+        "../assets/motion.js",
+        "../tests/gates.cjs"
+      ],
+      "notes": "Desktop and touch emulation follow the selected flight, warehouse path and study using the native scroll position. Recordings are in the owner review package."
+    },
+    {
+      "id": "A07",
+      "priority": "P0",
+      "area": "Motion fallback",
+      "criterion": "Reduced motion, pause and WebGL fallback preserve all essential content",
+      "evidence_required": "manual tests and capture",
+      "status": "pass",
+      "evidence": [
+        "../tests/browser.cjs",
+        "../tests/gates.cjs",
+        "Atlas-Evidence.zip/after/1280-bridge.jpg"
+      ],
+      "notes": "Reduced motion, persistent pause, resume, disabled Canvas and disabled scripting tested. Canvas 2D has no WebGL dependency."
+    },
+    {
+      "id": "A08",
+      "priority": "P0",
+      "area": "Case studies",
+      "criterion": "Available projects have factual context, status, contribution/evidence and limitations; assistance labeled",
+      "evidence_required": "content review and evidence links; missing evidence disclosed",
+      "status": "pass",
+      "evidence": [
+        "../content/projects.json",
+        "../content/evidence.json",
+        "Atlas-Evidence.zip/after/1440-project.jpg"
+      ],
+      "notes": "All three case studies include roles, limits, evidence and assistance labels. AXON 3 figures are inherited simulation observations. No replicated business outcome or model ranking is claimed."
+    },
+    {
+      "id": "A09",
+      "priority": "P0",
+      "area": "Inventory",
+      "criterion": "ROP defaults and boundary cases match specification, chart agrees, input validation and reset work",
+      "evidence_required": "unit tests and browser interaction test",
+      "status": "pass",
+      "evidence": [
+        "../tests/experiments.mjs",
+        "../tests/gates.cjs",
+        "Atlas-Evidence.zip/after/390-uz-model.jpg"
+      ],
+      "notes": "Default 650 and fixtures 20, 3300 and 500 passed with numeric edits, invalid values, chart proportions, keyboard and reset."
+    },
+    {
+      "id": "A10",
+      "priority": "P0",
+      "area": "Bilingual",
+      "criterion": "EN/UZ published content and UI are consistent; language selection works",
+      "evidence_required": "language test and screenshots",
+      "status": "pass",
+      "evidence": [
+        "../src/checks.mjs",
+        "../tests/browser.cjs",
+        "../tests/gates.cjs",
+        "Atlas-Evidence.zip/after/1440-uz.jpg"
+      ],
+      "notes": "28 EN and 28 UZ local routes, metadata, anchor and lab state across language switches tested."
+    },
+    {
+      "id": "A11",
+      "priority": "P0",
+      "area": "Mobile",
+      "criterion": "No unintended horizontal overflow at 320–1440 px; text and touch controls usable",
+      "evidence_required": "viewport screenshots and manual mobile test",
+      "status": "pass",
+      "evidence": [
+        "../tests/captures.cjs",
+        "../tests/browser.cjs",
+        "Atlas-Evidence.zip/after/",
+        "Atlas-Mobile.mp4"
+      ],
+      "notes": "741 layout checks at 13 widths and 24 additional orientation/reflow tests. Touch was emulated. Physical hardware is unverified."
+    },
+    {
+      "id": "A12",
+      "priority": "P0",
+      "area": "Accessibility",
+      "criterion": "Keyboard and focus, semantic landmarks, meaningful alt, contrast and motion preferences tested",
+      "evidence_required": "automated audit plus manual checklist; disclose exceptions",
+      "status": "pass",
+      "evidence": [
+        "QA.md",
+        "../tests/captures.cjs",
+        "../tests/gates.cjs",
+        "Atlas-Evidence.zip/logs/shots.log"
+      ],
+      "notes": "114 axe audits without detected violations. Keyboard, focus restoration, zoom emulation and motion checked. Scope and limitations in QA."
+    },
+    {
+      "id": "A13",
+      "priority": "P0",
+      "area": "Performance",
+      "criterion": "Measured load/layout responsiveness reported; target budgets met or explicit owner-reviewed exception",
+      "evidence_required": "lab report and device/network context; no fake field metrics",
+      "status": "pass",
+      "evidence": [
+        "QA.md",
+        "../tests/performance.cjs",
+        "Atlas-Evidence.zip/logs/perf-final.json",
+        "Atlas-Evidence.zip/logs/perf-final-2.json",
+        "Atlas-Evidence.zip/logs/perf-final-3.json"
+      ],
+      "notes": "Three local runs per viewport. 19 KiB of gzipped scripts, 420 KiB of visible assets. No field INP or p75 measurement."
+    },
+    {
+      "id": "A14",
+      "priority": "P0",
+      "area": "Content",
+      "criterion": "New entry can be added using documented structured content workflow; draft records excluded",
+      "evidence_required": "sample addition, validation and output inspection",
+      "status": "pass",
+      "evidence": [
+        "CONTENT.md",
+        "../tests/static.mjs",
+        "Atlas-Evidence.zip/logs/static-final.log"
+      ],
+      "notes": "An isolated fourth case builds both languages and disappears on removal. Draft exclusion, optional sections and invalid inputs tested."
+    },
+    {
+      "id": "A15",
+      "priority": "P0",
+      "area": "Media",
+      "criterion": "Published assets have source/rights and truthful captions; illustrations not mistaken for evidence",
+      "evidence_required": "media manifest review",
+      "status": "blocked",
+      "evidence": [
+        "../content/media-manifest.json",
+        "../content/gallery.json",
+        "RELEASE.md"
+      ],
+      "notes": "All 19 images have a source and classification. Public reuse of four cropped excerpts and approval of the preview artwork still require the owner’s decision."
+    },
+    {
+      "id": "A16",
+      "priority": "P0",
+      "area": "Build",
+      "criterion": "Clean static production build, no observed console errors in tested core flows, Pages paths compatible",
+      "evidence_required": "build logs and browser console tests",
+      "status": "pass",
+      "evidence": [
+        "../.nojekyll",
+        "../tests/browser.cjs",
+        "Atlas-Evidence.zip/logs/static-final.log",
+        "Atlas-Evidence.zip/logs/gates-final.log"
+      ],
+      "notes": "Rebuild matched tracked output. Local HTTP root paths and all browser suites passed. Pages publishing and live verification are reserved for G5."
+    },
+    {
+      "id": "A17",
+      "priority": "P0",
+      "area": "Release",
+      "criterion": "Preview, test results, rollback and explicit owner approval before merging/publishing",
+      "evidence_required": "review artifact, approval record and release evidence",
+      "status": "blocked",
+      "evidence": [
+        "DEPLOYMENT.md",
+        "RELEASE.md",
+        "Atlas-Motion.html",
+        "Atlas-Review.jpg"
+      ],
+      "notes": "Review package and rollback plan prepared. No merge, publication or owner approval recorded."
+    },
+    {
+      "id": "A18",
+      "priority": "P1",
+      "area": "Knowledge",
+      "criterion": "Graph selections resolve to real content with keyboard equivalent",
+      "evidence_required": "interaction test and content link checks",
+      "status": "pass",
+      "evidence": [
+        "../content/knowledge.json",
+        "../tests/gates.cjs",
+        "Atlas-Evidence.zip/after/390-knowledge.jpg"
+      ],
+      "notes": "Ten learning interests link to existing pages. Graph selections and the keyboard subject list resolve to the corresponding content."
+    },
+    {
+      "id": "A19",
+      "priority": "P1",
+      "area": "Archive/search",
+      "criterion": "Filters/search find published content only, keyboard and no-results work",
+      "evidence_required": "fixture and UI tests",
+      "status": "pass",
+      "evidence": [
+        "../tests/browser.cjs",
+        "../tests/static.mjs",
+        "../tests/gates.cjs"
+      ],
+      "notes": "Archive layouts, work category, query, no matches, Escape, reset and draft exclusion tested."
+    },
+    {
+      "id": "A20",
+      "priority": "P1",
+      "area": "Forecasting",
+      "criterion": "Chronological evaluation, equal sample periods, MAE verified and synthetic data labeled",
+      "evidence_required": "unit tests using hand-calculated fixtures",
+      "status": "pass",
+      "evidence": [
+        "../assets/models.js",
+        "../tests/experiments.mjs",
+        "../tests/gates.cjs",
+        "Atlas-Evidence.zip/after/1280-forecast.jpg"
+      ],
+      "notes": "Deterministic synthetic series, equal rolling evaluation windows and no future leakage. The small example returns MAE 2 and 3."
+    },
+    {
+      "id": "A21",
+      "priority": "P1",
+      "area": "Editorial",
+      "criterion": "Journal, Now and reading pages contain actual approved entries and are editable",
+      "evidence_required": "content review and preview",
+      "status": "blocked",
+      "evidence": [
+        "../content/journal.json",
+        "../content/books.json",
+        "../content/goals.json",
+        "CONTENT.md"
+      ],
+      "notes": "Three assisted notes, Now copy and seven book titles are editable in the review edition. Owner editorial approval is outstanding. No completion or reflection is implied."
+    },
+    {
+      "id": "A22",
+      "priority": "P2",
+      "area": "Optional media",
+      "criterion": "Credentials/CV/gallery contain approved material only and no empty public placeholders",
+      "evidence_required": "owner approval and media audit",
+      "status": "blocked",
+      "evidence": [
+        "../content/gallery.json",
+        "../content/media-manifest.json",
+        "../tests/static.mjs"
+      ],
+      "notes": "Credentials, portrait and CV download remain absent. The gallery is visible in the preview and requires owner approval before release."
+    },
+    {
+      "id": "A23",
+      "priority": "P2",
+      "area": "Route lab",
+      "criterion": "Shortest path and blocked-edge fixture correct, unreachable handled",
+      "evidence_required": "unit and UI tests",
+      "status": "pass",
+      "evidence": [
+        "../tests/experiments.mjs",
+        "../tests/gates.cjs",
+        "Atlas-Evidence.zip/after/1280-routes.jpg"
+      ],
+      "notes": "Distance 5 km, blocked edge 8 km, fastest route, unreachable F and zero-length route verified."
+    }
+  ],
+  "review": {
+    "date": "2026-12-16",
+    "branch": "feature/world-in-motion",
+    "baseline": "995bf95bcb5d00bce6b01ffb8b90081141adfa99",
+    "tested_site_commit": "951c4c02a4c346e1ecb80ac1d6575a9c1482766e",
+    "stage": "G4",
+    "deployed": false,
+    "owner_approved": false,
+    "evidence_paths": "Repository paths are relative to docs/. Atlas-* files are separate owner review artifacts. ZIP paths identify entries in the supplied archive."
+  },
+  "totals": {
+    "P0": {
+      "pass": 15,
+      "fail": 0,
+      "blocked": 2,
+      "not_tested": 0,
+      "not_in_scope": 0
+    },
+    "all": {
+      "pass": 19,
+      "fail": 0,
+      "blocked": 4,
+      "not_tested": 0,
+      "not_in_scope": 0
+    },
+    "P1": {
+      "pass": 3,
+      "fail": 0,
+      "blocked": 1,
+      "not_tested": 0,
+      "not_in_scope": 0
+    },
+    "P2": {
+      "pass": 1,
+      "fail": 0,
+      "blocked": 1,
+      "not_tested": 0,
+      "not_in_scope": 0
+    }
+  }
+}

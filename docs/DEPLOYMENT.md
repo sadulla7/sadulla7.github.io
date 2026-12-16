@@ -1,26 +1,30 @@
-# GitHub Pages orqali chiqarish
+# SK. Atlas · GitHub Pages
 
-## Joriy holat
+## Qaysi versiya qayerda
 
-- Repozitoriy [sadulla7/sadulla7.github.io](https://github.com/sadulla7/sadulla7.github.io).
-- Dastlabki `main` commiti `312c6bc9fe35e7340666a9cfb6f3f506c4588cd0`. [Avvalgi Pages jarayoni](https://github.com/sadulla7/sadulla7.github.io/actions/runs/49503494058) muvaffaqiyatli tugagan.
-- [Zaxira branch](https://github.com/sadulla7/sadulla7.github.io/tree/backup/portfolio-2026-12-15) avvalgi saytni saqlaydi.
-- [Tasdiqlangan Atlas](https://github.com/sadulla7/sadulla7.github.io/tree/design/transit-atlas) saqlangan. Volume III shu versiyaning `0c6a696` commitidan boshlangan.
-- [Volume III ishchi branchi](https://github.com/sadulla7/sadulla7.github.io/tree/design/atlas-volume-iii) va [oldingi Atlas bilan farqi](https://github.com/sadulla7/sadulla7.github.io/compare/design/transit-atlas...design/atlas-volume-iii).
+| Holat | Manzil | Vazifasi |
+| --- | --- | --- |
+| Amaldagi sayt | [main · 312c6bc](https://github.com/sadulla7/sadulla7.github.io/commit/312c6bc9fe35e7340666a9cfb6f3f506c4588cd0) | [So‘nggi tekshirilgan joylash](https://github.com/sadulla7/sadulla7.github.io/actions/runs/49503494058) |
+| Asl sayt zaxirasi | [backup/portfolio-2026-12-15](https://github.com/sadulla7/sadulla7.github.io/tree/backup/portfolio-2026-12-15) | Nashrdan oldingi holat |
+| Avvalgi Atlas | [design/atlas-volume-iii](https://github.com/sadulla7/sadulla7.github.io/tree/design/atlas-volume-iii) | [995bf95 zaxirasi](https://github.com/sadulla7/sadulla7.github.io/tree/backup/atlas-iii-995bf95) |
+| Ko‘rib chiqish uchun | [feature/world-in-motion](https://github.com/sadulla7/sadulla7.github.io/tree/feature/world-in-motion) | [Atlas III bilan farq](https://github.com/sadulla7/sadulla7.github.io/compare/design/atlas-volume-iii...feature/world-in-motion) va [main bilan to‘liq farq](https://github.com/sadulla7/sadulla7.github.io/compare/main...feature/world-in-motion) |
 
-## Ko‘rib chiqish
+## G4 · Tasdiqdan oldin
 
-[Farqlarni oching](https://github.com/sadulla7/sadulla7.github.io/compare/main...design/atlas-volume-iii). Asosiy va o‘zbekcha sahifalarni, AI ko‘magi haqidagi izohlarni va tashqi profil manzillarini tekshiring. Ishchi branch ommaviy repoda ko‘rinadi. Egasi tasdiqlamaguncha uni `main`ga birlashtirmang va Pages manbasini o‘zgartirmang.
+GitHub branchidagi kod ochiq ko‘rinadi. Pages sayti oldingi manbadan ishlashda davom etadi. Maxfiy fayllarni repozitoriyga hatto qoralama sifatida ham qo‘shmang.
 
-## Tasdiqdan keyin
+1. [Mahalliy sinov](QA.md) orqali aynan ko‘rib chiqilayotgan commitni oching. Oflayn HTMLni repoga nusxalamang. GitHub Pages uchun fayllar kataloglar bo‘yicha allaqachon yig‘ilgan.
+2. [Qabul jadvali](ACCEPTANCE.json) va [nashr qaydlari](RELEASE.md)ni oching. Ikkala tildagi profil, ta’lim, loyiha hissasi va natijalari, maqolalar, hozirgi mashg‘ulotlar, kitoblar va tasvirlarning ruxsatini egasi bilan tekshiring. Ruxsat berilmagan materiallarni, nusxalarini va havolalarini olib tashlang. Nusxalarni yashirish maxfiy faylni Git tarixidan olib tashlamaydi.
+3. Tasdiqlangan rasmlarning holatini `content/media-manifest.json`da yangilang. Tasdiq doirasini va sanasini qayd qiling. O‘zgarishdan so‘ng yig‘ish, havola, qurilma, qulaylik va hisoblash sinovlarini takrorlang. Har bir P0 mezonining dalilini tekshiring. Egasi aynan qaysi versiyaga rozilik berganini belgilang.
+4. `main` o‘zgargan bo‘lsa, avval yangi holatni saqlang. Farqni tekshirib, ziddiyatlarni alohida branchda hal qiling. Tarkib yoki ko‘rinish o‘zgarsa, yangi ko‘rinishni egasiga bering.
 
-1. `main`ga boshqa o‘zgarishlar kirgan bo‘lsa, ishchi branch bilan farqlarini ko‘rib chiqing va testlarni takrorlang.
-2. GitHub’da asosiy branch sifatida `main`, taqqoslash uchun `design/atlas-volume-iii`ni tanlang. Pull request orqali tekshirilgan o‘zgarishlarni birlashtiring.
-3. Pages sozlamalarida kutilgan manba `main` va `/(root)`. Tayyor HTML fayllari repoda mavjud. `.nojekyll` statik fayllarni o‘z holida uzatish uchun qo‘shilgan. Alohida build workflow talab qilinmaydi.
-4. [Actions](https://github.com/sadulla7/sadulla7.github.io/actions) ichida aynan yangi commitning Pages jarayonini kuzating. Muvaffaqiyatli tugagach [bosh sahifa](https://sadulla7.github.io/), [o‘zbekcha sahifa](https://sadulla7.github.io/uz/), loyiha manzillari va `/sitemap.xml`ni tekshiring. Brauzerda keshlangan eski versiya ko‘rinsa, majburiy yangilang.
+## G5 · Faqat aniq ruxsatdan so‘ng
 
-## Qaytarish
+1. P0 bo‘yicha ochiq band qolmagach va egasi birlashtirish hamda nashrga rozilik bergach, GitHub orqali `feature/world-in-motion`dan `main`ga pull request yarating. Taqqoslashda oldingi Atlas ishlarini ham tekshiring. Tekshirilgan o‘zgarishlarni odatiy tartibda birlashtiring.
+2. Settings → Pages bo‘limida amaldagi manbani tekshiring. Ushbu tuzilma `main` va `/(root)` uchun tayyorlangan. `.nojekyll` va tayyor HTML birga saqlanadi. Manba yoki workflow boshqacha bo‘lsa, avtomatik almashtirmang. Amaldagi jarayon yangi HTMLni domen ildizidan berishini tekshiring.
+3. [Actions](https://github.com/sadulla7/sadulla7.github.io/actions) ichida birlashtirilgan commitning Pages vazifasini kuzating. Yangi build muvaffaqiyatli chiqqach, toza brauzerda [bosh sahifa](https://sadulla7.github.io/), `/uz/`, `/profile/`, `/projects/warehouse-digital-twin/`, `/uz/knowledge/`, `/lab/reorder/`, `/lab/forecast/`, `/lab/routes/`, `/contact/` va `/sitemap.xml`ni bevosita oching. Noto‘g‘ri URL haqiqiy HTTP 404 bilan maxsus sahifani qaytarishini tekshiring.
+4. Til almashtirish, klaviatura, harakatni to‘xtatish, hisobni qayta tiklash, rasm va shriftlar yuklanishini tekshiring. Yakuniy SHA, joylash jarayoni manzili, sana va natijalarni hisobotga yozing.
 
-Agar yangi versiya chiqarilgandan keyin muammo aniqlansa, GitHub’da o‘sha pull request uchun **Revert** orqali yangi qaytarish taklifini tayyorlang. Farqni zaxira branch bilan tekshiring. Keyingi o‘zgarishlarni ham saqlash uchun qaytarish taklifini alohida ko‘rib chiqing. Tarixni majburan qayta yozish kerak emas.
+## Muammo chiqsa
 
-Manba sozlamalari bo‘yicha [GitHub Pages rasmiy qo‘llanmasi](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+Birlashtirilgan pull request uchun **Revert** orqali qaytaruvchi taklif yarating. Natijasini nashr oldidagi commit va zaxira branch bilan solishtiring. Boshqa o‘zgarishlarni saqlang. Qaytarishni tekshiruvdan o‘tkazib birlashtiring, Pages yakunlanishini kuting va qayta ochib tekshiring. Tarixni majburan qayta yozmang. `backup/atlas-iii-995bf95` dizayn nusxasi, saytni avvalgi jonli ko‘rinishga qaytarish uchun tayanch esa `backup/portfolio-2026-12-15`.
